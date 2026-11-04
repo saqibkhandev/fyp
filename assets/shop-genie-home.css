@@ -1,0 +1,113 @@
+:root {
+  --sg-cream: #f7f3eb;
+  --sg-sand: #eee7da;
+  --sg-olive: #526b42;
+  --sg-ink: #292a23;
+  --sg-muted: #777568;
+  --sg-accent: #b98758;
+  --sg-card: #fffcf6;
+  --sg-border: #e8e0d4;
+}
+
+.sg-home { color: var(--sg-ink); }
+.sg-home__inner { width: min(100% - 40px, 1240px); margin-inline: auto; }
+.sg-home__section { padding-block: clamp(28px, 4vw, 48px); background: var(--sg-cream); }
+.sg-home__eyebrow { margin: 0 0 10px; color: var(--sg-muted); font-size: .68rem; font-weight: 650; letter-spacing: .17em; text-transform: uppercase; }
+.sg-home__title { margin: 0; font-family: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, serif; font-size: clamp(1.7rem, 2.4vw, 2.35rem); font-weight: 500; line-height: 1.12; letter-spacing: -.025em; }
+.sg-home__section-heading { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 18px; }
+.sg-home__link { color: var(--sg-ink); font-size: .8rem; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.sg-home__link:hover { color: var(--sg-olive); }
+.sg-home__button { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; gap: 12px; padding: 0 20px; border: 1px solid var(--sg-olive); border-radius: 999px; background: var(--sg-olive); color: #fff; font-size: .82rem; font-weight: 600; text-decoration: none; transition: background .2s ease, transform .2s ease; }
+.sg-home__button:hover { transform: translateY(-1px); background: #405534; }
+.sg-home__button:focus-visible, .sg-home a:focus-visible, .sg-home button:focus-visible { outline: 2px solid var(--sg-accent); outline-offset: 3px; }
+
+.sg-hero { padding-block: clamp(24px, 4vw, 48px); background: var(--sg-cream); }
+.sg-hero__grid { display: grid; grid-template-columns: minmax(280px, .88fr) minmax(0, 1.12fr); align-items: center; gap: clamp(28px, 5vw, 64px); }
+.sg-hero__copy { padding-block: 18px; }
+.sg-hero__title { max-width: 610px; margin: 0; font-family: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, serif; font-size: clamp(2.65rem, 5.4vw, 5rem); font-weight: 500; letter-spacing: -.055em; line-height: .98; }
+.sg-hero__title em { color: var(--sg-olive); font-style: normal; }
+.sg-hero__description { max-width: 450px; margin: 18px 0 22px; color: #5e5b50; font-size: .95rem; line-height: 1.65; }
+.sg-hero__media { position: relative; min-height: 320px; overflow: hidden; border-radius: 18px; background: var(--sg-sand); }
+.sg-hero__media img, .sg-hero__placeholder { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.sg-hero__placeholder { color: #b8ad9d; }
+.sg-hero__tag { position: absolute; right: 16px; bottom: 16px; max-width: 230px; padding: 12px 15px; border: 1px solid rgb(255 255 255 / .65); border-radius: 12px; background: rgb(255 252 246 / .93); box-shadow: 0 8px 24px rgb(41 42 35 / .1); color: var(--sg-ink); font-size: .75rem; line-height: 1.4; backdrop-filter: blur(8px); }
+.sg-hero__tag strong { display: block; margin-bottom: 2px; font-family: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, serif; font-size: 1rem; font-weight: 600; }
+.sg-benefits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 22px; }
+.sg-benefit { display: flex; align-items: center; gap: 10px; padding: 12px; border: 1px solid var(--sg-border); border-radius: 11px; background: rgb(255 252 246 / .7); }
+.sg-benefit__icon { display: grid; width: 34px; height: 34px; flex: 0 0 34px; place-items: center; border-radius: 9px; background: var(--sg-sand); color: var(--sg-olive); font-size: 1rem; }
+.sg-benefit strong, .sg-benefit span { display: block; }
+.sg-benefit strong { font-size: .75rem; }
+.sg-benefit span { margin-top: 2px; color: var(--sg-muted); font-size: .64rem; line-height: 1.35; }
+
+.sg-collections { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.sg-collection { position: relative; min-height: 190px; overflow: hidden; border-radius: 14px; background: var(--sg-sand); color: var(--sg-ink); text-decoration: none; }
+.sg-collection img, .sg-collection__placeholder { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
+.sg-collection:hover img { transform: scale(1.035); }
+.sg-collection::after { position: absolute; inset: 35% 0 0; background: linear-gradient(transparent, rgb(34 31 25 / .56)); content: ''; }
+.sg-collection__placeholder { color: #b8ad9d; }
+.sg-collection__content { position: absolute; z-index: 1; right: 14px; bottom: 14px; left: 16px; display: flex; align-items: end; justify-content: space-between; gap: 12px; color: #fff; }
+.sg-collection__content strong { font-family: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, serif; font-size: 1.3rem; font-weight: 500; }
+.sg-collection__content small { display: block; max-width: 250px; margin-top: 3px; font-size: .72rem; line-height: 1.4; opacity: .9; }
+.sg-collection__arrow { display: grid; width: 34px; height: 34px; flex: 0 0 34px; place-items: center; border-radius: 50%; background: var(--sg-card); color: var(--sg-ink); font-size: 1rem; }
+
+.sg-products { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.sg-product { min-width: 0; overflow: hidden; border: 1px solid var(--sg-border); border-radius: 13px; background: var(--sg-card); }
+.sg-product__image { display: block; overflow: hidden; aspect-ratio: 1 / .9; background: var(--sg-sand); }
+.sg-product__image img, .sg-product__placeholder { width: 100%; height: 100%; object-fit: cover; transition: transform .3s ease; }
+.sg-product:hover .sg-product__image img { transform: scale(1.04); }
+.sg-product__details { padding: 12px; }
+.sg-product__title { display: block; overflow: hidden; color: var(--sg-ink); font-size: .82rem; font-weight: 600; text-decoration: none; text-overflow: ellipsis; white-space: nowrap; }
+.sg-product__price { margin-top: 5px; font-size: .82rem; }
+.sg-product__compare { margin-left: 5px; color: var(--sg-muted); font-size: .76rem; }
+.sg-product__form { margin-top: 10px; }
+.sg-product__form .quick-add__button { width: 100%; min-height: 36px; justify-content: center; border-radius: 999px; font-size: .72rem; }
+.sg-product__add { width: 100%; min-height: 36px; border: 1px solid var(--sg-olive); border-radius: 999px; background: transparent; color: var(--sg-olive); cursor: pointer; font: inherit; font-size: .72rem; font-weight: 600; }
+.sg-product__add:hover { background: var(--sg-olive); color: #fff; }
+.sg-product__add[disabled] { border-color: var(--sg-border); color: var(--sg-muted); cursor: not-allowed; }
+.sg-empty { padding: 24px; border: 1px dashed var(--sg-border); border-radius: 12px; color: var(--sg-muted); font-size: .85rem; text-align: center; }
+
+.sg-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.sg-step { position: relative; padding: 16px 12px; text-align: center; }
+.sg-step:not(:last-child)::after { position: absolute; top: 28px; right: -12px; color: #aaa18f; content: '→'; font-size: .9rem; }
+.sg-step__icon { display: grid; width: 48px; height: 48px; margin: 0 auto 12px; place-items: center; border-radius: 50%; background: var(--sg-sand); color: var(--sg-olive); font-size: 1.15rem; }
+.sg-step__number { display: block; margin-bottom: 4px; color: var(--sg-accent); font-size: .65rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.sg-step strong { font-family: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, serif; font-size: 1.08rem; font-weight: 600; }
+.sg-step p { max-width: 210px; margin: 6px auto 0; color: var(--sg-muted); font-size: .75rem; line-height: 1.5; }
+.sg-testimonials { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.sg-testimonial { padding: 20px; border: 1px solid var(--sg-border); border-radius: 13px; background: var(--sg-card); }
+.sg-testimonial__quote { margin: 0; color: #5e5b50; font-size: .85rem; line-height: 1.6; }
+.sg-testimonial__author { display: flex; align-items: center; gap: 10px; margin-top: 16px; }
+.sg-testimonial__avatar { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 50%; background: var(--sg-sand); color: var(--sg-olive); font-size: .75rem; font-weight: 700; }
+.sg-testimonial__author strong { display: block; font-size: .75rem; }
+.sg-testimonial__author small { color: var(--sg-muted); font-size: .65rem; }
+
+@media (max-width: 900px) {
+  .sg-hero__grid { grid-template-columns: 1fr 1fr; gap: 24px; }
+  .sg-hero__media { min-height: 300px; }
+  .sg-benefits { grid-template-columns: 1fr; }
+  .sg-benefit { padding: 9px 11px; }
+  .sg-products { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .sg-home__inner { width: min(100% - 28px, 1240px); }
+  .sg-hero__grid { grid-template-columns: 1fr; gap: 20px; }
+  .sg-hero__copy { padding-block: 8px 0; }
+  .sg-hero__title { font-size: clamp(2.7rem, 12vw, 4rem); }
+  .sg-hero__media { min-height: 260px; }
+  .sg-benefits { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .sg-benefit { align-items: flex-start; flex-direction: column; padding: 9px; }
+  .sg-benefit span { font-size: .61rem; }
+  .sg-collections { grid-template-columns: 1fr; gap: 10px; }
+  .sg-collection { min-height: 170px; }
+  .sg-products { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .sg-product__details { padding: 9px; }
+  .sg-product__title { font-size: .75rem; }
+  .sg-product__form { margin-top: 8px; }
+  .sg-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
+  .sg-step::after { display: none; }
+  .sg-testimonials { grid-template-columns: 1fr; }
+  .sg-home__section-heading { align-items: start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sg-home *, .sg-home *::before, .sg-home *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}

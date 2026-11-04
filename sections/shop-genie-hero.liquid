@@ -1,0 +1,44 @@
+{{ 'shop-genie-home.css' | asset_url | stylesheet_tag }}
+<section class="sg-home sg-hero" aria-labelledby="sg-hero-title-{{ section.id }}">
+  <div class="sg-home__inner sg-hero__grid">
+    <div class="sg-hero__copy">
+      {% if section.settings.eyebrow != blank %}<p class="sg-home__eyebrow">{{ section.settings.eyebrow | escape }}</p>{% endif %}
+      <h1 id="sg-hero-title-{{ section.id }}" class="sg-hero__title">{{ section.settings.heading | escape | newline_to_br }}</h1>
+      <div class="sg-hero__description">{{ section.settings.description }}</div>
+      {% if section.settings.button_label != blank and section.settings.button_link != blank %}<a class="sg-home__button" href="{{ section.settings.button_link }}">{{ section.settings.button_label | escape }} <span aria-hidden="true">→</span></a>{% endif %}
+      <div class="sg-benefits" aria-label="{{ section.settings.benefits_label | escape }}">
+        {% for block in section.blocks %}
+          <div class="sg-benefit" {{ block.shopify_attributes }}>
+            <span class="sg-benefit__icon" aria-hidden="true">{{ block.settings.icon | escape }}</span>
+            <div><strong>{{ block.settings.title | escape }}</strong><span>{{ block.settings.text | escape }}</span></div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="sg-hero__media">
+      {% if section.settings.image != blank %}
+        {% assign hero_image_alt = section.settings.image.alt | default: section.settings.heading %}
+        {{ section.settings.image | image_url: width: 1600 | image_tag: widths: '480, 720, 960, 1200, 1600', sizes: '(min-width: 990px) 55vw, (min-width: 641px) 50vw, 100vw', loading: 'eager', fetchpriority: 'high', alt: hero_image_alt }}
+      {% else %}{{ 'lifestyle-1' | placeholder_svg_tag: 'sg-hero__placeholder' }}{% endif %}
+      {% if section.settings.tag_title != blank %}<div class="sg-hero__tag"><strong>{{ section.settings.tag_title | escape }}</strong>{{ section.settings.tag_text | escape }}</div>{% endif %}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Shop Genie hero",
+  "settings": [
+    {"type":"text","id":"eyebrow","label":"Eyebrow","default":"FURNITURE · DECOR · A SMARTER WAY TO SHOP"},
+    {"type":"textarea","id":"heading","label":"Heading","default":"Discover it. View it.\nMake it yours."},
+    {"type":"richtext","id":"description","label":"Description","default":"<p>Thoughtful pieces for a home that feels like you. Explore, compare, and find your next favorite with Shop Genie.</p>"},
+    {"type":"text","id":"button_label","label":"Button label","default":"Explore the collection"},
+    {"type":"url","id":"button_link","label":"Button link"},
+    {"type":"image_picker","id":"image","label":"Lifestyle image"},
+    {"type":"text","id":"tag_title","label":"Image card title","default":"Find your next favorite"},
+    {"type":"text","id":"tag_text","label":"Image card text","default":"Considered pieces for everyday living"},
+    {"type":"text","id":"benefits_label","label":"Benefits label","default":"Why shop with Shop Genie"}
+  ],
+  "blocks":[{"type":"benefit","name":"Benefit","limit":3,"settings":[{"type":"text","id":"icon","label":"Icon (emoji or symbol)","default":"✦"},{"type":"text","id":"title","label":"Title","default":"Thoughtful quality"},{"type":"text","id":"text","label":"Description","default":"Made for daily living"}]}],
+  "presets":[{"name":"Shop Genie hero","blocks":[{"type":"benefit"},{"type":"benefit","settings":{"icon":"⌕","title":"Easy to explore","text":"Find pieces you love"}},{"type":"benefit","settings":{"icon":"♡","title":"Shop with confidence","text":"A smoother way to shop"}}]}]
+}
+{% endschema %}
