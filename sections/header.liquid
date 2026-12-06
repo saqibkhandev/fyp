@@ -83,9 +83,18 @@
   capture logo
     content_for 'block', type: '_header-logo', id: 'header-logo'
   endcapture
+  if template.name == 'index'
+    capture logo
+      render 'sg-home-header-brand', logo: logo
+    endcapture
+  endif
 
   capture menu
-    content_for 'block', type: '_header-menu', id: 'header-menu'
+    if template.name == 'index'
+      render 'sg-home-header-nav'
+    else
+      content_for 'block', type: '_header-menu', id: 'header-menu'
+    endif
   endcapture
 
   capture drawer_menu

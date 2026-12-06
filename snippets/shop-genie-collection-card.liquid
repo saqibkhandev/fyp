@@ -1,0 +1,24 @@
+{% case tier %}
+  {% when 1 %}
+    {% assign feature = '3D & AR collection' %}
+    {% assign teaser = 'Explore furniture in your space' %}
+    {% assign symbol = '✦' %}
+  {% when 2 %}
+    {% assign feature = 'AI product hunting' %}
+    {% assign teaser = 'Find the right piece, faster' %}
+    {% assign symbol = '✧' %}
+  {% else %}
+    {% assign feature = 'Browse essentials' %}
+    {% assign teaser = 'Discover everyday favorites' %}
+    {% assign symbol = '◈' %}
+{% endcase %}
+<a class="sg-collection sg-collection--{{ tier }}" href="{{ collection.url }}">
+  <span class="sg-collection__copy">
+    <span class="sg-collection__mark" aria-hidden="true">{{ symbol }}</span>
+    <span class="sg-collection__text"><strong>{{ title | escape }}</strong><span class="sg-collection__feature">{{ feature }}</span><small>{{ teaser }}</small></span>
+    <span class="sg-collection__arrow" aria-hidden="true">&#8594;</span>
+  </span>
+  <span class="sg-collection__media">
+    {% if image %}{{ image | image_url: width: 900 | image_tag: widths: '360, 600, 900', sizes: '(min-width: 901px) 24vw, (min-width: 641px) 40vw, 45vw', loading: 'lazy', alt: image.alt | default: title }}{% else %}{{ 'collection-1' | placeholder_svg_tag: 'sg-collection__placeholder' }}{% endif %}
+  </span>
+</a>

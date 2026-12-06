@@ -1,19 +1,30 @@
 <section class="sg-home sg-home__section" aria-labelledby="sg-collections-title-{{ section.id }}">
   <div class="sg-home__inner">
-    <div class="sg-home__section-heading"><div><p class="sg-home__eyebrow">{{ section.settings.eyebrow | escape }}</p><h2 id="sg-collections-title-{{ section.id }}" class="sg-home__title">{{ section.settings.heading | escape }}</h2></div></div>
+    {% if section.settings.eyebrow != blank or section.settings.heading != blank %}<div class="sg-home__section-heading"><div>{% if section.settings.eyebrow != blank %}<p class="sg-home__eyebrow">{{ section.settings.eyebrow | escape }}</p>{% endif %}<h2 id="sg-collections-title-{{ section.id }}" class="sg-home__title">{{ section.settings.heading | escape }}</h2></div></div>{% else %}<h2 id="sg-collections-title-{{ section.id }}" class="visually-hidden">Shop by collection</h2>{% endif %}
     {% assign chosen_collections = section.settings.collections %}
-    {% if chosen_collections != blank %}<div class="sg-collections">
-      {% for collection in chosen_collections limit: 3 %}
-        {% assign collection_image = collection.featured_image | default: collection.products.first.featured_image %}
-        {% assign collection_copy = collection.description | strip_html | truncate: 70 %}
-        {% if collection_copy == blank %}{% assign collection_copy = section.settings.card_description %}{% endif %}
-        {% assign collection_image_alt = collection_image.alt | default: collection.title %}
-        <a class="sg-collection" href="{{ collection.url }}">
-          {% if collection_image %}{{ collection_image | image_url: width: 900 | image_tag: widths: '360, 600, 900', sizes: '(min-width: 641px) 33vw, 100vw', loading: 'lazy', alt: collection_image_alt }}{% else %}{{ 'collection-1' | placeholder_svg_tag: 'sg-collection__placeholder' }}{% endif %}
-          <span class="sg-collection__content"><span><strong>{{ collection.title | escape }}</strong><small>{{ collection_copy | escape }}</small></span><span class="sg-collection__arrow" aria-hidden="true">→</span></span>
-        </a>
-      {% endfor %}
-    </div>{% else %}<p class="sg-empty">Choose up to three collections in the Theme Editor to show them here.</p>{% endif %}
+    {% if chosen_collections != blank %}
+      <div class="sg-collections">
+        {% for collection in chosen_collections limit: 3 %}
+          {% assign collection_image = collection.featured_image | default: collection.products.first.featured_image %}
+          {% render 'shop-genie-collection-card', collection: collection, image: collection_image, tier: forloop.index, title: collection.title %}
+        {% endfor %}
+      </div>
+    {% else %}
+      {% assign fallback_handles = 'premium,gold,basic' | split: ',' %}
+      <div class="sg-collections">
+        {% for handle in fallback_handles %}
+          {% assign fallback_collection = collections[handle] | default: collections.all %}
+          {% assign fallback_product = collections.all.products[forloop.index0] %}
+          {% assign collection_image = fallback_collection.featured_image | default: fallback_product.featured_image %}
+          {% case forloop.index %}
+            {% when 1 %}{% assign fallback_title = 'Premium' %}
+            {% when 2 %}{% assign fallback_title = 'Gold' %}
+            {% else %}{% assign fallback_title = 'Basic' %}
+          {% endcase %}
+          {% render 'shop-genie-collection-card', collection: fallback_collection, image: collection_image, tier: forloop.index, title: fallback_title %}
+        {% endfor %}
+      </div>
+    {% endif %}
   </div>
 </section>
 {% schema %}

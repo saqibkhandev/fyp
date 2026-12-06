@@ -1,0 +1,37 @@
+<footer class="sg-footer" aria-label="Footer">
+  <div class="sg-footer__inner">
+    <a class="sg-footer__brand" href="{{ routes.root_url }}">
+      {% if section.settings.logo != blank %}
+        {{ section.settings.logo | image_url: width: 360 | image_tag: widths: '160, 240, 360', sizes: '180px', loading: 'lazy', alt: 'Nest & Find' }}
+      {% else %}
+        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 17 20 5l16 12v18H4z" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M13 35V21h14v14M2 18 20 3l18 15" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>
+      {% endif %}
+      <span><strong>Nest &amp; Find</strong><small>Discover More. Find Better Living.</small></span>
+    </a>
+    <nav class="sg-footer__links" aria-label="Footer navigation">
+      <a href="{{ section.settings.about_link | default: '/pages/about-us' }}">About</a>
+      <a href="{{ section.settings.help_link | default: '/pages/contact' }}">Help</a>
+      <a href="{{ section.settings.shipping_link | default: '/policies/shipping-policy' }}">Shipping</a>
+      <a href="{{ section.settings.returns_link | default: '/policies/refund-policy' }}">Returns</a>
+      <a href="{{ section.settings.privacy_link | default: '/policies/privacy-policy' }}">Privacy</a>
+      <a href="{{ section.settings.contact_link | default: '/pages/contact' }}">Contact</a>
+    </nav>
+    <div class="sg-footer__social" aria-label="Social media">
+      {% if section.settings.instagram_url != blank %}<a href="{{ section.settings.instagram_url }}" aria-label="Instagram">ig</a>{% endif %}
+      {% if section.settings.pinterest_url != blank %}<a href="{{ section.settings.pinterest_url }}" aria-label="Pinterest">p</a>{% endif %}
+      {% if section.settings.youtube_url != blank %}<a href="{{ section.settings.youtube_url }}" aria-label="YouTube">▶</a>{% endif %}
+      {% if section.settings.facebook_url != blank %}<a href="{{ section.settings.facebook_url }}" aria-label="Facebook">f</a>{% endif %}
+    </div>
+    {% form 'customer', class: 'sg-footer__signup' %}
+      <input type="hidden" name="contact[tags]" value="newsletter">
+      <label class="visually-hidden" for="sg-footer-email-{{ section.id }}">Email address</label>
+      <input id="sg-footer-email-{{ section.id }}" type="email" name="contact[email]" value="{{ form.email }}" placeholder="Enter your email" autocomplete="email" required>
+      <button type="submit">Subscribe</button>
+      {% if form.posted_successfully? %}<p class="sg-footer__success">Thanks for subscribing.</p>{% endif %}
+      {% if form.errors %}<div class="sg-footer__error">{{ form.errors | default_errors }}</div>{% endif %}
+    {% endform %}
+  </div>
+</footer>
+{% schema %}
+{"name":"Nest & Find footer","enabled_on":{"templates":["index"]},"settings":[{"type":"image_picker","id":"logo","label":"Footer logo"},{"type":"url","id":"about_link","label":"About link"},{"type":"url","id":"help_link","label":"Help link"},{"type":"url","id":"shipping_link","label":"Shipping link"},{"type":"url","id":"returns_link","label":"Returns link"},{"type":"url","id":"privacy_link","label":"Privacy link"},{"type":"url","id":"contact_link","label":"Contact link"},{"type":"url","id":"instagram_url","label":"Instagram URL"},{"type":"url","id":"pinterest_url","label":"Pinterest URL"},{"type":"url","id":"youtube_url","label":"YouTube URL"},{"type":"url","id":"facebook_url","label":"Facebook URL"}],"presets":[{"name":"Nest & Find footer"}]}
+{% endschema %}

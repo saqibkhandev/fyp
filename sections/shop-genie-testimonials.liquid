@@ -1,14 +1,15 @@
-<section class="sg-home sg-home__section" aria-labelledby="sg-reviews-title-{{ section.id }}">
+<section class="sg-home sg-home__section sg-testimonials-section" aria-labelledby="sg-reviews-title-{{ section.id }}">
   <div class="sg-home__inner">
-    <div class="sg-home__section-heading"><div><p class="sg-home__eyebrow">{{ section.settings.eyebrow | escape }}</p><h2 id="sg-reviews-title-{{ section.id }}" class="sg-home__title">{{ section.settings.heading | escape }}</h2></div></div>
+    <div class="sg-home__section-heading"><div>{% if section.settings.eyebrow != blank %}<p class="sg-home__eyebrow">{{ section.settings.eyebrow | escape }}</p>{% endif %}<h2 id="sg-reviews-title-{{ section.id }}" class="sg-home__title">{{ section.settings.heading | escape }}</h2></div></div>
     <div class="sg-testimonials">
       {% for block in section.blocks %}<article class="sg-testimonial" {{ block.shopify_attributes }}>
+        <div class="sg-testimonial__rating" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
         {% if block.settings.quote != blank %}<blockquote class="sg-testimonial__quote">“{{ block.settings.quote | escape }}”</blockquote>{% else %}<p class="sg-testimonial__quote">{{ section.settings.empty_message | escape }}</p>{% endif %}
-        {% if block.settings.name != blank %}<div class="sg-testimonial__author"><span class="sg-testimonial__avatar" aria-hidden="true">{{ block.settings.name | slice: 0 | upcase | escape }}</span><span><strong>{{ block.settings.name | escape }}</strong>{% if block.settings.context != blank %}<small>{{ block.settings.context | escape }}</small>{% endif %}</span></div>{% endif %}
+        {% if block.settings.name != blank %}<div class="sg-testimonial__author"><span class="sg-testimonial__avatar" aria-hidden="true">{% if block.settings.avatar != blank %}{{ block.settings.avatar | image_url: width: 80 | image_tag: widths: '40, 80', sizes: '40px', loading: 'lazy', alt: '' }}{% else %}{{ block.settings.name | slice: 0 | upcase | escape }}{% endif %}</span><span><strong>{{ block.settings.name | escape }}</strong>{% if block.settings.context != blank %}<small>{{ block.settings.context | escape }}</small>{% endif %}</span></div>{% endif %}
       </article>{% endfor %}
     </div>
   </div>
 </section>
 {% schema %}
-{"name":"Shop Genie testimonials","settings":[{"type":"text","id":"eyebrow","label":"Eyebrow","default":"Notes from our customers"},{"type":"text","id":"heading","label":"Heading","default":"What our customers say"},{"type":"text","id":"empty_message","label":"Empty review message","default":"Add a real customer review here when review content is available."}],"blocks":[{"type":"review","name":"Customer review","limit":3,"settings":[{"type":"textarea","id":"quote","label":"Review text (leave blank until approved)"},{"type":"text","id":"name","label":"Customer name (optional)"},{"type":"text","id":"context","label":"Context (optional)","default":"Customer"}]}],"presets":[{"name":"Shop Genie testimonials","blocks":[{"type":"review"},{"type":"review"},{"type":"review"}]}]}
+{"name":"Shop Genie testimonials","settings":[{"type":"text","id":"eyebrow","label":"Eyebrow","default":"Notes from our customers"},{"type":"text","id":"heading","label":"Heading","default":"What our customers say"},{"type":"text","id":"empty_message","label":"Empty review message","default":"Add a real customer review here when review content is available."}],"blocks":[{"type":"review","name":"Customer review","limit":3,"settings":[{"type":"textarea","id":"quote","label":"Review text (leave blank until approved)"},{"type":"text","id":"name","label":"Customer name (optional)"},{"type":"text","id":"context","label":"Context (optional)","default":"Customer"},{"type":"image_picker","id":"avatar","label":"Customer photo"}]}],"presets":[{"name":"Shop Genie testimonials","blocks":[{"type":"review"},{"type":"review"},{"type":"review"}]}]}
 {% endschema %}

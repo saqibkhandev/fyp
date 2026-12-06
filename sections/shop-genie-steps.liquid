@@ -1,8 +1,8 @@
-<section class="sg-home sg-home__section" aria-labelledby="sg-steps-title-{{ section.id }}" style="background: {{ section.settings.background }}">
+<section class="sg-home sg-home__section sg-steps-section" aria-labelledby="sg-steps-title-{{ section.id }}" style="background: {{ section.settings.background }}">
   <div class="sg-home__inner">
-    <div class="sg-home__section-heading"><div><p class="sg-home__eyebrow">{{ section.settings.eyebrow | escape }}</p><h2 id="sg-steps-title-{{ section.id }}" class="sg-home__title">{{ section.settings.heading | escape }}</h2></div></div>
+    <div class="sg-home__section-heading"><div>{% if section.settings.eyebrow != blank %}<p class="sg-home__eyebrow">{{ section.settings.eyebrow | escape }}</p>{% endif %}<h2 id="sg-steps-title-{{ section.id }}" class="sg-home__title">{{ section.settings.heading | escape }}</h2></div></div>
     <div class="sg-steps">
-      {% for block in section.blocks %}<div class="sg-step" {{ block.shopify_attributes }}><span class="sg-step__icon" aria-hidden="true">{{ block.settings.icon | escape }}</span><span class="sg-step__number">{{ forloop.index | prepend: '0' }}</span><strong>{{ block.settings.title | escape }}</strong><p>{{ block.settings.description | escape }}</p></div>{% endfor %}
+      {% for block in section.blocks %}<div class="sg-step" {{ block.shopify_attributes }}><span class="sg-step__icon" aria-hidden="true">{{ block.settings.icon | escape }}</span><strong><span class="sg-step__number">{{ forloop.index }}.</span> {{ block.settings.title | escape }}</strong><p>{{ block.settings.description | escape }}</p></div>{% endfor %}
     </div>
   </div>
 </section>

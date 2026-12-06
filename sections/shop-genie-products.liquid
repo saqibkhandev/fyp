@@ -1,6 +1,13 @@
-<section class="sg-home sg-home__section" aria-labelledby="sg-products-title-{{ section.id }}">
+<section class="sg-home sg-home__section sg-products-section" aria-labelledby="sg-products-title-{{ section.id }}">
   <div class="sg-home__inner">
-    <div class="sg-home__section-heading"><div><p class="sg-home__eyebrow">{{ section.settings.eyebrow | escape }}</p><h2 id="sg-products-title-{{ section.id }}" class="sg-home__title">{{ section.settings.heading | escape }}</h2></div>{% if section.settings.view_all_link != blank %}<a class="sg-home__link" href="{{ section.settings.view_all_link }}">{{ section.settings.view_all_label | escape }} →</a>{% elsif section.settings.collection != blank %}<a class="sg-home__link" href="{{ section.settings.collection.url }}">{{ section.settings.view_all_label | escape }} →</a>{% endif %}</div>
+    <div class="sg-home__section-heading">
+      <div>
+        {% if section.settings.eyebrow != blank %}<p class="sg-home__eyebrow">{{ section.settings.eyebrow | escape }}</p>{% endif %}
+        <h2 id="sg-products-title-{{ section.id }}" class="sg-home__title">{{ section.settings.heading | escape }}</h2>
+        {% if section.settings.subtitle != blank %}<p class="sg-products__subtitle">{{ section.settings.subtitle | escape }}</p>{% endif %}
+      </div>
+      {% if section.settings.view_all_link != blank %}<a class="sg-home__link" href="{{ section.settings.view_all_link }}">{{ section.settings.view_all_label | escape }} &#8594;</a>{% elsif section.settings.collection != blank %}<a class="sg-home__link" href="{{ section.settings.collection.url }}">{{ section.settings.view_all_label | escape }} &#8594;</a>{% endif %}
+    </div>
     {% if section.settings.collection != blank and section.settings.collection.products_count > 0 %}
       <div class="sg-products">
         {% for product in section.settings.collection.products limit: section.settings.product_count %}
@@ -9,7 +16,7 @@
           {% assign card_image_alt = card_image.alt | default: product.title %}
           <article class="sg-product">
             <a class="sg-product__image" href="{{ product.url }}" aria-label="{{ product.title | escape }}">
-              {% if card_image %}{{ card_image | image_url: width: 850 | image_tag: widths: '320, 480, 650, 850', sizes: '(min-width: 990px) 25vw, (min-width: 641px) 33vw, 50vw', loading: 'lazy', alt: card_image_alt }}{% else %}{{ 'product-1' | placeholder_svg_tag: 'sg-product__placeholder' }}{% endif %}
+              {% if card_image %}{{ card_image | image_url: width: 850 | image_tag: widths: '320, 480, 650, 850', sizes: '(min-width: 1200px) 19vw, (min-width: 990px) 20vw, (min-width: 641px) 33vw, 50vw', loading: 'lazy', alt: card_image_alt }}{% else %}{{ 'product-1' | placeholder_svg_tag: 'sg-product__placeholder' }}{% endif %}
             </a>
             <div class="sg-product__details"><a class="sg-product__title" href="{{ product.url }}">{{ product.title | escape }}</a><div class="sg-product__price">{% if selected_variant.compare_at_price > selected_variant.price %}<s class="sg-product__compare">{{ selected_variant.compare_at_price | money }}</s>{% endif %}{{ selected_variant.price | money }}</div>
               {% if product.available %}<div class="sg-product__form">{% render 'quick-add', product: product, section_id: section.id %}</div>{% else %}<button class="sg-product__add" type="button" disabled>{{ section.settings.sold_out_label | escape }}</button>{% endif %}
@@ -17,9 +24,9 @@
           </article>
         {% endfor %}
       </div>
-    {% else %}<p class="sg-empty">Select a collection with products in this section’s settings to feature your live Shopify catalog.</p>{% endif %}
+    {% else %}<p class="sg-empty">Add products and images to the selected collection to feature them here.</p>{% endif %}
   </div>
 </section>
 {% schema %}
-{"name":"Shop Genie products","settings":[{"type":"text","id":"eyebrow","label":"Eyebrow","default":"Made for your home"},{"type":"text","id":"heading","label":"Heading","default":"Featured furniture"},{"type":"collection","id":"collection","label":"Product collection"},{"type":"range","id":"product_count","label":"Products to show","min":2,"max":8,"step":1,"default":4},{"type":"url","id":"view_all_link","label":"View all link (optional)"},{"type":"text","id":"view_all_label","label":"View all label","default":"View all products"},{"type":"text","id":"sold_out_label","label":"Sold out label","default":"Sold out"}],"presets":[{"name":"Shop Genie products"}]}
+{"name":"Shop Genie products","settings":[{"type":"text","id":"eyebrow","label":"Eyebrow","default":"Handpicked for your home"},{"type":"text","id":"heading","label":"Heading","default":"Featured Furniture"},{"type":"text","id":"subtitle","label":"Subtitle","default":"Handpicked pieces for modern living."},{"type":"collection","id":"collection","label":"Product collection"},{"type":"range","id":"product_count","label":"Products to show","min":2,"max":8,"step":1,"default":5},{"type":"url","id":"view_all_link","label":"View all link (optional)"},{"type":"text","id":"view_all_label","label":"View all label","default":"View all products"},{"type":"text","id":"sold_out_label","label":"Sold out label","default":"Sold out"}],"presets":[{"name":"Shop Genie products"}]}
 {% endschema %}
