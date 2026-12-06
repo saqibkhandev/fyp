@@ -5,6 +5,7 @@
   type="module"
   fetchpriority="low"
 ></script>
+<script src="{{ 'shop-genie-collection.js' | asset_url }}" defer></script>
 
 {% javascript %}
   const url = new URL(window.location.href);
@@ -60,32 +61,67 @@
       {% endif %}
 
       {% paginate collection.products by products_per_page %}
-        {% capture children %}
-          {% for product in collection.products %}
-            <li
-              id="{{ section.id }}-{{ product.id }}"
-              class="product-grid__item product-grid__item--{{ forloop.index0 }}"
-              data-page="{{ paginate.current_page }}"
-              data-product-id="{{ product.id }}"
-              ref="cards[]"
-            >
-              {% content_for 'block',
-                type: '_product-card',
-                id: 'product-card',
-                closest.product: product,
-                product_view_context: 'collection'
-              %}
-            </li>
-          {% endfor %}
-        {% endcapture %}
+        {% if paginate.items.size == 0 %}
+          {% assign suggestion_tags = collection.all_tags | slice: 0, 4 %}
+          {% assign empty_image = collection.image | default: collections.all.products.first.featured_image %}
+          <div class="sg-collection-empty" role="status">
+            {% if empty_image != blank %}
+              <div class="sg-collection-empty__visual">
+                {{ empty_image | image_url: width: 500 | image_tag: widths: '240, 360, 500', sizes: '(max-width: 749px) 38vw, 240px', loading: 'lazy', alt: collection.title }}
+              </div>
+            {% endif %}
+            <div class="sg-collection-empty__message">
+              <h2>No products match these filters</h2>
+              <p>Try different filters or explore a search suggestion.</p>
+            </div>
+            {% if suggestion_tags != blank %}
+              <div class="sg-collection-empty__suggestions">
+                <h3>Suggestions</h3>
+                <div>
+                  {% for suggestion in suggestion_tags %}
+                    <a href="{{ routes.search_url }}?q={{ suggestion | url_encode }}&type=product">{{ suggestion | escape }}</a>
+                  {% endfor %}
+                </div>
+              </div>
+            {% endif %}
+          </div>
+        {% else %}
+          {% capture children %}
+            {% for product in collection.products %}
+              <li
+                id="{{ section.id }}-{{ product.id }}"
+                class="product-grid__item product-grid__item--{{ forloop.index0 }}"
+                data-page="{{ paginate.current_page }}"
+                data-product-id="{{ product.id }}"
+                ref="cards[]"
+              >
+                {% content_for 'block',
+                  type: '_product-card',
+                  id: 'product-card',
+                  closest.product: product,
+                  product_view_context: 'collection'
+                %}
+                {% assign product_models = product.media | where: 'media_type', 'model' %}
+                <div class="sg-collection-card-actions">
+                  <button class="sg-collection-wishlist" type="button" data-sg-wishlist data-product-id="{{ product.id }}" data-product-title="{{ product.title | escape }}" data-product-url="{{ product.url }}" aria-label="Save {{ product.title | escape }} to wishlist" aria-pressed="false">
+                    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 8.8c0 5.1-8.8 10.2-8.8 10.2S3.2 13.9 3.2 8.8a4.3 4.3 0 0 1 7.4-2.9L12 7.4l1.4-1.5a4.3 4.3 0 0 1 7.4 2.9Z"/></svg>
+                  </button>
+                </div>
+                {% if product_models.size > 0 %}
+                  <div class="sg-collection-media-badges" aria-label="3D and AR available"><span>3D</span><span>AR</span></div>
+                {% endif %}
+              </li>
+            {% endfor %}
+          {% endcapture %}
 
-        {% render 'product-grid',
-          section: section,
-          children: children,
-          products: collection.products,
-          paginate: paginate,
-          enable_infinite_scroll: section.settings.enable_infinite_scroll
-        %}
+          {% render 'product-grid',
+            section: section,
+            children: children,
+            products: collection.products,
+            paginate: paginate,
+            enable_infinite_scroll: section.settings.enable_infinite_scroll
+          %}
+        {% endif %}
       {% endpaginate %}
     </div>
   </results-list>

@@ -11,6 +11,10 @@
   "type": "footer",
   "name": "t:names.footer",
   "sections": {
+    "shop_genie_collection_footer": {
+      "type": "shop-genie-collection-footer",
+      "settings": {}
+    },
     "footer_m9NzUG": {
       "type": "footer",
       "blocks": {
@@ -193,6 +197,7 @@
     }
   },
   "order": [
+    "shop_genie_collection_footer",
     "footer_m9NzUG",
     "footer_utilities_jLGE8U"
   ]

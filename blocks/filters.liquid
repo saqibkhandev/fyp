@@ -303,6 +303,10 @@
                 %}
               {% endif %}
 
+              {% if request.page_type == 'collection' %}
+                {% render 'sg-collection-layout-controls' %}
+              {% endif %}
+
               {% if block_settings.enable_grid_density %}
                 {% render 'grid-density-controls', viewport: 'desktop' %}
               {% endif %}
@@ -398,6 +402,9 @@
       {% endif %}
       {% if block_settings.enable_grid_density %}
         {% render 'grid-density-controls', viewport: 'mobile' %}
+      {% endif %}
+      {% if request.page_type == 'collection' %}
+        {% render 'sg-collection-layout-controls' %}
       {% endif %}
     </div>
   </div>

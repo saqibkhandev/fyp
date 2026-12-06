@@ -54,8 +54,8 @@
   endif
   if cart_bubble_color_override
     if section.settings.bubble_style == 'custom'
-      assign cart_bubble_background = section.settings.bubble_background_color | default: section.settings.text_color_top | default: settings.page_text_color
-      assign cart_bubble_text = section.settings.bubble_text_color | default: section.settings.background_color_top | default: settings.page_background_color
+      assign cart_bubble_background = section.settings.text_color_top | default: settings.page_text_color
+      assign cart_bubble_text = section.settings.background_color_top | default: settings.page_background_color
     elsif section.settings.text_color_top != blank
       assign cart_bubble_background = section.settings.text_color_top
       if section.settings.background_color_top != blank
@@ -83,14 +83,14 @@
   capture logo
     content_for 'block', type: '_header-logo', id: 'header-logo'
   endcapture
-  if template.name == 'index'
+  if template.name == 'index' or template.name == 'collection'
     capture logo
       render 'sg-home-header-brand', logo: logo
     endcapture
   endif
 
   capture menu
-    if template.name == 'index'
+    if template.name == 'index' or template.name == 'collection'
       render 'sg-home-header-nav'
     else
       content_for 'block', type: '_header-menu', id: 'header-menu'
@@ -1168,13 +1168,6 @@
     opacity: 1;
   }
 
-  @starting-style {
-    .localization-wrapper:not([hidden]) {
-      translate: 0 20px;
-      opacity: 0;
-    }
-  }
-
   dropdown-localization-component {
     position: relative;
     background-color: transparent;
@@ -1745,20 +1738,6 @@
         }
       ],
       "default": "default"
-    },
-    {
-      "type": "color",
-      "id": "bubble_background_color",
-      "label": "t:settings.background",
-      "placeholder": "t:settings.default",
-      "visible_if": "{{ section.settings.bubble_style == 'custom' }}"
-    },
-    {
-      "type": "color",
-      "id": "bubble_text_color",
-      "label": "t:settings.text",
-      "placeholder": "t:settings.default",
-      "visible_if": "{{ section.settings.bubble_style == 'custom' }}"
     },
     {
       "type": "header",
