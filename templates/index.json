@@ -489,11 +489,6 @@
                 "heading": "What Our Customers Say",
                 "empty_message": "Add a real customer review here when review content is available."
             }
-        },
-        "shop_genie_footer": {
-            "type": "shop-genie-footer",
-            "name": "Nest \u0026 Find footer",
-            "settings": {}
         }
     },
     "order": [
@@ -504,7 +499,6 @@
         "shop_genie_testimonials",
         "hero_banner_CkNBQt",
         "hero_jVaWmY",
-        "product_list_fa6P9H",
-        "shop_genie_footer"
+        "product_list_fa6P9H"
     ]
 }

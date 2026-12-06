@@ -38,6 +38,13 @@
           </li>
         {%- endfor -%}
       </ul>
+    {%- else -%}
+      <span class="cart-totals__item cart-totals__original">
+        <span class="cart-totals__original-label">{{ 'content.cart_subtotal' | t }}</span>
+        <span class="cart-totals__original-value cart-secondary-typography" data-testid="cart-subtotal-value">
+          <bdi>{{ cart.items_subtotal_price | money }}</bdi>
+        </span>
+      </span>
     {%- endif -%}
   </div>
 

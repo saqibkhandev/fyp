@@ -1,0 +1,42 @@
+{% liquid
+  assign cart_collections = section.settings.collections
+  if cart_collections == blank
+    assign cart_collections = collections
+  endif
+  assign shown_collection_count = 0
+%}
+{% if cart_collections != blank %}
+  <section class="sg-cart-collections" aria-label="Explore collections">
+    <div class="sg-cart-collections__grid">
+      {% for collection in cart_collections %}
+        {% if shown_collection_count < 3 and collection.handle != 'all' and collection.handle != 'frontpage' and collection.products_count > 0 %}
+          {% assign collection_image = collection.featured_image | default: collection.products.first.featured_image %}
+          <a class="sg-cart-collection sg-cart-collection--{{ shown_collection_count | plus: 1 }}" href="{{ collection.url }}">
+            <span class="sg-cart-collection__copy">
+              <strong>{{ collection.title | escape }}</strong>
+              <small>{{ collection.products_count }} products</small>
+              <span class="sg-cart-collection__arrow" aria-hidden="true">→</span>
+            </span>
+            {% if collection_image != blank %}
+              {{ collection_image | image_url: width: 720 | image_tag: class: 'sg-cart-collection__image', widths: '240, 360, 540, 720', sizes: '(max-width: 749px) 90vw, 33vw', loading: 'lazy', alt: collection.title }}
+            {% else %}
+              <span class="sg-cart-collection__placeholder" aria-hidden="true"></span>
+            {% endif %}
+          </a>
+          {% assign shown_collection_count = shown_collection_count | plus: 1 %}
+        {% endif %}
+      {% endfor %}
+    </div>
+  </section>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Cart collection cards",
+  "enabled_on": { "templates": ["cart"] },
+  "settings": [
+    { "type": "collection_list", "id": "collections", "label": "Collections to feature", "limit": 3 }
+  ],
+  "presets": [{ "name": "Cart collection cards" }]
+}
+{% endschema %}

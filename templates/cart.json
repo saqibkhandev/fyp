@@ -15,8 +15,8 @@
           "type": "_cart-title",
           "static": true,
           "settings": {
-            "title": "Cart",
-            "show_count": true,
+            "title": "Your cart",
+            "show_count": false,
             "type_preset": "h4",
             "alignment": "left",
             "padding-block-start": 0,
@@ -246,10 +246,17 @@
         "padding-block-start": 48,
         "padding-block-end": 48
       }
+    },
+    "shop_genie_cart_collections": {
+      "type": "shop-genie-cart-collections",
+      "settings": {
+        "collections": []
+      }
     }
   },
   "order": [
     "cart-section",
+    "shop_genie_cart_collections",
     "product_list_NNFgcy"
   ]
 }

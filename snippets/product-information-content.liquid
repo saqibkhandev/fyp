@@ -94,6 +94,18 @@
     {% assign product_href = '#ProductInformation-' | append: section_id %}
     {% render 'skip-to-content-link', href: product_href, text: 'accessibility.skip_to_product_info' %}
   {% endif %}
+  {% if request.page_type == 'product' %}
+    {% assign product_breadcrumb_collection = product.collections | first %}
+    <nav class="sg-product-breadcrumb" aria-label="Breadcrumb">
+      <a href="{{ routes.root_url }}">Home</a>
+      {% if product_breadcrumb_collection %}
+        <span aria-hidden="true">/</span>
+        <a href="{{ product_breadcrumb_collection.url }}">{{ product_breadcrumb_collection.title | escape }}</a>
+      {% endif %}
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{{ product.title | escape }}</span>
+    </nav>
+  {% endif %}
   <product-component
     class="{{ product_grid_class }}"
     data-product-grid-content

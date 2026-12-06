@@ -1,6 +1,6 @@
 <nav class="sg-header-nav" aria-label="Main navigation">
   <a href="{{ routes.root_url }}"{% if template.name == 'index' %} aria-current="page"{% endif %}>Home</a>
-  <a href="{{ routes.collections_url }}/all"{% if template.name == 'collection' %} aria-current="page"{% endif %}>Collections</a>
+  <a href="{{ routes.collections_url }}/all"{% if template.name == 'collection' or template.name == 'product' %} aria-current="page"{% endif %}>Collections</a>
   <a href="{{ pages['ai-assistant'].url | default: '/pages/ai-assistant' }}">AI Assistant</a>
   <a href="{{ pages['ar-studio'].url | default: '/pages/ar-studio' }}">AR Studio</a>
 </nav>

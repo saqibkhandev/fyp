@@ -83,18 +83,12 @@
   capture logo
     content_for 'block', type: '_header-logo', id: 'header-logo'
   endcapture
-  if template.name == 'index' or template.name == 'collection'
-    capture logo
-      render 'sg-home-header-brand', logo: logo
-    endcapture
-  endif
+  capture logo
+    render 'sg-home-header-brand', logo: logo
+  endcapture
 
   capture menu
-    if template.name == 'index' or template.name == 'collection'
-      render 'sg-home-header-nav'
-    else
-      content_for 'block', type: '_header-menu', id: 'header-menu'
-    endif
+    render 'sg-home-header-nav'
   endcapture
 
   capture drawer_menu
