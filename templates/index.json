@@ -1,504 +1,529 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
-    "sections": {
-        "hero_banner_CkNBQt": {
-            "type": "hero-banner",
-            "blocks": {
-                "feature_CEyMdK": {
-                    "type": "feature",
-                    "settings": {
-                        "title": "3D Visualization",
-                        "text": "See every detail"
-                    }
-                },
-                "feature_eeC4aj": {
-                    "type": "feature",
-                    "settings": {
-                        "title": "3D Visualization",
-                        "text": "See every detail"
-                    }
-                },
-                "feature_mk6UaX": {
-                    "type": "feature",
-                    "settings": {
-                        "title": "3D Visualization",
-                        "text": "See every detail"
-                    }
-                }
-            },
-            "block_order": [
-                "feature_CEyMdK",
-                "feature_eeC4aj",
-                "feature_mk6UaX"
-            ],
-            "name": "Hero AR Showcase",
-            "settings": {
-                "bg_color": "#f8f5f0",
-                "kicker": "FURNITURE ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¢ DECOR ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¢ A SMARTER WAY TO SHOP",
-                "heading": "Discover it. View it.\nMake it yours.",
-                "description": "\u003cp\u003eBeautiful furniture. Real-time 3D viewing. AI-powered product hunting. All in one place for a home you\u0027ll love.\u003c/p\u003e",
-                "button_text": "Explore Collection",
-                "button_link": "",
-                "button_color": "#b25d46",
-                "main_image": "shopify://shop_images/Gemini_Generated_Image_z7mpd5z7mpd5z7mp.jpg",
-                "featured_product": "",
-                "padding_top": 60,
-                "padding_bottom": 60
-            },
-            "disabled": true
-        },
-        "hero_jVaWmY": {
-            "type": "hero",
-            "blocks": {
-                "text_YLPk4p": {
-                    "type": "text",
-                    "name": "t:names.heading",
-                    "settings": {
-                        "text": "\u003cp\u003eBrowse our latest products\u003c/p\u003e",
-                        "width": "fit-content",
-                        "max_width": "normal",
-                        "alignment": "left",
-                        "type_preset": "h2",
-                        "font": "var(--font-body--family)",
-                        "font_size": "1rem",
-                        "line_height": "normal",
-                        "letter_spacing": "normal",
-                        "case": "none",
-                        "wrap": "pretty",
-                        "text_color": "{{ settings.color_palette.background }}",
-                        "background": false,
-                        "background_color": "#00000026",
-                        "corner_radius": 0,
-                        "padding-block-start": 0,
-                        "padding-block-end": 0,
-                        "padding-inline-start": 0,
-                        "padding-inline-end": 0
-                    },
-                    "blocks": {}
-                },
-                "button_H9gpTf": {
-                    "type": "button",
-                    "name": "t:names.button",
-                    "settings": {
-                        "label": "Shop all",
-                        "link": "shopify://collections/all",
-                        "open_in_new_tab": false,
-                        "style_class": "button-custom",
-                        "custom_button_background": "rgba(0,0,0,0)",
-                        "custom_button_text": "{{ settings.color_palette.background }}",
-                        "custom_button_border": "{{ settings.color_palette.background }}",
-                        "link_text_color": "",
-                        "width": "fit-content",
-                        "custom_width": 100,
-                        "width_mobile": "fit-content",
-                        "custom_width_mobile": 100
-                    },
-                    "blocks": {}
-                }
-            },
-            "block_order": [
-                "text_YLPk4p",
-                "button_H9gpTf"
-            ],
-            "name": "t:names.hero",
-            "settings": {
-                "media_type_1": "image",
-                "media_type_2": "image",
-                "stack_media_on_mobile": false,
-                "custom_mobile_media": false,
-                "media_type_1_mobile": "image",
-                "media_type_2_mobile": "image",
-                "link": "",
-                "open_in_new_tab": false,
-                "content_direction": "column",
-                "vertical_on_mobile": true,
-                "horizontal_alignment": "space-between",
-                "vertical_alignment": "flex-end",
-                "align_baseline": true,
-                "horizontal_alignment_flex_direction_column": "center",
-                "vertical_alignment_flex_direction_column": "flex-end",
-                "gap": 24,
-                "section_width": "page-width",
-                "section_height": "medium",
-                "section_height_custom": 50,
-                "background_color": "rgba(0,0,0,0)",
-                "toggle_overlay": true,
-                "overlay_color": "#12121266",
-                "overlay_style": "solid",
-                "gradient_direction": "to bottom",
-                "blurred_reflection": false,
-                "reflection_opacity": 75,
-                "padding-block-start": 100,
-                "padding-block-end": 72
-            },
-            "disabled": true
-        },
-        "product_list_fa6P9H": {
-            "type": "product-list",
-            "blocks": {
-                "static-header": {
-                    "type": "_product-list-content",
-                    "name": "t:names.header",
-                    "static": true,
-                    "settings": {
-                        "content_direction": "row",
-                        "vertical_on_mobile": false,
-                        "horizontal_alignment": "space-between",
-                        "vertical_alignment": "flex-end",
-                        "align_baseline": true,
-                        "horizontal_alignment_flex_direction_column": "flex-start",
-                        "vertical_alignment_flex_direction_column": "center",
-                        "gap": 12,
-                        "width": "fill",
-                        "custom_width": 100,
-                        "width_mobile": "fill",
-                        "custom_width_mobile": 100,
-                        "height": "fit",
-                        "custom_height": 100,
-                        "background_media": "none",
-                        "background_color": "",
-                        "video_position": "cover",
-                        "background_image_position": "cover",
-                        "border": "none",
-                        "border_width": 1,
-                        "border_opacity": 100,
-                        "border_color": "",
-                        "border_radius": 0,
-                        "padding-block-start": 0,
-                        "padding-block-end": 0,
-                        "padding-inline-start": 0,
-                        "padding-inline-end": 0
-                    },
-                    "blocks": {
-                        "product_list_text_YFtzcL": {
-                            "type": "_product-list-text",
-                            "name": "t:names.collection_title",
-                            "settings": {
-                                "text": "\u003ch3\u003e{{ closest.collection.title }}\u003c/h3\u003e",
-                                "width": "fit-content",
-                                "max_width": "normal",
-                                "alignment": "left",
-                                "type_preset": "h4",
-                                "font": "var(--font-body--family)",
-                                "font_size": "1rem",
-                                "line_height": "normal",
-                                "letter_spacing": "normal",
-                                "case": "none",
-                                "wrap": "pretty",
-                                "text_color": "",
-                                "background": false,
-                                "background_color": "#00000026",
-                                "corner_radius": 0,
-                                "padding-block-start": 0,
-                                "padding-block-end": 0,
-                                "padding-inline-start": 0,
-                                "padding-inline-end": 0
-                            },
-                            "blocks": {}
-                        },
-                        "product_list_button_MWeP9V": {
-                            "type": "_product-list-button",
-                            "name": "t:names.product_list_button",
-                            "settings": {
-                                "label": "View all",
-                                "open_in_new_tab": false,
-                                "style_class": "link",
-                                "custom_button_background": "{{ settings.color_palette.foreground }}",
-                                "custom_button_text": "{{ settings.color_palette.background }}",
-                                "custom_button_border": "{{ settings.color_palette.background }}",
-                                "link_text_color": "",
-                                "width": "fit-content",
-                                "custom_width": 100,
-                                "width_mobile": "fit-content",
-                                "custom_width_mobile": 100
-                            },
-                            "blocks": {}
-                        }
-                    },
-                    "block_order": [
-                        "product_list_text_YFtzcL",
-                        "product_list_button_MWeP9V"
-                    ]
-                },
-                "static-product-card": {
-                    "type": "_product-card",
-                    "name": "t:names.product_card",
-                    "static": true,
-                    "settings": {
-                        "product_card_gap": 4,
-                        "background_color": "",
-                        "border": "none",
-                        "border_width": 1,
-                        "border_opacity": 100,
-                        "border_color": "",
-                        "border_radius": 0,
-                        "padding-block-start": 0,
-                        "padding-block-end": 0,
-                        "padding-inline-start": 0,
-                        "padding-inline-end": 0
-                    },
-                    "blocks": {
-                        "product_card_gallery_677WP3": {
-                            "type": "_product-card-gallery",
-                            "name": "t:names.product_card_media",
-                            "settings": {
-                                "image_ratio": "adapt",
-                                "border": "none",
-                                "border_width": 1,
-                                "border_opacity": 100,
-                                "border_color": "",
-                                "border_radius": 0,
-                                "padding-block-start": 0,
-                                "padding-block-end": 0,
-                                "padding-inline-start": 0,
-                                "padding-inline-end": 0
-                            },
-                            "blocks": {}
-                        },
-                        "product_title_YXxMTj": {
-                            "type": "product-title",
-                            "name": "t:names.product_title",
-                            "settings": {
-                                "width": "100%",
-                                "max_width": "normal",
-                                "alignment": "left",
-                                "type_preset": "rte",
-                                "font": "var(--font-body--family)",
-                                "font_size": "1rem",
-                                "line_height": "normal",
-                                "letter_spacing": "normal",
-                                "case": "none",
-                                "wrap": "pretty",
-                                "text_color": "",
-                                "background": false,
-                                "background_color": "#00000026",
-                                "corner_radius": 0,
-                                "padding-block-start": 4,
-                                "padding-block-end": 0,
-                                "padding-inline-start": 0,
-                                "padding-inline-end": 0
-                            },
-                            "blocks": {}
-                        },
-                        "price_JQzVV4": {
-                            "type": "price",
-                            "name": "t:names.product_price",
-                            "settings": {
-                                "show_sale_price_first": true,
-                                "show_installments": false,
-                                "show_tax_info": false,
-                                "type_preset": "h6",
-                                "width": "100%",
-                                "alignment": "left",
-                                "font": "var(--font-body--family)",
-                                "font_size": "1rem",
-                                "line_height": "normal",
-                                "letter_spacing": "normal",
-                                "case": "none",
-                                "text_color": "",
-                                "padding-block-start": 0,
-                                "padding-block-end": 0,
-                                "padding-inline-start": 0,
-                                "padding-inline-end": 0
-                            },
-                            "blocks": {}
-                        }
-                    },
-                    "block_order": [
-                        "product_card_gallery_677WP3",
-                        "product_title_YXxMTj",
-                        "price_JQzVV4"
-                    ]
-                }
-            },
-            "disabled": true,
-            "name": "t:names.product_list",
-            "settings": {
-                "collection": "all",
-                "layout_type": "grid",
-                "carousel_on_mobile": false,
-                "max_products": 8,
-                "columns": 4,
-                "mobile_columns": "2",
-                "mobile_card_size": "60cqw",
-                "columns_gap": 8,
-                "rows_gap": 24,
-                "icons_style": "arrow",
-                "icons_shape": "none",
-                "section_width": "page-width",
-                "horizontal_alignment": "flex-start",
-                "gap": 28,
-                "background_color": "{{ settings.color_palette.background }}",
-                "padding-block-start": 48,
-                "padding-block-end": 48
-            }
-        },
+  "sections": {
+    "179684783722b480f1": {
+      "type": "_blocks",
+      "blocks": {
         "shop_genie_hero": {
-            "type": "shop-genie-hero",
-            "blocks": {
-                "benefit-quality": {
-                    "type": "benefit",
-                    "settings": {
-                        "icon": "3D",
-                        "title": "3D Visualization",
-                        "text": "See every detail"
-                    }
-                },
-                "benefit-discovery": {
-                    "type": "benefit",
-                    "settings": {
-                        "icon": "AR",
-                        "title": "AR in Your Room",
-                        "text": "Try before you buy"
-                    }
-                },
-                "benefit-confidence": {
-                    "type": "benefit",
-                    "settings": {
-                        "icon": "AI",
-                        "title": "AI Finds for You",
-                        "text": "Compare smarter prices"
-                    }
-                }
-            },
-            "block_order": [
-                "benefit-quality",
-                "benefit-discovery",
-                "benefit-confidence"
-            ],
-            "name": "Shop Genie hero",
-            "settings": {
-                "eyebrow": "FURNITURE Â· DECOR Â· A SMARTER WAY TO SHOP",
-                "heading": "Discover it. View it.\nMake it yours.",
-                "description": "\u003cp\u003eBeautiful furniture. Real-time 3D viewing. AI-powered product hunting. All in one place for a home you\u0027ll love.\u003c/p\u003e",
-                "button_label": "Explore Collection",
-                "button_link": "shopify://collections/all",
-                "image": "shopify://shop_images/Gemini_Generated_Image_z7mpd5z7mpd5z7mp.jpg",
-                "tag_title": "See it in your room",
-                "tag_text": "Try the look and feel before you buy.",
-                "benefits_label": "Shop smarter, live better"
-            }
-        },
-        "shop_genie_collections": {
-            "type": "shop-genie-collections",
-            "name": "Shop Genie collections",
-            "settings": {
-                "eyebrow": "",
-                "heading": "",
-                "collections": [],
-                "card_description": "Explore considered pieces for every room."
-            }
-        },
-        "shop_genie_products": {
-            "type": "shop-genie-products",
-            "name": "Shop Genie products",
-            "settings": {
-                "eyebrow": "",
-                "heading": "Featured Furniture",
-                "collection": "all",
-                "product_count": 5,
-                "view_all_label": "View all products",
-                "sold_out_label": "Sold out",
-                "subtitle": "Handpicked pieces for modern living."
-            }
-        },
-        "shop_genie_steps": {
-            "type": "shop-genie-steps",
-            "blocks": {
-                "step-explore": {
-                    "type": "step",
-                    "settings": {
-                        "icon": "01",
-                        "title": "Explore",
-                        "description": "Browse or search for furniture from our curated collection."
-                    }
-                },
-                "step-match": {
-                    "type": "step",
-                    "settings": {
-                        "icon": "3D",
-                        "title": "View in 3D or AR",
-                        "description": "See realistic 3D models or place items in your room with AR."
-                    }
-                },
-                "step-details": {
-                    "type": "step",
-                    "settings": {
-                        "icon": "AI",
-                        "title": "Get Smarter Recommendations",
-                        "description": "Use AI to find the best deals across top stores."
-                    }
-                },
-                "step-shop": {
-                    "type": "step",
-                    "settings": {
-                        "icon": "OK",
-                        "title": "Make it Yours",
-                        "description": "Choose and shop with confidence."
-                    }
-                }
-            },
-            "block_order": [
-                "step-explore",
-                "step-match",
-                "step-details",
-                "step-shop"
-            ],
-            "name": "Shop Genie shopping steps",
-            "settings": {
-                "eyebrow": "",
-                "heading": "How Nest \u0026 Find Works",
-                "background": "#F7F3EB"
-            }
-        },
-        "shop_genie_testimonials": {
-            "type": "shop-genie-testimonials",
-            "blocks": {
-                "review-one": {
-                    "type": "review",
-                    "settings": {
-                        "quote": "The 3D and AR experience is incredible! I could see exactly how the sofa fits in my living room.",
-                        "name": "Sarah M.",
-                        "context": "Verified Buyer"
-                    }
-                },
-                "review-two": {
-                    "type": "review",
-                    "settings": {
-                        "quote": "Saved so much time comparing prices. The AI assistant found the best deal for my chair!",
-                        "name": "James T.",
-                        "context": "Verified Buyer"
-                    }
-                },
-                "review-three": {
-                    "type": "review",
-                    "settings": {
-                        "quote": "Beautiful collection and such a smooth experience from search to delivery. Highly recommend!",
-                        "name": "Priya K.",
-                        "context": "Verified Buyer"
-                    }
-                }
-            },
-            "block_order": [
-                "review-one",
-                "review-two",
-                "review-three"
-            ],
-            "name": "Shop Genie testimonials",
-            "settings": {
-                "eyebrow": "",
-                "heading": "What Our Customers Say",
-                "empty_message": "Add a real customer review here when review content is available."
-            }
+          "type": "shop-genie-hero",
+          "settings": {
+            "desktop_width_percent": 100,
+            "eyebrow": "TECH · STYLE · HOME · BEAUTY · TRAVEL",
+            "heading": "Discover it. View it.\\nMake it yours.",
+            "description": "Thoughtful finds across tech, fashion, home, beauty and travel—all in one easy place.",
+            "button_label": "Explore Collection",
+            "button_link": "shopify://collections/all",
+            "lifestyle_image": "shopify://shop_images/nest-find-marketplace-hero-39dab737.png",
+            "phone_image": "shopify://shop_images/nest-find-marketplace-hero-preview-0feff1bc.png",
+            "phone_caption": "Discover everyday finds",
+            "featured_product": "adjustable-skipping-rope",
+            "benefit_1_image": "shopify://shop_images/nf-fyp-20261206-19.png",
+            "benefit_1_title": "Curated finds",
+            "benefit_1_text": "Explore across categories",
+            "benefit_2_image": "shopify://shop_images/nf-fyp-20261206-17.png",
+            "benefit_2_title": "Everyday essentials",
+            "benefit_2_text": "From style to home",
+            "benefit_3_image": "shopify://shop_images/nf-fyp-20261206-20.png",
+            "benefit_3_title": "Find your next favorite",
+            "benefit_3_text": "Browse at your own pace",
+            "background_color": "#F8F5EE",
+            "text_color": "#183D32",
+            "accent_color": "#2F5B49",
+            "card_color": "#FFFFFF"
+          },
+          "blocks": {}
         }
+      },
+      "block_order": [
+        "shop_genie_hero"
+      ],
+      "settings": {
+        "content_direction": "row",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "space-between",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "flex-start",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 12,
+        "section_width": "full-width",
+        "section_height": "small",
+        "section_height_custom": 50,
+        "background_media": "none",
+        "background_color": "",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_color": "",
+        "border_radius": 0,
+        "padding-block-start": 0,
+        "padding-block-end": 48
+      }
     },
-    "order": [
-        "shop_genie_hero",
-        "shop_genie_collections",
-        "shop_genie_products",
-        "shop_genie_steps",
-        "shop_genie_testimonials",
-        "hero_banner_CkNBQt",
-        "hero_jVaWmY",
-        "product_list_fa6P9H"
-    ]
+    "shop_genie_collections": {
+      "type": "shop-genie-collections",
+      "name": "Shop Genie collections",
+      "settings": {
+        "eyebrow": "SHOP BY CATEGORY",
+        "heading": "A good find for every day",
+        "collections": [],
+        "card_description": "Explore more thoughtful finds in this collection."
+      }
+    },
+    "shop_genie_products": {
+      "type": "shop-genie-products",
+      "name": "Shop Genie products",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Fresh finds, all in one place",
+        "subtitle": "Browse a changing mix of useful picks across tech, style, home, beauty and travel.",
+        "collection": "all",
+        "product_count": 5,
+        "view_all_link": "shopify://collections/all",
+        "view_all_label": "View all products",
+        "sold_out_label": "Sold out"
+      }
+    },
+    "shop_genie_steps": {
+      "type": "shop-genie-steps",
+      "blocks": {
+        "step-explore": {
+          "type": "step",
+          "settings": {
+            "title": "Explore",
+            "description": "Browse finds across tech, fashion, home, beauty and travel."
+          }
+        },
+        "step-match": {
+          "type": "step",
+          "settings": {
+            "title": "Compare",
+            "description": "Take a closer look at product details to find what suits you."
+          }
+        },
+        "step-details": {
+          "type": "step",
+          "settings": {
+            "title": "Choose",
+            "description": "Pick the items you love and continue to the product page."
+          }
+        },
+        "step-shop": {
+          "type": "step",
+          "settings": {
+            "title": "Make it yours",
+            "description": "Find something for your everyday."
+          }
+        }
+      },
+      "block_order": [
+        "step-explore",
+        "step-match",
+        "step-details",
+        "step-shop"
+      ],
+      "name": "Shop Genie shopping steps",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Finding your next favorite is simple",
+        "background": "#f7f3eb"
+      }
+    },
+    "shop_genie_testimonials": {
+      "type": "shop-genie-testimonials",
+      "blocks": {
+        "review-one": {
+          "type": "review",
+          "settings": {
+            "quote": "The 3D and AR experience is incredible! I could see exactly how the sofa fits in my living room.",
+            "name": "Sarah M.",
+            "context": "Verified Buyer"
+          }
+        },
+        "review-two": {
+          "type": "review",
+          "settings": {
+            "quote": "Saved so much time comparing prices. The AI assistant found the best deal for my chair!",
+            "name": "James T.",
+            "context": "Verified Buyer"
+          }
+        },
+        "review-three": {
+          "type": "review",
+          "settings": {
+            "quote": "Beautiful collection and such a smooth experience from search to delivery. Highly recommend!",
+            "name": "Priya K.",
+            "context": "Verified Buyer"
+          }
+        }
+      },
+      "block_order": [
+        "review-one",
+        "review-two",
+        "review-three"
+      ],
+      "disabled": true,
+      "name": "Shop Genie testimonials",
+      "settings": {
+        "eyebrow": "",
+        "heading": "What Our Customers Say",
+        "empty_message": "Add a real customer review here when review content is available."
+      }
+    },
+    "hero_banner_CkNBQt": {
+      "type": "hero-banner",
+      "blocks": {
+        "feature_CEyMdK": {
+          "type": "feature",
+          "settings": {
+            "title": "3D Visualization",
+            "text": "See every detail"
+          }
+        },
+        "feature_eeC4aj": {
+          "type": "feature",
+          "settings": {
+            "title": "3D Visualization",
+            "text": "See every detail"
+          }
+        },
+        "feature_mk6UaX": {
+          "type": "feature",
+          "settings": {
+            "title": "3D Visualization",
+            "text": "See every detail"
+          }
+        }
+      },
+      "block_order": [
+        "feature_CEyMdK",
+        "feature_eeC4aj",
+        "feature_mk6UaX"
+      ],
+      "disabled": true,
+      "name": "Hero AR Showcase",
+      "settings": {
+        "bg_color": "#f8f5f0",
+        "kicker": "FURNITURE ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¢ DECOR ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¢ A SMARTER WAY TO SHOP",
+        "heading": "Discover it. View it.\nMake it yours.",
+        "description": "<p>Beautiful furniture. Real-time 3D viewing. AI-powered product hunting. All in one place for a home you'll love.</p>",
+        "button_text": "Explore Collection",
+        "button_link": "",
+        "button_color": "#b25d46",
+        "featured_product": "",
+        "padding_top": 24,
+        "padding_bottom": 24
+      }
+    },
+    "hero_jVaWmY": {
+      "type": "hero",
+      "blocks": {
+        "text_YLPk4p": {
+          "type": "text",
+          "name": "t:names.heading",
+          "settings": {
+            "text": "<p>Browse our latest products</p>",
+            "width": "fit-content",
+            "max_width": "normal",
+            "alignment": "left",
+            "type_preset": "h2",
+            "font": "var(--font-body--family)",
+            "font_size": "1rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "text_color": "{{ settings.color_palette.background }}",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "button_H9gpTf": {
+          "type": "button",
+          "name": "t:names.button",
+          "settings": {
+            "label": "Shop all",
+            "link": "shopify://collections/all",
+            "open_in_new_tab": false,
+            "style_class": "button-custom",
+            "custom_button_background": "rgba(0,0,0,0)",
+            "custom_button_text": "{{ settings.color_palette.background }}",
+            "custom_button_border": "{{ settings.color_palette.background }}",
+            "link_text_color": "",
+            "width": "fit-content",
+            "custom_width": 100,
+            "width_mobile": "fit-content",
+            "custom_width_mobile": 100
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "text_YLPk4p",
+        "button_H9gpTf"
+      ],
+      "disabled": true,
+      "name": "t:names.hero",
+      "settings": {
+        "media_type_1": "image",
+        "media_type_2": "image",
+        "stack_media_on_mobile": false,
+        "custom_mobile_media": false,
+        "media_type_1_mobile": "image",
+        "media_type_2_mobile": "image",
+        "link": "",
+        "open_in_new_tab": false,
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "space-between",
+        "vertical_alignment": "flex-end",
+        "align_baseline": true,
+        "horizontal_alignment_flex_direction_column": "center",
+        "vertical_alignment_flex_direction_column": "flex-end",
+        "gap": 24,
+        "section_width": "page-width",
+        "section_height": "medium",
+        "section_height_custom": 50,
+        "background_color": "rgba(0,0,0,0)",
+        "toggle_overlay": true,
+        "overlay_color": "#12121266",
+        "overlay_style": "solid",
+        "gradient_direction": "to bottom",
+        "blurred_reflection": false,
+        "reflection_opacity": 75,
+        "padding-block-start": 24,
+        "padding-block-end": 24
+      }
+    },
+    "product_list_fa6P9H": {
+      "type": "product-list",
+      "blocks": {
+        "static-header": {
+          "type": "_product-list-content",
+          "name": "t:names.header",
+          "static": true,
+          "settings": {
+            "content_direction": "row",
+            "vertical_on_mobile": false,
+            "horizontal_alignment": "space-between",
+            "vertical_alignment": "flex-end",
+            "align_baseline": true,
+            "horizontal_alignment_flex_direction_column": "flex-start",
+            "vertical_alignment_flex_direction_column": "center",
+            "gap": 12,
+            "width": "fill",
+            "custom_width": 100,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "custom_height": 100,
+            "background_media": "none",
+            "background_color": "",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_color": "",
+            "border_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "product_list_text_YFtzcL": {
+              "type": "_product-list-text",
+              "name": "t:names.collection_title",
+              "settings": {
+                "text": "<h3>{{ closest.collection.title }}</h3>",
+                "width": "fit-content",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "h4",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "text_color": "",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "product_list_button_MWeP9V": {
+              "type": "_product-list-button",
+              "name": "t:names.product_list_button",
+              "settings": {
+                "label": "View all",
+                "open_in_new_tab": false,
+                "style_class": "link",
+                "custom_button_background": "{{ settings.color_palette.foreground }}",
+                "custom_button_text": "{{ settings.color_palette.background }}",
+                "custom_button_border": "{{ settings.color_palette.background }}",
+                "link_text_color": "",
+                "width": "fit-content",
+                "custom_width": 100,
+                "width_mobile": "fit-content",
+                "custom_width_mobile": 100
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "product_list_text_YFtzcL",
+            "product_list_button_MWeP9V"
+          ]
+        },
+        "static-product-card": {
+          "type": "_product-card",
+          "name": "t:names.product_card",
+          "static": true,
+          "settings": {
+            "product_card_gap": 4,
+            "background_color": "",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_color": "",
+            "border_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "product_card_gallery_677WP3": {
+              "type": "_product-card-gallery",
+              "name": "t:names.product_card_media",
+              "settings": {
+                "image_ratio": "adapt",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_color": "",
+                "border_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "product_title_YXxMTj": {
+              "type": "product-title",
+              "name": "t:names.product_title",
+              "settings": {
+                "width": "100%",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "rte",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "text_color": "",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 4,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "price_JQzVV4": {
+              "type": "price",
+              "name": "t:names.product_price",
+              "settings": {
+                "show_sale_price_first": true,
+                "show_installments": false,
+                "show_tax_info": false,
+                "type_preset": "h6",
+                "width": "100%",
+                "alignment": "left",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "text_color": "",
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "product_card_gallery_677WP3",
+            "product_title_YXxMTj",
+            "price_JQzVV4"
+          ]
+        }
+      },
+      "disabled": true,
+      "name": "t:names.product_list",
+      "settings": {
+        "collection": "all",
+        "layout_type": "grid",
+        "carousel_on_mobile": false,
+        "max_products": 8,
+        "columns": 4,
+        "mobile_columns": "2",
+        "mobile_card_size": "60cqw",
+        "columns_gap": 8,
+        "rows_gap": 24,
+        "icons_style": "arrow",
+        "icons_shape": "none",
+        "section_width": "page-width",
+        "horizontal_alignment": "flex-start",
+        "gap": 28,
+        "background_color": "{{ settings.color_palette.background }}",
+        "padding-block-start": 24,
+        "padding-block-end": 24
+      }
+    }
+  },
+  "order": [
+    "179684783722b480f1",
+    "shop_genie_collections",
+    "shop_genie_products",
+    "shop_genie_steps",
+    "shop_genie_testimonials",
+    "hero_banner_CkNBQt",
+    "hero_jVaWmY",
+    "product_list_fa6P9H"
+  ]
 }

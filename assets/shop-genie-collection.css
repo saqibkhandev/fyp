@@ -7,7 +7,7 @@ body:has(.sg-collection-hero) {
   background: var(--sg-collection-cream);
 }
 
-/* Keep the Nest & Find navigation compact and persistent on collection pages. */
+/* Keep the Shop Genie navigation compact and persistent on collection pages. */
 body:has(.sg-collection-hero) #header-group .shopify-section:has(.announcement-bar) { display: none; }
 body:has(.sg-collection-hero) #header-component {
   --color-foreground: 42 43 35;

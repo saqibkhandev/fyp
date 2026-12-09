@@ -2,11 +2,11 @@
   <div class="sg-footer__inner">
     <a class="sg-footer__brand" href="{{ routes.root_url }}">
       {% if section.settings.logo != blank %}
-        {{ section.settings.logo | image_url: width: 360 | image_tag: widths: '160, 240, 360', sizes: '180px', loading: 'lazy', alt: 'Nest & Find' }}
+        {{ section.settings.logo | image_url: width: 360 | image_tag: widths: '160, 240, 360', sizes: '180px', loading: 'lazy', alt: 'Shop Genie' }}
       {% else %}
         <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 17 20 5l16 12v18H4z" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M13 35V21h14v14M2 18 20 3l18 15" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>
       {% endif %}
-      <span><strong>Nest &amp; Find</strong><small>Discover More. Find Better Living.</small></span>
+      <span><strong>Shop Genie</strong><small>Discover More. Find Better Living.</small></span>
     </a>
     <nav class="sg-footer__links" aria-label="Footer navigation">
       <a href="{{ section.settings.about_link | default: '/pages/about-us' }}">About</a>
@@ -33,5 +33,5 @@
   </div>
 </div>
 {% schema %}
-{"name":"Nest & Find footer","enabled_on":{"groups":["footer"]},"settings":[{"type":"image_picker","id":"logo","label":"Footer logo"},{"type":"url","id":"about_link","label":"About link"},{"type":"url","id":"help_link","label":"Help link"},{"type":"url","id":"shipping_link","label":"Shipping link"},{"type":"url","id":"returns_link","label":"Returns link"},{"type":"url","id":"privacy_link","label":"Privacy link"},{"type":"url","id":"contact_link","label":"Contact link"},{"type":"url","id":"instagram_url","label":"Instagram URL"},{"type":"url","id":"pinterest_url","label":"Pinterest URL"},{"type":"url","id":"youtube_url","label":"YouTube URL"},{"type":"url","id":"facebook_url","label":"Facebook URL"}],"presets":[{"name":"Nest & Find footer"}]}
+{"name":"Shop Genie footer","enabled_on":{"groups":["footer"]},"settings":[{"type":"image_picker","id":"logo","label":"Footer logo"},{"type":"url","id":"about_link","label":"About link"},{"type":"url","id":"help_link","label":"Help link"},{"type":"url","id":"shipping_link","label":"Shipping link"},{"type":"url","id":"returns_link","label":"Returns link"},{"type":"url","id":"privacy_link","label":"Privacy link"},{"type":"url","id":"contact_link","label":"Contact link"},{"type":"url","id":"instagram_url","label":"Instagram URL"},{"type":"url","id":"pinterest_url","label":"Pinterest URL"},{"type":"url","id":"youtube_url","label":"YouTube URL"},{"type":"url","id":"facebook_url","label":"Facebook URL"}],"presets":[{"name":"Shop Genie footer"}]}
 {% endschema %}

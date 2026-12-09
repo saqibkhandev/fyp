@@ -1,4 +1,4 @@
-﻿/* Nest & Find cart page styling. Cart quantities, discounts and checkout remain native Shopify controls. */
+﻿/* Shop Genie cart page styling. Cart quantities, discounts and checkout remain native Shopify controls. */
 body:has(main[data-template='cart']) {
   --sg-cart-ink: #24251f;
   --sg-cart-muted: #77766d;

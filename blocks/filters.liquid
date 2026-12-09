@@ -1276,12 +1276,18 @@
     opacity: 1;
     transform: translateY(0);
     transition: transform var(--animation-values), opacity var(--animation-values);
+    animation: facets-clear-all-enter 180ms ease-out both;
   }
 
-  @starting-style {
-    .facets__clear-all--active {
+  @keyframes facets-clear-all-enter {
+    from {
       opacity: 0;
       transform: translateY(100%);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
     }
   }
 
