@@ -27,7 +27,11 @@
         style="{% render 'spacing-style', settings: section.settings %}"
       >
         <div class="cart-page__title">
-          {%- content_for 'block', id: 'cart-page-title', type: '_cart-title', force_empty: true %}
+          <div class="sg-cart-title-main">
+            {%- content_for 'block', id: 'cart-page-title', type: '_cart-title', force_empty: true %}
+            <p>Your next great find is just a click away.</p>
+          </div>
+          <a class="sg-cart-continue" href="{{ routes.all_products_collection_url }}"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M19 12H5m6 6-6-6 6-6"/></svg> Continue shopping</a>
         </div>
         <div class="cart-page__items">
           {%- content_for 'block', id: 'cart-page-items', type: '_cart-products', force_empty: true %}
@@ -48,7 +52,7 @@
       <div class="cart-page__title">
         <div class="sg-cart-title-main">
           {%- content_for 'block', id: 'cart-page-title', type: '_cart-title' %}
-          <p>Review your items, update quantities, and proceed to checkout.</p>
+          <p>{% if cart.empty? %}Your next great find is just a click away.{% else %}Review your items, update quantities, and proceed to checkout.{% endif %}</p>
         </div>
         <a class="sg-cart-continue" href="{{ routes.all_products_collection_url }}"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M19 12H5m6 6-6-6 6-6"/></svg> Continue shopping</a>
       </div>
@@ -74,7 +78,6 @@
       {%- unless cart.empty? -%}
         <div class="cart-page__summary">
           <h2 class="sg-cart-summary-title">Order summary</h2>
-          <div class="sg-cart-summary-shipping"><span>Shipping</span><span>Calculated at checkout</span></div>
           {%- content_for 'block', id: 'cart-page-summary', type: '_cart-summary' -%}
         </div>
       {%- endunless -%}

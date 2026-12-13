@@ -146,6 +146,7 @@ body:has(#MainContent[data-template="product"]) #header-component .header-action
 }
 
 #MainContent[data-template="product"] .product-information__media {
+  width: 100%;
   min-width: 0;
 }
 

@@ -127,6 +127,13 @@
                 {{ 'content.product_information' | t }}
               </th>
               <th
+                id="productPrice"
+                scope="col"
+                role="columnheader"
+              >
+                {{ 'content.price' | t }}
+              </th>
+              <th
                 id="quantity"
                 scope="col"
                 role="columnheader"
@@ -300,6 +307,10 @@
                     {%- endif -%}
                   </div>
 
+                  {% if context != 'drawer' %}
+                  </td>
+                  <td class="cart-items__unit-price-cell" role="cell" headers="productPrice">
+                  {% endif %}
                   <div class="cart-items__unit-price-wrapper">
                     <div>
                       {% if item.original_price != item.final_price %}
@@ -335,7 +346,7 @@
                       {% endif %}
                     </div>
                   </div>
-                </td>
+                  </td>
                 <td
                   class="cart-items__quantity"
                   role="cell"

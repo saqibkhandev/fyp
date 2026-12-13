@@ -5,8 +5,12 @@
   endif
   assign shown_collection_count = 0
 %}
-{% if cart_collections != blank %}
+  {% if cart_collections != blank %}
   <section class="sg-cart-collections" aria-label="Explore collections">
+    <div class="sg-cart-collections__intro">
+      <h2>Find something you’ll love</h2>
+      <p>Browse a few of our favorite collections.</p>
+    </div>
     <div class="sg-cart-collections__grid">
       {% for collection in cart_collections %}
         {% if shown_collection_count < 3 and collection.handle != 'all' and collection.handle != 'frontpage' and collection.products_count > 0 %}
@@ -15,7 +19,7 @@
             <span class="sg-cart-collection__copy">
               <strong>{{ collection.title | escape }}</strong>
               <small>{{ collection.products_count }} products</small>
-              <span class="sg-cart-collection__arrow" aria-hidden="true">→</span>
+              <span class="sg-cart-collection__arrow" aria-hidden="true">&rarr;</span>
             </span>
             {% if collection_image != blank %}
               {{ collection_image | image_url: width: 720 | image_tag: class: 'sg-cart-collection__image', widths: '240, 360, 540, 720', sizes: '(max-width: 749px) 90vw, 33vw', loading: 'lazy', alt: collection.title }}
