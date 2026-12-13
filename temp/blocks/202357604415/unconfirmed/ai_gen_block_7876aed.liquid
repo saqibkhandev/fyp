@@ -1,0 +1,222 @@
+{% doc %}
+  @prompt
+    Build a replacement product media gallery for the current product page, following the existing theme's project structure, component patterns, styling conventions and descriptive naming. Do not introduce AI branding or AI references in filenames, identifiers, classes, labels or comments. Use the current product's actual media dynamically, with its featured image visible immediately, fully contained without cropping. Use a reliable single-image layout with accessible selectable thumbnails for additional images, independent of the existing broken carousel. Match the current warm cream background and understated rounded styling. Expose appropriate editable settings. Keep the existing product title, price, variant picker, quantity, purchase buttons, description and product disclosures unchanged. Replace only the gallery beside those details, without creating duplicate purchase controls or changing the rest of the store. Do not hardcode product names or image URLs, invent media, or add reviews or claims. Show an empty state only when the product truly has no media.
+{% enddoc %}
+{% assign gallery_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .product-media-gallery-{{ gallery_id }} {
+    display: block;
+    width: {{ block.settings.desktop_width_percent }}%;
+    max-width: 100%;
+    color: {{ block.settings.text_color }};
+  }
+
+  .product-media-gallery-{{ gallery_id }}__stage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    aspect-ratio: {{ block.settings.image_ratio }};
+    overflow: hidden;
+    background: {{ block.settings.background_color }};
+    border-radius: {{ block.settings.corner_radius }}px;
+  }
+
+  .product-media-gallery-{{ gallery_id }}__image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .product-media-gallery-{{ gallery_id }}__empty {
+    width: 100%;
+    height: 100%;
+  }
+
+  .product-media-gallery-{{ gallery_id }}__empty svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    color: {{ block.settings.text_color }};
+    opacity: 0.22;
+  }
+
+  .product-media-gallery-{{ gallery_id }}__thumbnails {
+    display: flex;
+    gap: {{ block.settings.thumbnail_gap }}px;
+    overflow-x: auto;
+    padding: 12px 2px 3px;
+  }
+
+  .product-media-gallery-{{ gallery_id }}__thumb {
+    display: block;
+    flex: 0 0 {{ block.settings.thumbnail_size }}px;
+    width: {{ block.settings.thumbnail_size }}px;
+    height: {{ block.settings.thumbnail_size }}px;
+    padding: 3px;
+    border: 1px solid {{ block.settings.border_color }};
+    border-radius: {{ block.settings.corner_radius | divided_by: 2 }}px;
+    background: {{ block.settings.background_color }};
+    cursor: pointer;
+  }
+
+  .product-media-gallery-{{ gallery_id }}__thumb[aria-pressed="true"] {
+    border: 2px solid {{ block.settings.text_color }};
+  }
+
+  .product-media-gallery-{{ gallery_id }}__thumb:focus-visible {
+    outline: 2px solid {{ block.settings.text_color }};
+    outline-offset: 3px;
+  }
+
+  .product-media-gallery-{{ gallery_id }}__thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: inherit;
+  }
+
+  @media screen and (max-width: 749px) {
+    .product-media-gallery-{{ gallery_id }} {
+      width: 100%;
+    }
+  }
+{% endstyle %}
+
+<product-media-gallery-{{ gallery_id }} class="product-media-gallery-{{ gallery_id }}" {{ block.shopify_attributes }}>
+  {% if product != blank and product.media.size > 0 %}
+    {% assign featured_media = product.featured_media | default: product.media.first %}
+    <div class="product-media-gallery-{{ gallery_id }}__stage" aria-live="polite">
+      {% if featured_media.media_type == 'image' %}
+        <img class="product-media-gallery-{{ gallery_id }}__image" src="{{ featured_media | image_url: width: 1600 }}" alt="{{ featured_media.alt | default: product.title | escape }}" width="{{ featured_media.preview_image.width }}" height="{{ featured_media.preview_image.height }}" loading="eager" fetchpriority="high" data-gallery-main>
+      {% else %}
+        {{ featured_media | media_tag: image_size: '1600x', class: 'product-media-gallery-' | append: gallery_id | append: '__image' }}
+      {% endif %}
+    </div>
+    {% if product.media.size > 1 %}
+      <div class="product-media-gallery-{{ gallery_id }}__thumbnails" role="group" aria-label="Product media">
+        {% for media in product.media %}
+          {% if media.media_type == 'image' %}
+            <button class="product-media-gallery-{{ gallery_id }}__thumb" type="button" aria-label="Show image {{ forloop.index }}" aria-pressed="{% if media.id == featured_media.id %}true{% else %}false{% endif %}" data-full-image="{{ media | image_url: width: 1600 }}" data-alt="{{ media.alt | default: product.title | escape }}" data-width="{{ media.preview_image.width }}" data-height="{{ media.preview_image.height }}">
+              <img src="{{ media | image_url: width: 160 }}" alt="" width="{{ media.preview_image.width }}" height="{{ media.preview_image.height }}" loading="lazy">
+            </button>
+          {% endif %}
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% else %}
+    <div class="product-media-gallery-{{ gallery_id }}__stage">
+      <div class="product-media-gallery-{{ gallery_id }}__empty">{{ 'image' | placeholder_svg_tag }}</div>
+    </div>
+  {% endif %}
+</product-media-gallery-{{ gallery_id }}>
+
+<script>
+  (() => {
+    const tagName = 'product-media-gallery-{{ gallery_id }}';
+    if (customElements.get(tagName)) return;
+    class ProductMediaGallery extends HTMLElement {
+      connectedCallback() {
+        this.mainImage = this.querySelector('[data-gallery-main]');
+        this.querySelectorAll('.product-media-gallery-{{ gallery_id }}__thumb').forEach((button) => {
+          button.addEventListener('click', () => {
+            if (!this.mainImage) return;
+            this.mainImage.src = button.dataset.fullImage;
+            this.mainImage.alt = button.dataset.alt;
+            this.mainImage.width = button.dataset.width;
+            this.mainImage.height = button.dataset.height;
+            this.querySelectorAll('.product-media-gallery-{{ gallery_id }}__thumb').forEach((thumb) => thumb.setAttribute('aria-pressed', String(thumb === button)));
+          });
+        });
+      }
+    }
+    customElements.define(tagName, ProductMediaGallery);
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Product media gallery",
+  "settings": [
+    {
+      "type": "range",
+      "id": "desktop_width_percent",
+      "label": "Desktop width",
+      "min": 50,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 100
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "label": "Image ratio",
+      "options": [
+        { "value": "1 / 1", "label": "Square" },
+        { "value": "4 / 5", "label": "Portrait" },
+        { "value": "4 / 3", "label": "Landscape" }
+      ],
+      "default": "1 / 1"
+    },
+    {
+      "type": "range",
+      "id": "thumbnail_size",
+      "label": "Thumbnail size",
+      "min": 48,
+      "max": 112,
+      "step": 8,
+      "unit": "px",
+      "default": 72
+    },
+    {
+      "type": "range",
+      "id": "thumbnail_gap",
+      "label": "Thumbnail spacing",
+      "min": 4,
+      "max": 20,
+      "step": 2,
+      "unit": "px",
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "corner_radius",
+      "label": "Corner radius",
+      "min": 0,
+      "max": 24,
+      "step": 2,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background",
+      "default": "#F8F5EE"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text and focus",
+      "default": "#183D32"
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Thumbnail border",
+      "default": "#E9E3D8"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product media gallery"
+    }
+  ],
+  "tag": null,
+  "class": "product-media-gallery-block"
+}
+{% endschema %}
