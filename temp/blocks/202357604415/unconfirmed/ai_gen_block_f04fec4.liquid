@@ -1,6 +1,117 @@
+{% doc %}
+  @prompt
+    Create a replacement product-image gallery block for the default product page. The current gallery is blank despite the product having a valid featured image. Use the currently viewed product's real media dynamically, never a hardcoded product, image URL, or placeholder. Show its featured image immediately in a simple, reliable layout that does not depend on the existing gallery's carousel. Include selectable thumbnails when multiple images exist, a responsive layout, accessible image descriptions and controls, and a clear empty state only for products with no images. Match the existing Nest & Find product page's warm cream background, subtle rounded corners, and restrained styling. Keep images fully visible without cropping. Make relevant appearance settings editable. This replaces only the image gallery beside the existing product details; preserve the title, price, variants, quantity selector, add-to-cart, accelerated checkout, description, and the rest of the store. Do not add ratings, badges, inventory claims, or other invented content.
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-product-gallery-{{ ai_gen_id }} {
+    display: block;
+    width: {{ block.settings.desktop_width_percent }}%;
+    max-width: 100%;
+    color: {{ block.settings.text_color }};
+  }
+  .ai-product-gallery-{{ ai_gen_id }}__stage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    aspect-ratio: {{ block.settings.image_ratio }};
+    padding: {{ block.settings.image_padding }}px;
+    overflow: hidden;
+    border-radius: {{ block.settings.corner_radius }}px;
+    background: {{ block.settings.background_color }};
+  }
+  .ai-product-gallery-{{ ai_gen_id }}__image { display: block; width: 100%; height: 100%; object-fit: contain; }
+  .ai-product-gallery-{{ ai_gen_id }}__thumbs { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+  .ai-product-gallery-{{ ai_gen_id }}__thumb {
+    display: block;
+    width: {{ block.settings.thumbnail_size }}px;
+    height: {{ block.settings.thumbnail_size }}px;
+    padding: 3px;
+    overflow: hidden;
+    border: 1px solid {{ block.settings.border_color }};
+    border-radius: {{ block.settings.thumbnail_radius }}px;
+    background: {{ block.settings.background_color }};
+    cursor: pointer;
+  }
+  .ai-product-gallery-{{ ai_gen_id }}__thumb[aria-pressed="true"] { border: 2px solid {{ block.settings.text_color }}; }
+  .ai-product-gallery-{{ ai_gen_id }}__thumb:focus-visible { outline: 2px solid {{ block.settings.text_color }}; outline-offset: 3px; }
+  .ai-product-gallery-{{ ai_gen_id }}__thumb img { display: block; width: 100%; height: 100%; object-fit: contain; }
+  .ai-product-gallery-{{ ai_gen_id }}__empty {
+    display: flex; min-height: 220px; width: 100%; align-items: center; justify-content: center;
+    padding: 24px; border-radius: {{ block.settings.corner_radius }}px;
+    background: {{ block.settings.background_color }}; color: {{ block.settings.text_color }}; text-align: center;
+  }
+  @media screen and (max-width: 749px) {
+    .ai-product-gallery-{{ ai_gen_id }} { width: 100%; }
+    .ai-product-gallery-{{ ai_gen_id }}__stage { aspect-ratio: {{ block.settings.image_ratio_mobile }}; }
+  }
+{% endstyle %}
+
+<product-media-gallery-{{ ai_gen_id }} class="ai-product-gallery-{{ ai_gen_id }}" {{ block.shopify_attributes }}>
+  {% if product != blank and product.media.size > 0 %}
+    {% assign initial_media = product.featured_media | default: product.media.first %}
+    <div class="ai-product-gallery-{{ ai_gen_id }}__stage">
+      <img class="ai-product-gallery-{{ ai_gen_id }}__image" src="{{ initial_media | image_url: width: 1600 }}" srcset="{{ initial_media | image_url: width: 600 }} 600w, {{ initial_media | image_url: width: 1000 }} 1000w, {{ initial_media | image_url: width: 1600 }} 1600w" sizes="(min-width: 750px) 50vw, 100vw" alt="{{ initial_media.alt | default: product.title | escape }}" width="{{ initial_media.preview_image.width }}" height="{{ initial_media.preview_image.height }}" loading="eager" fetchpriority="high" data-gallery-main>
+    </div>
+    {% if product.media.size > 1 %}
+      <div class="ai-product-gallery-{{ ai_gen_id }}__thumbs" role="group" aria-label="Select product image">
+        {% for media in product.media %}
+          {% if media.preview_image %}
+            <button class="ai-product-gallery-{{ ai_gen_id }}__thumb" type="button" aria-label="Show image {{ forloop.index }}: {{ media.alt | default: product.title | escape }}" aria-pressed="{% if media.id == initial_media.id %}true{% else %}false{% endif %}" data-gallery-thumb data-image="{{ media | image_url: width: 1600 }}" data-srcset="{{ media | image_url: width: 600 }} 600w, {{ media | image_url: width: 1000 }} 1000w, {{ media | image_url: width: 1600 }} 1600w" data-alt="{{ media.alt | default: product.title | escape }}" data-width="{{ media.preview_image.width }}" data-height="{{ media.preview_image.height }}">
+              <img src="{{ media.preview_image | image_url: width: 160 }}" alt="" width="{{ media.preview_image.width }}" height="{{ media.preview_image.height }}" loading="lazy">
+            </button>
+          {% endif %}
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% else %}
+    <div class="ai-product-gallery-{{ ai_gen_id }}__empty">This product has no images yet.</div>
+  {% endif %}
+</product-media-gallery-{{ ai_gen_id }}>
+
+<script>
+  (() => {
+    const tagName = 'product-media-gallery-{{ ai_gen_id }}';
+    if (customElements.get(tagName)) return;
+    class ProductMediaGallery extends HTMLElement {
+      connectedCallback() {
+        this.mainImage = this.querySelector('[data-gallery-main]');
+        if (!this.mainImage) return;
+        this.querySelectorAll('[data-gallery-thumb]').forEach((button) => {
+          button.addEventListener('click', () => {
+            this.mainImage.src = button.dataset.image;
+            this.mainImage.srcset = button.dataset.srcset;
+            this.mainImage.alt = button.dataset.alt;
+            this.mainImage.width = button.dataset.width;
+            this.mainImage.height = button.dataset.height;
+            this.querySelectorAll('[data-gallery-thumb]').forEach((thumb) => thumb.setAttribute('aria-pressed', String(thumb === button)));
+          });
+        });
+      }
+    }
+    customElements.define(tagName, ProductMediaGallery);
+  })();
+</script>
+
 {% schema %}
- {
-   "name": "AI_Block",
-   "tag": "shopify-ai-generated-block"
- }
+{
+  "name": "Product media gallery",
+  "settings": [
+    { "type": "range", "id": "desktop_width_percent", "label": "Desktop width", "min": 50, "max": 100, "step": 5, "unit": "%", "default": 100 },
+    { "type": "select", "id": "image_ratio", "label": "Image ratio on desktop", "options": [{ "value": "1 / 1", "label": "Square" }, { "value": "4 / 5", "label": "Portrait" }, { "value": "3 / 2", "label": "Landscape" }], "default": "1 / 1" },
+    { "type": "select", "id": "image_ratio_mobile", "label": "Image ratio on mobile", "options": [{ "value": "1 / 1", "label": "Square" }, { "value": "4 / 5", "label": "Portrait" }, { "value": "3 / 2", "label": "Landscape" }], "default": "1 / 1" },
+    { "type": "color", "id": "background_color", "label": "Background", "default": "#f8f5ee" },
+    { "type": "color", "id": "text_color", "label": "Text and focus", "default": "#183d32" },
+    { "type": "color", "id": "border_color", "label": "Thumbnail border", "default": "#e9e3d8" },
+    { "type": "range", "id": "corner_radius", "label": "Image corner radius", "min": 0, "max": 32, "step": 2, "unit": "px", "default": 12 },
+    { "type": "range", "id": "thumbnail_size", "label": "Thumbnail size", "min": 48, "max": 120, "step": 8, "unit": "px", "default": 72 },
+    { "type": "range", "id": "thumbnail_radius", "label": "Thumbnail corner radius", "min": 0, "max": 20, "step": 2, "unit": "px", "default": 6 },
+    { "type": "range", "id": "image_padding", "label": "Image padding", "min": 0, "max": 40, "step": 5, "unit": "px", "default": 10 }
+  ],
+  "presets": [{ "name": "Product media gallery" }],
+  "tag": null,
+  "class": "product-media-gallery-block"
+}
 {% endschema %}
