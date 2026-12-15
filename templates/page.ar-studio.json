@@ -1,0 +1,33 @@
+{
+  "sections": {
+    "main": {
+      "type": "hero-banner",
+      "blocks": {
+        "camera": {
+          "type": "feature",
+          "settings": {
+            "title": "Allow camera",
+            "text": "Let us access your camera to start AR."
+          }
+        },
+        "scan": {
+          "type": "feature",
+          "settings": {
+            "title": "Scan your floor",
+            "text": "Move your phone to detect the space."
+          }
+        },
+        "try": {
+          "type": "feature",
+          "settings": {
+            "title": "Try it in your room",
+            "text": "See how a piece fits before you buy."
+          }
+        }
+      },
+      "block_order": ["camera", "scan", "try"],
+      "settings": {}
+    }
+  },
+  "order": ["main"]
+}

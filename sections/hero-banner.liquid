@@ -1,438 +1,144 @@
 {% comment %}
-  Section: Hero AR Showcase
-  Description: A dynamic two-column hero section with product overlays and feature blocks.
+  Image-led AR showcase. All copy, imagery, colors and links are configurable in the theme editor.
 {% endcomment %}
+{% assign ar_overlay_alpha = section.settings.overlay_opacity | divided_by: 100.0 %}
 
 <style>
-  .ar-hero-section {
-    background-color: {{ section.settings.bg_color }};
-    padding: {{ section.settings.padding_top }}px 5%;
-    padding-bottom: {{ section.settings.padding_bottom }}px;
-    font-family: var(--font-body-family), sans-serif;
+  #ar-showcase-{{ section.id }} {
+    --ar-ink: {{ section.settings.text_color }};
+    --ar-accent: {{ section.settings.button_color }};
+    --ar-surface: {{ section.settings.card_color }};
+    --ar-space: clamp(1rem, 3vw, 2.25rem);
+    color: var(--ar-ink);
+    background: {{ section.settings.bg_color }};
+    padding: {{ section.settings.padding_top }}px var(--ar-space) {{ section.settings.padding_bottom }}px;
   }
-  .ar-hero-container {
-    max-width: 1440px;
-    margin: 0 auto;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 40px;
+  #ar-showcase-{{ section.id }} .ar-shell { max-width: {{ section.settings.max_width }}px; margin-inline: auto; }
+  #ar-showcase-{{ section.id }} .ar-stage {
+    min-height: clamp(32rem, 54vw, 46rem); position: relative; isolation: isolate; overflow: hidden;
+    display: flex; align-items: center; border-radius: {{ section.settings.corner_radius }}px; background: #e9e3d8;
   }
-  .ar-hero-content {
-    flex: 1 1 40%;
-    min-width: 300px;
+  #ar-showcase-{{ section.id }} .ar-stage-media,
+  #ar-showcase-{{ section.id }} .ar-stage-media img,
+  #ar-showcase-{{ section.id }} .ar-stage-media svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  #ar-showcase-{{ section.id }} .ar-stage-media img { object-fit: cover; }
+  #ar-showcase-{{ section.id }} .ar-stage-media:after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, {{ section.settings.overlay_color | color_modify: 'alpha', ar_overlay_alpha }} 0%, rgba(0,0,0,0) 67%); }
+  #ar-showcase-{{ section.id }} .ar-copy { position: relative; z-index: 1; width: min(42%, 34rem); padding: clamp(1.5rem, 5vw, 4.5rem); }
+  #ar-showcase-{{ section.id }} .ar-kicker { margin: 0 0 1rem; font-size: .68rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+  #ar-showcase-{{ section.id }} .ar-heading { margin: 0; max-width: 11ch; font-family: var(--font-heading-family), Georgia, serif; font-size: clamp(2.8rem, 6vw, 5.7rem); line-height: .98; letter-spacing: -.045em; }
+  #ar-showcase-{{ section.id }} .ar-description { max-width: 29rem; margin-top: 1.25rem; font-size: clamp(.9rem, 1.2vw, 1.05rem); line-height: 1.55; }
+  #ar-showcase-{{ section.id }} .ar-description p { margin: 0; }
+  #ar-showcase-{{ section.id }} .ar-button { display: inline-flex; align-items: center; gap: .75rem; margin-top: 1.35rem; padding: .85rem 1.35rem; border-radius: 99px; background: var(--ar-accent); color: {{ section.settings.button_text_color }}; text-decoration: none; font-weight: 650; transition: transform .2s ease, filter .2s ease; }
+  #ar-showcase-{{ section.id }} .ar-button:hover { transform: translateY(-2px); filter: brightness(.94); }
+  #ar-showcase-{{ section.id }} .ar-button svg { width: 1rem; }
+  #ar-showcase-{{ section.id }} .ar-product { position: absolute; z-index: 2; top: var(--ar-space); right: var(--ar-space); width: min(17rem, 30%); padding: 1rem; border: 1px solid rgba(40,35,27,.08); border-radius: 1rem; background: var(--ar-surface); color: var(--ar-ink); text-decoration: none; box-shadow: 0 12px 36px rgba(35,28,20,.12); backdrop-filter: blur(12px); }
+  #ar-showcase-{{ section.id }} .ar-product img { display: block; width: 100%; aspect-ratio: 1.6; object-fit: cover; border-radius: .6rem; margin-bottom: .7rem; }
+  #ar-showcase-{{ section.id }} .ar-product-title { font-size: 1rem; font-weight: 650; }
+  #ar-showcase-{{ section.id }} .ar-product-price { margin-top: .35rem; font-size: 1.05rem; font-weight: 700; }
+  #ar-showcase-{{ section.id }} .ar-product-link { display: inline-block; margin-top: .65rem; font-size: .8rem; text-decoration: underline; text-underline-offset: .2em; }
+  #ar-showcase-{{ section.id }} .ar-features { display: grid; grid-template-columns: repeat({{ section.blocks.size | at_least: 1 }}, minmax(0, 1fr)); gap: .8rem; margin-top: .85rem; }
+  #ar-showcase-{{ section.id }} .ar-feature { display: flex; align-items: flex-start; gap: .8rem; min-height: 5.2rem; padding: 1rem; border: 1px solid rgba(40,35,27,.07); border-radius: .85rem; background: var(--ar-surface); }
+  #ar-showcase-{{ section.id }} .ar-feature-icon { flex: 0 0 2.3rem; height: 2.3rem; display: grid; place-items: center; border-radius: .65rem; background: {{ section.settings.icon_bg }}; }
+  #ar-showcase-{{ section.id }} .ar-feature-icon img { width: 1.25rem; height: 1.25rem; object-fit: contain; }
+  #ar-showcase-{{ section.id }} .ar-feature-icon svg { width: 1.2rem; height: 1.2rem; }
+  #ar-showcase-{{ section.id }} .ar-feature h3 { margin: .1rem 0 .25rem; font-size: .85rem; }
+  #ar-showcase-{{ section.id }} .ar-feature p { margin: 0; color: color-mix(in srgb, var(--ar-ink) 72%, transparent); font-size: .76rem; line-height: 1.4; }
+  @media (max-width: 749px) {
+    #ar-showcase-{{ section.id }} .ar-stage { min-height: 43rem; align-items: flex-start; border-radius: max(0px, {{ section.settings.corner_radius | divided_by: 2 }}px); }
+    #ar-showcase-{{ section.id }} .ar-stage-media img { object-position: {{ section.settings.mobile_image_position }}; }
+    #ar-showcase-{{ section.id }} .ar-stage-media:after { background: linear-gradient(180deg, {{ section.settings.overlay_color | color_modify: 'alpha', ar_overlay_alpha }} 0%, rgba(0,0,0,0) 62%); }
+    #ar-showcase-{{ section.id }} .ar-copy { width: 100%; padding: 2rem 1.25rem; }
+    #ar-showcase-{{ section.id }} .ar-heading { max-width: 10ch; font-size: clamp(2.6rem, 12vw, 4rem); }
+    #ar-showcase-{{ section.id }} .ar-description { max-width: 24rem; }
+    #ar-showcase-{{ section.id }} .ar-product { top: auto; bottom: 1rem; right: 1rem; width: min(14rem, 54%); padding: .7rem; }
+    #ar-showcase-{{ section.id }} .ar-product img { aspect-ratio: 1.7; }
+    #ar-showcase-{{ section.id }} .ar-features { grid-template-columns: 1fr; gap: .55rem; }
+    #ar-showcase-{{ section.id }} .ar-feature { min-height: 0; padding: .8rem; }
   }
-  .ar-hero-visuals {
-    flex: 1 1 50%;
-    position: relative;
-    min-width: 300px;
-    border-radius: 16px;
-    overflow: hidden;
-  }
-  
-  /* Text Styles */
-  .ar-kicker {
-    font-size: 0.85rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: #555;
-    margin-bottom: 20px;
-  }
-  .ar-heading {
-    font-size: 3.5rem;
-    line-height: 1.1;
-    font-family: var(--font-heading-family), serif;
-    color: #222;
-    margin-bottom: 20px;
-  }
-  .ar-description {
-    font-size: 1.1rem;
-    color: #444;
-    line-height: 1.5;
-    margin-bottom: 30px;
-    max-width: 90%;
-  }
-  
-  /* Button */
-  .ar-button {
-    display: inline-flex;
-    align-items: center;
-    background-color: {{ section.settings.button_color }};
-    color: #fff;
-    padding: 14px 28px;
-    border-radius: 30px;
-    text-decoration: none;
-    font-weight: 600;
-    transition: opacity 0.3s ease;
-  }
-  .ar-button:hover {
-    opacity: 0.85;
-  }
-  .ar-button svg {
-    margin-left: 10px;
-    width: 16px;
-    height: 16px;
-  }
-
-  /* Features */
-  .ar-features {
-    display: flex;
-    gap: 20px;
-    margin-top: 50px;
-    flex-wrap: wrap;
-  }
-  .ar-feature-item {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-    flex: 1;
-    min-width: 120px;
-  }
-  .ar-feature-icon {
-    width: 32px;
-    height: 32px;
-    background: #f1e9e2;
-    border-radius: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .ar-feature-icon img, .ar-feature-icon svg {
-    width: 18px;
-    height: 18px;
-  }
-  .ar-feature-text h4 {
-    margin: 0;
-    font-size: 0.95rem;
-    color: #222;
-  }
-  .ar-feature-text p {
-    margin: 4px 0 0 0;
-    font-size: 0.8rem;
-    color: #666;
-  }
-
-  /* Visuals Section */
-  .ar-main-image img {
-    width: 100%;
-    height: auto;
-    display: block;
-    object-fit: cover;
-    border-radius: 12px;
-  }
-
-  /* Product Card Overlay */
-  .ar-product-card {
-    position: absolute;
-    top: 10%;
-    left: 10%;
-    background: rgba(255, 255, 255, 0.95);
-    padding: 16px;
-    border-radius: 12px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-    backdrop-filter: blur(5px);
-    width: 220px;
-    z-index: 2;
-  }
-  .ar-product-title {
-    font-weight: bold;
-    font-size: 1.1rem;
-    margin: 0 0 4px 0;
-  }
-  .ar-product-reviews {
-    font-size: 0.8rem;
-    color: #777;
-    margin-bottom: 8px;
-    display: flex;
-    align-items: center;
-    gap: 4px;
-  }
-  .ar-product-price {
-    font-weight: bold;
-    font-size: 1.2rem;
-    margin-bottom: 12px;
-  }
-  .ar-product-swatches {
-    display: flex;
-    gap: 6px;
-  }
-  .ar-swatch {
-    width: 16px;
-    height: 16px;
-    border-radius: 50%;
-    border: 1px solid #ddd;
-  }
-
-  /* Mobile Mockup Overlay */
-  .ar-mobile-mockup {
-    position: absolute;
-    right: -5%;
-    top: 5%;
-    width: 35%;
-    max-width: 250px;
-    z-index: 3;
-    filter: drop-shadow(0 20px 40px rgba(0,0,0,0.2));
-  }
-  .ar-mobile-mockup img {
-    width: 100%;
-    height: auto;
-  }
-
-  /* Action Buttons Overlay */
-  .ar-action-buttons {
-    position: absolute;
-    bottom: 5%;
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    gap: 10px;
-    z-index: 2;
-  }
-  .ar-action-btn {
-    background: rgba(255, 255, 255, 0.9);
-    padding: 10px 20px;
-    border-radius: 30px;
-    font-size: 0.9rem;
-    font-weight: 600;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    cursor: pointer;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-  }
-
-  @media (max-width: 990px) {
-    .ar-heading { font-size: 2.8rem; }
-    .ar-hero-visuals { margin-top: 30px; }
-    .ar-product-card { width: 180px; }
-  }
-  @media (max-width: 768px) {
-    .ar-heading { font-size: 2.2rem; }
-    .ar-mobile-mockup { right: 0; width: 40%; }
-    .ar-action-buttons { width: 90%; justify-content: center; }
-  }
+  @media (prefers-reduced-motion: reduce) { #ar-showcase-{{ section.id }} .ar-button { transition: none; } }
 </style>
 
-<div class="ar-hero-section">
-  <div class="ar-hero-container">
-    
-    <!-- Left Column: Content -->
-    <div class="ar-hero-content">
-      {% if section.settings.kicker != blank %}
-        <div class="ar-kicker">{{ section.settings.kicker }}</div>
-      {% endif %}
-      
-      {% if section.settings.heading != blank %}
-        <h1 class="ar-heading">{{ section.settings.heading }}</h1>
-      {% endif %}
-      
-      {% if section.settings.description != blank %}
-        <div class="ar-description">{{ section.settings.description }}</div>
-      {% endif %}
-      
-      {% if section.settings.button_text != blank and section.settings.button_link != blank %}
-        <a href="{{ section.settings.button_link }}" class="ar-button">
-          {{ section.settings.button_text }}
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
-        </a>
-      {% endif %}
-
-      <!-- Dynamic Feature Blocks -->
-      <div class="ar-features">
-        {% for block in section.blocks %}
-          <div class="ar-feature-item" {{ block.shopify_attributes }}>
-            <div class="ar-feature-icon">
-              {% if block.settings.icon_image != blank %}
-                {{ block.settings.icon_image | image_url: width: 96 | image_tag: widths: '48, 96', sizes: '48px', loading: 'lazy', alt: block.settings.title }}
-              {% else %}
-                <!-- Fallback SVG icon -->
-                <svg fill="none" stroke="#b25d46" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path></svg>
-              {% endif %}
-            </div>
-            <div class="ar-feature-text">
-              <h4>{{ block.settings.title }}</h4>
-              <p>{{ block.settings.text }}</p>
-            </div>
-          </div>
-        {% endfor %}
-      </div>
-    </div>
-
-    <!-- Right Column: Visuals -->
-    <div class="ar-hero-visuals">
-      
-      <!-- Main Background Image -->
-      <div class="ar-main-image">
-        {% if section.settings.main_image != blank %}
-          {{ section.settings.main_image | image_url: width: 1500 | image_tag: widths: '500, 750, 1000, 1500', sizes: '(min-width: 750px) 50vw, 100vw', loading: 'eager', alt: 'Main showcase' }}
+<section id="ar-showcase-{{ section.id }}" class="ar-hero-section">
+  <div class="ar-shell">
+    <div class="ar-stage">
+      <div class="ar-stage-media" aria-hidden="true">
+        {% assign showcase_image = section.settings.main_image %}
+        {% if showcase_image == blank and section.settings.featured_product != blank %}{% assign showcase_image = section.settings.featured_product.featured_image %}{% endif %}
+        {% if showcase_image != blank %}
+          {{ showcase_image | image_url: width: 2400 | image_tag: widths: '750, 1100, 1600, 2000, 2400', sizes: '100vw', loading: 'eager', alt: '' }}
         {% else %}
           {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
         {% endif %}
       </div>
-
-      <!-- Featured Product Overlay -->
+      <div class="ar-copy">
+        {% if section.settings.kicker != blank %}<p class="ar-kicker">{{ section.settings.kicker | escape }}</p>{% endif %}
+        {% if section.settings.heading != blank %}<h1 class="ar-heading">{{ section.settings.heading | escape | newline_to_br }}</h1>{% endif %}
+        {% if section.settings.description != blank %}<div class="ar-description">{{ section.settings.description }}</div>{% endif %}
+        {% if section.settings.button_text != blank and section.settings.button_link != blank %}
+          <a href="{{ section.settings.button_link }}" class="ar-button">{{ section.settings.button_text | escape }}<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        {% endif %}
+      </div>
       {% if section.settings.featured_product != blank %}
-        {% assign product = section.settings.featured_product %}
-        <a href="{{ product.url }}" class="ar-product-card">
-          <h3 class="ar-product-title">{{ product.title }}</h3>
-          <div class="ar-product-reviews">
-            ⭐ 4.8 (320) <!-- Replace with dynamic app reviews if needed -->
-          </div>
-          <div class="ar-product-price">{{ product.price | money }}</div>
-          
-          <!-- Dynamic Color Swatches (if applicable) -->
-          <div class="ar-product-swatches">
-            <div class="ar-swatch" style="background-color: #3f4e3c;"></div>
-            <div class="ar-swatch" style="background-color: #a45a3f;"></div>
-            <div class="ar-swatch" style="background-color: #e5dac9;"></div>
-            <div class="ar-swatch" style="background-color: #c7cece;"></div>
-          </div>
+        {% assign featured_product = section.settings.featured_product %}
+        <a href="{{ featured_product.url }}" class="ar-product" aria-label="{{ featured_product.title | escape }} — {{ featured_product.price | money }}">
+          {% if section.settings.show_product_image and featured_product.featured_image %}{{ featured_product.featured_image | image_url: width: 600 | image_tag: widths: '240, 360, 600', sizes: '(min-width: 750px) 17rem, 54vw', loading: 'lazy', alt: featured_product.title }}{% endif %}
+          <span class="ar-product-title">{{ featured_product.title | escape }}</span>
+          <span class="ar-product-price">{{ featured_product.price | money }}</span>
+          {% if section.settings.product_link_text != blank %}<span class="ar-product-link">{{ section.settings.product_link_text | escape }}</span>{% endif %}
         </a>
       {% endif %}
-
-      <!-- Mobile App Mockup Overlay -->
-      {% if section.settings.mobile_mockup != blank %}
-        <div class="ar-mobile-mockup">
-          {{ section.settings.mobile_mockup | image_url: width: 750 | image_tag: widths: '250, 500, 750', sizes: '(min-width: 750px) 250px, 40vw', loading: 'lazy', alt: 'AR Mobile View' }}
-        </div>
-      {% endif %}
-
-      <!-- AR Action Buttons Overlay -->
-      <div class="ar-action-buttons">
-        <div class="ar-action-btn">
-          <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
-          360°
-        </div>
-        <div class="ar-action-btn">
-           <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path></svg>
-          View in your room
-        </div>
-      </div>
-
     </div>
+    {% if section.blocks.size > 0 %}
+      <div class="ar-features" aria-label="{{ section.settings.features_label | escape }}">
+        {% for block in section.blocks %}
+          <article class="ar-feature" {{ block.shopify_attributes }}>
+            <span class="ar-feature-icon" aria-hidden="true">
+              {% if block.settings.icon_image != blank %}{{ block.settings.icon_image | image_url: width: 96 | image_tag: widths: '48, 96', sizes: '48px', loading: 'lazy', alt: '' }}
+              {% else %}<svg viewBox="0 0 24 24" fill="none"><path d="M12 3 3.8 7.5v9L12 21l8.2-4.5v-9L12 3Zm0 0v9m8.2-4.5L12 12m0 0-8.2-4.5m8.2 4.5v9" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>{% endif %}
+            </span>
+            <span><h3>{{ block.settings.title | escape }}</h3><p>{{ block.settings.text | escape }}</p></span>
+          </article>
+        {% endfor %}
+      </div>
+    {% endif %}
   </div>
-</div>
+</section>
 
 {% schema %}
 {
-  "name": "Hero AR Showcase",
+  "name": "AR Studio showcase",
   "settings": [
-    {
-      "type": "color",
-      "id": "bg_color",
-      "label": "Background Color",
-      "default": "#f8f5f0"
-    },
-    {
-      "type": "text",
-      "id": "kicker",
-      "label": "Subheading / Kicker",
-      "default": "FURNITURE • DECOR • A SMARTER WAY TO SHOP"
-    },
-    {
-      "type": "textarea",
-      "id": "heading",
-      "label": "Heading",
-      "default": "Discover it. View it.\nMake it yours."
-    },
-    {
-      "type": "richtext",
-      "id": "description",
-      "label": "Description",
-      "default": "<p>Beautiful furniture. Real-time 3D viewing. AI-powered product hunting. All in one place for a home you'll love.</p>"
-    },
-    {
-      "type": "text",
-      "id": "button_text",
-      "label": "Button Text",
-      "default": "Explore Collection"
-    },
-    {
-      "type": "url",
-      "id": "button_link",
-      "label": "Button Link"
-    },
-    {
-      "type": "color",
-      "id": "button_color",
-      "label": "Button Color",
-      "default": "#b25d46"
-    },
-    {
-      "type": "header",
-      "content": "Visuals & Overlays"
-    },
-    {
-      "type": "image_picker",
-      "id": "main_image",
-      "label": "Main Living Room Image"
-    },
-    {
-      "type": "product",
-      "id": "featured_product",
-      "label": "Overlay Product Card (Luna Sofa)"
-    },
-    {
-      "type": "image_picker",
-      "id": "mobile_mockup",
-      "label": "Mobile Mockup Overlay Image (Optional PNG)"
-    },
-    {
-      "type": "range",
-      "id": "padding_top",
-      "min": 0,
-      "max": 100,
-      "step": 4,
-      "unit": "px",
-      "label": "Padding Top",
-      "default": 60
-    },
-    {
-      "type": "range",
-      "id": "padding_bottom",
-      "min": 0,
-      "max": 100,
-      "step": 4,
-      "unit": "px",
-      "label": "Padding Bottom",
-      "default": 60
-    }
+    { "type": "color", "id": "bg_color", "label": "Section background", "default": "#f5f0e8" },
+    { "type": "color", "id": "text_color", "label": "Text color", "default": "#1c211b" },
+    { "type": "color", "id": "card_color", "label": "Card background", "default": "#fffdf9" },
+    { "type": "color", "id": "icon_bg", "label": "Feature icon background", "default": "#eeece1" },
+    { "type": "text", "id": "kicker", "label": "Eyebrow", "default": "AR STUDIO · SEE IT IN YOUR SPACE" },
+    { "type": "textarea", "id": "heading", "label": "Heading", "default": "See it in your space with AR." },
+    { "type": "richtext", "id": "description", "label": "Description", "default": "<p>Place true-to-scale furniture in your room, change colors, and see how it fits before you buy.</p>" },
+    { "type": "text", "id": "button_text", "label": "Button label", "default": "Start AR experience" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "color", "id": "button_color", "label": "Button background", "default": "#43563b" },
+    { "type": "color", "id": "button_text_color", "label": "Button text", "default": "#ffffff" },
+    { "type": "image_picker", "id": "main_image", "label": "Room / AR showcase image" },
+    { "type": "select", "id": "mobile_image_position", "label": "Mobile image focal point", "options": [{ "value": "center", "label": "Center" }, { "value": "center 35%", "label": "Upper" }, { "value": "center 70%", "label": "Lower" }], "default": "center" },
+    { "type": "color", "id": "overlay_color", "label": "Image text overlay color", "default": "#f5f0e8" },
+    { "type": "range", "id": "overlay_opacity", "label": "Image overlay strength", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 90 },
+    { "type": "product", "id": "featured_product", "label": "Featured product" },
+    { "type": "checkbox", "id": "show_product_image", "label": "Show product image in card", "default": true },
+    { "type": "text", "id": "product_link_text", "label": "Product card link label", "default": "View product" },
+    { "type": "text", "id": "features_label", "label": "Features accessible label", "default": "How it works" },
+    { "type": "range", "id": "max_width", "label": "Content maximum width", "min": 1000, "max": 1800, "step": 100, "unit": "px", "default": 1400 },
+    { "type": "range", "id": "corner_radius", "label": "Corner radius", "min": 0, "max": 40, "step": 2, "unit": "px", "default": 18 },
+    { "type": "range", "id": "padding_top", "label": "Top spacing", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 24 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom spacing", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 24 }
   ],
   "blocks": [
-    {
-      "type": "feature",
-      "name": "Feature Point",
-      "limit": 3,
-      "settings": [
-        {
-          "type": "image_picker",
-          "id": "icon_image",
-          "label": "Icon Image (SVG or PNG)"
-        },
-        {
-          "type": "text",
-          "id": "title",
-          "label": "Feature Title",
-          "default": "3D Visualization"
-        },
-        {
-          "type": "text",
-          "id": "text",
-          "label": "Feature Text",
-          "default": "See every detail"
-        }
-      ]
-    }
+    { "type": "feature", "name": "Feature card", "limit": 3, "settings": [
+      { "type": "image_picker", "id": "icon_image", "label": "Icon image" },
+      { "type": "text", "id": "title", "label": "Title", "default": "Scan your space" },
+      { "type": "text", "id": "text", "label": "Description", "default": "See how furniture fits your room." }
+    ] }
   ],
-  "presets": [
-    {
-      "name": "Hero AR Showcase",
-      "blocks": [
-        { "type": "feature" },
-        { "type": "feature" },
-        { "type": "feature" }
-      ]
-    }
-  ]
+  "presets": [{ "name": "AR Studio showcase", "blocks": [{ "type": "feature" }, { "type": "feature" }, { "type": "feature" }] }]
 }
 {% endschema %}
