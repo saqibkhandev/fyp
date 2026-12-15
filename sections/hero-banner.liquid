@@ -2,6 +2,8 @@
   Image-led AR showcase. All copy, imagery, colors and links are configurable in the theme editor.
 {% endcomment %}
 {% assign ar_overlay_alpha = section.settings.overlay_opacity | divided_by: 100.0 %}
+{% assign ar_cta_link = section.settings.button_link %}
+{% if ar_cta_link == blank and section.settings.featured_product != blank %}{% assign ar_cta_link = section.settings.featured_product.url %}{% endif %}
 
 <style>
   #ar-showcase-{{ section.id }} {
@@ -15,45 +17,79 @@
   }
   #ar-showcase-{{ section.id }} .ar-shell { max-width: {{ section.settings.max_width }}px; margin-inline: auto; }
   #ar-showcase-{{ section.id }} .ar-stage {
-    min-height: clamp(32rem, 54vw, 46rem); position: relative; isolation: isolate; overflow: hidden;
+    min-height: clamp(34rem, 55vw, 46rem); position: relative; isolation: isolate; overflow: hidden;
     display: flex; align-items: center; border-radius: {{ section.settings.corner_radius }}px; background: #e9e3d8;
   }
   #ar-showcase-{{ section.id }} .ar-stage-media,
   #ar-showcase-{{ section.id }} .ar-stage-media img,
   #ar-showcase-{{ section.id }} .ar-stage-media svg { position: absolute; inset: 0; width: 100%; height: 100%; }
   #ar-showcase-{{ section.id }} .ar-stage-media img { object-fit: cover; }
-  #ar-showcase-{{ section.id }} .ar-stage-media:after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, {{ section.settings.overlay_color | color_modify: 'alpha', ar_overlay_alpha }} 0%, rgba(0,0,0,0) 67%); }
-  #ar-showcase-{{ section.id }} .ar-copy { position: relative; z-index: 1; width: min(42%, 34rem); padding: clamp(1.5rem, 5vw, 4.5rem); }
+  #ar-showcase-{{ section.id }} .ar-stage-media:after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, {{ section.settings.overlay_color | color_modify: 'alpha', ar_overlay_alpha }} 0%, {{ section.settings.overlay_color | color_modify: 'alpha', 0 }} 72%); }
+  #ar-showcase-{{ section.id }} .ar-copy { position: relative; z-index: 1; width: min(39%, 32rem); padding: clamp(1.5rem, 4vw, 3.75rem); }
   #ar-showcase-{{ section.id }} .ar-kicker { margin: 0 0 1rem; font-size: .68rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
-  #ar-showcase-{{ section.id }} .ar-heading { margin: 0; max-width: 11ch; font-family: var(--font-heading-family), Georgia, serif; font-size: clamp(2.8rem, 6vw, 5.7rem); line-height: .98; letter-spacing: -.045em; }
+  #ar-showcase-{{ section.id }} .ar-heading { margin: 0; max-width: 9ch; font-family: var(--font-heading-family), Georgia, serif; font-size: clamp(2.8rem, 5.4vw, 5rem); line-height: .95; letter-spacing: -.045em; }
   #ar-showcase-{{ section.id }} .ar-description { max-width: 29rem; margin-top: 1.25rem; font-size: clamp(.9rem, 1.2vw, 1.05rem); line-height: 1.55; }
   #ar-showcase-{{ section.id }} .ar-description p { margin: 0; }
   #ar-showcase-{{ section.id }} .ar-button { display: inline-flex; align-items: center; gap: .75rem; margin-top: 1.35rem; padding: .85rem 1.35rem; border-radius: 99px; background: var(--ar-accent); color: {{ section.settings.button_text_color }}; text-decoration: none; font-weight: 650; transition: transform .2s ease, filter .2s ease; }
   #ar-showcase-{{ section.id }} .ar-button:hover { transform: translateY(-2px); filter: brightness(.94); }
   #ar-showcase-{{ section.id }} .ar-button svg { width: 1rem; }
-  #ar-showcase-{{ section.id }} .ar-product { position: absolute; z-index: 2; top: var(--ar-space); right: var(--ar-space); width: min(17rem, 30%); padding: 1rem; border: 1px solid rgba(40,35,27,.08); border-radius: 1rem; background: var(--ar-surface); color: var(--ar-ink); text-decoration: none; box-shadow: 0 12px 36px rgba(35,28,20,.12); backdrop-filter: blur(12px); }
+  #ar-showcase-{{ section.id }} .ar-product { position: absolute; z-index: 2; top: var(--ar-space); right: var(--ar-space); width: min(17rem, 28%); padding: 1rem; border: 1px solid rgba(40,35,27,.08); border-radius: 1rem; background: var(--ar-surface); color: var(--ar-ink); text-decoration: none; box-shadow: 0 12px 36px rgba(35,28,20,.12); backdrop-filter: blur(12px); }
   #ar-showcase-{{ section.id }} .ar-product img { display: block; width: 100%; aspect-ratio: 1.6; object-fit: cover; border-radius: .6rem; margin-bottom: .7rem; }
-  #ar-showcase-{{ section.id }} .ar-product-title { font-size: 1rem; font-weight: 650; }
-  #ar-showcase-{{ section.id }} .ar-product-price { margin-top: .35rem; font-size: 1.05rem; font-weight: 700; }
-  #ar-showcase-{{ section.id }} .ar-product-link { display: inline-block; margin-top: .65rem; font-size: .8rem; text-decoration: underline; text-underline-offset: .2em; }
-  #ar-showcase-{{ section.id }} .ar-features { display: grid; grid-template-columns: repeat({{ section.blocks.size | at_least: 1 }}, minmax(0, 1fr)); gap: .8rem; margin-top: .85rem; }
+  #ar-showcase-{{ section.id }} .ar-product-title { display: block; font-size: 1rem; font-weight: 650; }
+  #ar-showcase-{{ section.id }} .ar-product-title, #ar-showcase-{{ section.id }} .ar-product-link { color: inherit; text-decoration-color: currentColor; }
+  #ar-showcase-{{ section.id }} .ar-product-reviews { margin-top: .25rem; color: {{ section.settings.rating_color }}; font-size: .74rem; }
+  #ar-showcase-{{ section.id }} .ar-product-price { display: block; margin-top: .35rem; font-size: 1.05rem; font-weight: 700; }
+  #ar-showcase-{{ section.id }} .ar-product-link { display: inline-flex; margin-top: .65rem; font-size: .8rem; text-decoration: underline; text-underline-offset: .2em; }
+  #ar-showcase-{{ section.id }} .ar-product-link svg { width: .9rem; height: .9rem; margin-inline-start: .35rem; }
+  #ar-showcase-{{ section.id }} .ar-swatches { display: flex; gap: .35rem; margin-top: .6rem; }
+  #ar-showcase-{{ section.id }} .ar-swatch { width: 1rem; height: 1rem; border: 1px solid rgba(35,35,30,.18); border-radius: 50%; }
+  #ar-showcase-{{ section.id }} .ar-measure { position: absolute; z-index: 1; display: flex; align-items: center; gap: .5rem; color: {{ section.settings.measure_color }}; font-size: .75rem; font-weight: 650; text-shadow: 0 1px 7px rgba(255,255,255,.65); }
+  #ar-showcase-{{ section.id }} .ar-measure:before { content: ''; display: block; width: clamp(1.5rem, 5vw, 5rem); height: 1px; background: currentColor; }
+  #ar-showcase-{{ section.id }} .ar-measure--width { left: 48%; top: 43%; }
+  #ar-showcase-{{ section.id }} .ar-measure--height { left: 40%; top: 66%; transform: rotate(-90deg); }
+  #ar-showcase-{{ section.id }} .ar-controls { position: absolute; z-index: 2; left: 50%; bottom: 1.2rem; transform: translateX(-50%); display: flex; align-items: center; gap: .15rem; padding: .35rem; border: 1px solid rgba(40,35,27,.08); border-radius: 99px; background: var(--ar-surface); box-shadow: 0 8px 24px rgba(35,28,20,.13); }
+  #ar-showcase-{{ section.id }} .ar-control { display: inline-flex; align-items: center; gap: .4rem; padding: .55rem .75rem; border: 0; border-radius: 99px; background: transparent; color: var(--ar-ink); font: inherit; font-size: .75rem; white-space: nowrap; }
+  #ar-showcase-{{ section.id }} .ar-control svg { width: 1rem; height: 1rem; }
+  #ar-showcase-{{ section.id }} .ar-mobile-card { position: absolute; z-index: 2; right: var(--ar-space); bottom: 5.5rem; display: flex; gap: .65rem; align-items: center; width: min(14rem, 26%); padding: .7rem; border-radius: .8rem; background: var(--ar-surface); box-shadow: 0 8px 24px rgba(35,28,20,.13); color: var(--ar-ink); text-decoration: none; }
+  #ar-showcase-{{ section.id }} .ar-mobile-card img { width: 3.2rem; height: 3.2rem; object-fit: cover; border-radius: .3rem; }
+  #ar-showcase-{{ section.id }} .ar-mobile-qr { flex: 0 0 3.2rem; width: 3.2rem; height: 3.2rem; object-fit: contain; }
+  #ar-showcase-{{ section.id }} .ar-mobile-copy strong { display: block; font-size: .72rem; }
+  #ar-showcase-{{ section.id }} .ar-mobile-copy span { display: block; margin-top: .2rem; font-size: .62rem; line-height: 1.35; }
+  #ar-showcase-{{ section.id }} .ar-features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; margin-top: .85rem; }
   #ar-showcase-{{ section.id }} .ar-feature { display: flex; align-items: flex-start; gap: .8rem; min-height: 5.2rem; padding: 1rem; border: 1px solid rgba(40,35,27,.07); border-radius: .85rem; background: var(--ar-surface); }
   #ar-showcase-{{ section.id }} .ar-feature-icon { flex: 0 0 2.3rem; height: 2.3rem; display: grid; place-items: center; border-radius: .65rem; background: {{ section.settings.icon_bg }}; }
   #ar-showcase-{{ section.id }} .ar-feature-icon img { width: 1.25rem; height: 1.25rem; object-fit: contain; }
   #ar-showcase-{{ section.id }} .ar-feature-icon svg { width: 1.2rem; height: 1.2rem; }
   #ar-showcase-{{ section.id }} .ar-feature h3 { margin: .1rem 0 .25rem; font-size: .85rem; }
   #ar-showcase-{{ section.id }} .ar-feature p { margin: 0; color: color-mix(in srgb, var(--ar-ink) 72%, transparent); font-size: .76rem; line-height: 1.4; }
+  #ar-showcase-{{ section.id }} .ar-feature-cta { display: inline-flex; align-items: center; gap: .35rem; margin-top: .35rem; color: {{ section.settings.link_color }}; font-size: .78rem; font-weight: 600; text-decoration: none; }
+  #ar-showcase-{{ section.id }} .ar-feature-cta svg { width: .9rem; height: .9rem; }
+  #ar-showcase-{{ section.id }} .ar-tiers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: .8rem; padding: .8rem 1rem; border-radius: .85rem; background: var(--ar-surface); }
+  #ar-showcase-{{ section.id }} .ar-tier { display: flex; align-items: center; gap: .75rem; padding: .45rem 1rem; }
+  #ar-showcase-{{ section.id }} .ar-tier + .ar-tier { border-inline-start: 1px solid rgba(40,35,27,.1); }
+  #ar-showcase-{{ section.id }} .ar-tier-icon { flex: 0 0 2.5rem; height: 2.5rem; display: grid; place-items: center; border-radius: 50%; background: {{ section.settings.icon_bg }}; color: {{ section.settings.tier_icon_color }}; }
+  #ar-showcase-{{ section.id }} .ar-tier-icon svg { width: 1.2rem; height: 1.2rem; }
+  #ar-showcase-{{ section.id }} .ar-tier-icon img { width: 1.25rem; height: 1.25rem; object-fit: contain; }
+  #ar-showcase-{{ section.id }} .ar-tier h3 { margin: 0; font-size: .9rem; }
+  #ar-showcase-{{ section.id }} .ar-tier p { margin: .15rem 0 0; font-size: .75rem; color: color-mix(in srgb, var(--ar-ink) 72%, transparent); }
   @media (max-width: 749px) {
-    #ar-showcase-{{ section.id }} .ar-stage { min-height: 43rem; align-items: flex-start; border-radius: max(0px, {{ section.settings.corner_radius | divided_by: 2 }}px); }
+    #ar-showcase-{{ section.id }} .ar-stage { min-height: 45rem; align-items: flex-start; border-radius: max(0px, {{ section.settings.corner_radius | divided_by: 2 }}px); }
     #ar-showcase-{{ section.id }} .ar-stage-media img { object-position: {{ section.settings.mobile_image_position }}; }
-    #ar-showcase-{{ section.id }} .ar-stage-media:after { background: linear-gradient(180deg, {{ section.settings.overlay_color | color_modify: 'alpha', ar_overlay_alpha }} 0%, rgba(0,0,0,0) 62%); }
+    #ar-showcase-{{ section.id }} .ar-stage-media:after { background: linear-gradient(180deg, {{ section.settings.overlay_color | color_modify: 'alpha', ar_overlay_alpha }} 0%, {{ section.settings.overlay_color | color_modify: 'alpha', 0 }} 72%); }
     #ar-showcase-{{ section.id }} .ar-copy { width: 100%; padding: 2rem 1.25rem; }
     #ar-showcase-{{ section.id }} .ar-heading { max-width: 10ch; font-size: clamp(2.6rem, 12vw, 4rem); }
     #ar-showcase-{{ section.id }} .ar-description { max-width: 24rem; }
-    #ar-showcase-{{ section.id }} .ar-product { top: auto; bottom: 1rem; right: 1rem; width: min(14rem, 54%); padding: .7rem; }
+    #ar-showcase-{{ section.id }} .ar-product { top: auto; bottom: 4.8rem; right: .75rem; width: min(13rem, 52%); padding: .7rem; }
     #ar-showcase-{{ section.id }} .ar-product img { aspect-ratio: 1.7; }
+    #ar-showcase-{{ section.id }} .ar-mobile-card { display: none; }
+    #ar-showcase-{{ section.id }} .ar-controls { bottom: .8rem; max-width: calc(100% - 1.5rem); }
+    #ar-showcase-{{ section.id }} .ar-control { padding: .45rem .5rem; font-size: .68rem; }
+    #ar-showcase-{{ section.id }} .ar-measure { display: none; }
     #ar-showcase-{{ section.id }} .ar-features { grid-template-columns: 1fr; gap: .55rem; }
     #ar-showcase-{{ section.id }} .ar-feature { min-height: 0; padding: .8rem; }
+    #ar-showcase-{{ section.id }} .ar-tiers { grid-template-columns: 1fr; padding: .55rem; }
+    #ar-showcase-{{ section.id }} .ar-tier { padding: .65rem .4rem; }
+    #ar-showcase-{{ section.id }} .ar-tier + .ar-tier { border-inline-start: 0; border-top: 1px solid rgba(40,35,27,.1); }
   }
   @media (prefers-reduced-motion: reduce) { #ar-showcase-{{ section.id }} .ar-button { transition: none; } }
 </style>
@@ -66,43 +102,97 @@
         {% if showcase_image == blank and section.settings.featured_product != blank %}{% assign showcase_image = section.settings.featured_product.featured_image %}{% endif %}
         {% if showcase_image != blank %}
           {{ showcase_image | image_url: width: 2400 | image_tag: widths: '750, 1100, 1600, 2000, 2400', sizes: '100vw', loading: 'eager', alt: '' }}
-        {% else %}
-          {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
         {% endif %}
       </div>
       <div class="ar-copy">
         {% if section.settings.kicker != blank %}<p class="ar-kicker">{{ section.settings.kicker | escape }}</p>{% endif %}
         {% if section.settings.heading != blank %}<h1 class="ar-heading">{{ section.settings.heading | escape | newline_to_br }}</h1>{% endif %}
         {% if section.settings.description != blank %}<div class="ar-description">{{ section.settings.description }}</div>{% endif %}
-        {% if section.settings.button_text != blank and section.settings.button_link != blank %}
-          <a href="{{ section.settings.button_link }}" class="ar-button">{{ section.settings.button_text | escape }}<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        {% if section.settings.button_text != blank and ar_cta_link != blank %}
+          <a href="{{ ar_cta_link }}" class="ar-button">{{ section.settings.button_text | escape }}<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         {% endif %}
       </div>
+      {% if section.settings.measure_width != blank %}<div class="ar-measure ar-measure--width">{{ section.settings.measure_width | escape }}</div>{% endif %}
+      {% if section.settings.measure_height != blank %}<div class="ar-measure ar-measure--height">{{ section.settings.measure_height | escape }}</div>{% endif %}
       {% if section.settings.featured_product != blank %}
         {% assign featured_product = section.settings.featured_product %}
-        <a href="{{ featured_product.url }}" class="ar-product" aria-label="{{ featured_product.title | escape }} — {{ featured_product.price | money }}">
+        <div class="ar-product">
           {% if section.settings.show_product_image and featured_product.featured_image %}{{ featured_product.featured_image | image_url: width: 600 | image_tag: widths: '240, 360, 600', sizes: '(min-width: 750px) 17rem, 54vw', loading: 'lazy', alt: featured_product.title }}{% endif %}
-          <span class="ar-product-title">{{ featured_product.title | escape }}</span>
+          <a class="ar-product-title" href="{{ featured_product.url }}">{{ featured_product.title | escape }}</a>
+          {% if section.settings.rating_text != blank %}<div class="ar-product-reviews" aria-label="{{ section.settings.rating_text | escape }}">{{ section.settings.rating_text | escape }}</div>{% endif %}
           <span class="ar-product-price">{{ featured_product.price | money }}</span>
-          {% if section.settings.product_link_text != blank %}<span class="ar-product-link">{{ section.settings.product_link_text | escape }}</span>{% endif %}
-        </a>
+          {% for option in featured_product.options_with_values %}
+            {% assign swatch_count = 0 %}
+            {% for value in option.values %}{% if value.swatch.color != blank or value.swatch.image != blank %}{% assign swatch_count = swatch_count | plus: 1 %}{% endif %}{% endfor %}
+            {% if swatch_count > 0 %}
+              <div class="ar-swatches" role="list" aria-label="{{ option.name | escape }}">
+                {% for value in option.values %}
+                  {% if value.swatch.color != blank or value.swatch.image != blank %}<span class="ar-swatch" role="listitem" title="{{ value.name | escape }}" style="{% if value.swatch.color != blank %}background-color: {{ value.swatch.color }};{% endif %}{% if value.swatch.image != blank %}background-image: url('{{ value.swatch.image | image_url: width: 60 }}'); background-size: cover;{% endif %}"></span>{% endif %}
+                {% endfor %}
+              </div>
+              {% break %}
+            {% endif %}
+          {% endfor %}
+          {% if section.settings.product_link_text != blank %}<a href="{{ featured_product.url }}" class="ar-product-link">{{ section.settings.product_link_text | escape }}<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>{% endif %}
+        </div>
+      {% endif %}
+      {% if section.settings.mobile_card_title != blank and section.settings.mobile_card_text != blank %}
+        <div class="ar-mobile-card">
+          {% assign qr_target_url = canonical_url %}
+          {% if section.settings.featured_product != blank %}{% assign qr_target_url = shop.url | append: section.settings.featured_product.url %}{% endif %}
+          <qr-code-image class="ar-mobile-qr" width="96" height="96" data-identifier="{{ qr_target_url | escape }}" alt="{{ section.settings.mobile_card_title | escape }}"></qr-code-image>
+          <span class="ar-mobile-copy"><strong>{{ section.settings.mobile_card_title | escape }}</strong><span>{{ section.settings.mobile_card_text | escape }}</span></span>
+        </div>
+      {% endif %}
+      {% if section.settings.show_controls %}
+        <div class="ar-controls" aria-label="{{ section.settings.controls_label | escape }}">
+          <span class="ar-control"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v18M3 12h18m-5-5 5 5-5 5M8 7l4-4 4 4M8 17l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>{{ section.settings.move_label | escape }}</span>
+          <span class="ar-control"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14-5L4 8m0-5v5h5m-5 5a8 8 0 0 0 14 5l2-2m0 5v-5h-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>{{ section.settings.rotate_label | escape }}</span>
+          <span class="ar-control"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7V4h3m10 0h3v3M20 17v3h-3M7 20H4v-3M7 7l10 10m0-10L7 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>{{ section.settings.reset_label | escape }}</span>
+        </div>
       {% endif %}
     </div>
     {% if section.blocks.size > 0 %}
       <div class="ar-features" aria-label="{{ section.settings.features_label | escape }}">
         {% for block in section.blocks %}
-          <article class="ar-feature" {{ block.shopify_attributes }}>
-            <span class="ar-feature-icon" aria-hidden="true">
-              {% if block.settings.icon_image != blank %}{{ block.settings.icon_image | image_url: width: 96 | image_tag: widths: '48, 96', sizes: '48px', loading: 'lazy', alt: '' }}
-              {% else %}<svg viewBox="0 0 24 24" fill="none"><path d="M12 3 3.8 7.5v9L12 21l8.2-4.5v-9L12 3Zm0 0v9m8.2-4.5L12 12m0 0-8.2-4.5m8.2 4.5v9" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>{% endif %}
-            </span>
-            <span><h3>{{ block.settings.title | escape }}</h3><p>{{ block.settings.text | escape }}</p></span>
-          </article>
+          {% if block.type == 'feature' and block.settings.display_as != 'tier' %}
+            <article class="ar-feature" {{ block.shopify_attributes }}>
+              <span class="ar-feature-icon" aria-hidden="true">
+                {% if block.settings.icon_image != blank %}{{ block.settings.icon_image | image_url: width: 96 | image_tag: widths: '48, 96', sizes: '48px', loading: 'lazy', alt: '' }}
+                {% elsif block.settings.icon == 'camera' %}<svg viewBox="0 0 24 24" fill="none"><path d="M4 7.5h3l1.4-2h7.2l1.4 2h3v11H4v-11Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.4" stroke="currentColor" stroke-width="1.6"/></svg>
+                {% elsif block.settings.icon == 'scan' %}<svg viewBox="0 0 24 24" fill="none"><path d="M8 4H5a1 1 0 0 0-1 1v3m12-4h3a1 1 0 0 1 1 1v3M4 16v3a1 1 0 0 0 1 1h3m12-4v3a1 1 0 0 1-1 1h-3M8 12h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                {% else %}<svg viewBox="0 0 24 24" fill="none"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Zm0 0v9m8-4.5-8 4.5m0 0-8-4.5m8 4.5V21" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>{% endif %}
+              </span>
+              <div><h3>{{ block.settings.title | escape }}</h3><p>{{ block.settings.text | escape }}</p>
+                {% if block.settings.link_text != blank and block.settings.link_url != blank %}<a class="ar-feature-cta" href="{{ block.settings.link_url }}">{{ block.settings.link_text | escape }}<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                {% elsif block.settings.show_3d_link and section.settings.featured_product != blank %}<a class="ar-feature-cta" href="{{ section.settings.featured_product.url }}">{{ block.settings.link_text | default: section.settings.view_3d_label | escape }}<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                {% elsif block.settings.show_3d_link and section.settings.view_3d_link != blank %}<a class="ar-feature-cta" href="{{ section.settings.view_3d_link }}">{{ block.settings.link_text | default: section.settings.view_3d_label | escape }}<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>{% endif %}
+              </div>
+            </article>
+          {% endif %}
         {% endfor %}
+      </div>
+    {% endif %}
+    {% assign tier_count = 0 %}
+    {% for block in section.blocks %}{% if block.settings.display_as == 'tier' %}{% assign tier_count = tier_count | plus: 1 %}{% endif %}{% endfor %}
+    {% if tier_count > 0 %}
+      <div class="ar-tiers" aria-label="{{ section.settings.tiers_label | escape }}">
+        {% for block in section.blocks %}{% if block.type == 'feature' and block.settings.display_as == 'tier' %}
+          <article class="ar-tier" {{ block.shopify_attributes }}>
+            <span class="ar-tier-icon" aria-hidden="true">
+              {% if block.settings.icon_image != blank %}{{ block.settings.icon_image | image_url: width: 96 | image_tag: widths: '48, 96', sizes: '48px', loading: 'lazy', alt: '' }}
+              {% elsif block.settings.icon == 'sparkle' %}<svg viewBox="0 0 24 24" fill="none"><path d="m12 2 1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2Zm7 12 .9 3.1L23 18l-3.1.9L19 22l-.9-3.1L15 18l3.1-.9L19 14ZM5 14l.8 2.2L8 17l-2.2.8L5 20l-.8-2.2L2 17l2.2-.8L5 14Z" fill="currentColor"/></svg>
+              {% elsif block.settings.icon == 'cube' %}<svg viewBox="0 0 24 24" fill="none"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Zm0 0v9m8-4.5-8 4.5m0 0-8-4.5m8 4.5V21" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+              {% else %}<svg viewBox="0 0 24 24" fill="none"><path d="m3 9 2-5h14l2 5-3 2-4-2-4 2-4-2-3 2Zm2 2v9h14v-9M9 20v-5h6v5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>{% endif %}
+            </span>
+            <div><h3>{{ block.settings.title | escape }}</h3><p>{{ block.settings.text | escape }}</p></div>
+          </article>
+        {% endif %}{% endfor %}
       </div>
     {% endif %}
   </div>
 </section>
+<script type="module" src="{{ 'qr-code-image.js' | asset_url }}"></script>
 
 {% schema %}
 {
@@ -112,8 +202,12 @@
     { "type": "color", "id": "text_color", "label": "Text color", "default": "#1c211b" },
     { "type": "color", "id": "card_color", "label": "Card background", "default": "#fffdf9" },
     { "type": "color", "id": "icon_bg", "label": "Feature icon background", "default": "#eeece1" },
+    { "type": "color", "id": "rating_color", "label": "Rating accent", "default": "#b97820" },
+    { "type": "color", "id": "measure_color", "label": "Measurement label color", "default": "#ffffff" },
+    { "type": "color", "id": "link_color", "label": "Feature link color", "default": "#b64b2c" },
+    { "type": "color", "id": "tier_icon_color", "label": "Tier icon color", "default": "#5d4e2e" },
     { "type": "text", "id": "kicker", "label": "Eyebrow", "default": "AR STUDIO · SEE IT IN YOUR SPACE" },
-    { "type": "textarea", "id": "heading", "label": "Heading", "default": "See it in your space with AR." },
+    { "type": "textarea", "id": "heading", "label": "Heading", "default": "See it in\nyour space\nwith AR." },
     { "type": "richtext", "id": "description", "label": "Description", "default": "<p>Place true-to-scale furniture in your room, change colors, and see how it fits before you buy.</p>" },
     { "type": "text", "id": "button_text", "label": "Button label", "default": "Start AR experience" },
     { "type": "url", "id": "button_link", "label": "Button link" },
@@ -126,17 +220,35 @@
     { "type": "product", "id": "featured_product", "label": "Featured product" },
     { "type": "checkbox", "id": "show_product_image", "label": "Show product image in card", "default": true },
     { "type": "text", "id": "product_link_text", "label": "Product card link label", "default": "View product" },
+    { "type": "text", "id": "rating_text", "label": "Product rating text" },
+    { "type": "url", "id": "view_3d_link", "label": "3D experience link" },
+    { "type": "text", "id": "view_3d_label", "label": "3D link label", "default": "View in 3D" },
+    { "type": "text", "id": "measure_width", "label": "Product width annotation", "default": "" },
+    { "type": "text", "id": "measure_height", "label": "Product height annotation", "default": "" },
+    { "type": "checkbox", "id": "show_controls", "label": "Show AR control bar", "default": true },
+    { "type": "text", "id": "controls_label", "label": "Control bar accessible label", "default": "AR preview controls" },
+    { "type": "text", "id": "move_label", "label": "Move control label", "default": "Move" },
+    { "type": "text", "id": "rotate_label", "label": "Rotate control label", "default": "Rotate" },
+    { "type": "text", "id": "reset_label", "label": "Reset control label", "default": "Reset" },
+    { "type": "text", "id": "mobile_card_title", "label": "Mobile card title", "default": "" },
+    { "type": "text", "id": "mobile_card_text", "label": "Mobile card description", "default": "" },
     { "type": "text", "id": "features_label", "label": "Features accessible label", "default": "How it works" },
+    { "type": "text", "id": "tiers_label", "label": "Benefits accessible label", "default": "Shopping benefits" },
     { "type": "range", "id": "max_width", "label": "Content maximum width", "min": 1000, "max": 1800, "step": 100, "unit": "px", "default": 1400 },
     { "type": "range", "id": "corner_radius", "label": "Corner radius", "min": 0, "max": 40, "step": 2, "unit": "px", "default": 18 },
     { "type": "range", "id": "padding_top", "label": "Top spacing", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 24 },
     { "type": "range", "id": "padding_bottom", "label": "Bottom spacing", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 24 }
   ],
   "blocks": [
-    { "type": "feature", "name": "Feature card", "limit": 3, "settings": [
+    { "type": "feature", "name": "Feature or benefit card", "limit": 6, "settings": [
+      { "type": "select", "id": "display_as", "label": "Card layout", "options": [{ "value": "feature", "label": "How it works" }, { "value": "tier", "label": "Benefit tier" }], "default": "feature" },
       { "type": "image_picker", "id": "icon_image", "label": "Icon image" },
+      { "type": "select", "id": "icon", "label": "Icon", "options": [{ "value": "camera", "label": "Camera" }, { "value": "scan", "label": "Scan" }, { "value": "cube", "label": "3D cube" }, { "value": "crown", "label": "Crown" }, { "value": "sparkle", "label": "Sparkle" }], "default": "cube" },
       { "type": "text", "id": "title", "label": "Title", "default": "Scan your space" },
-      { "type": "text", "id": "text", "label": "Description", "default": "See how furniture fits your room." }
+      { "type": "text", "id": "text", "label": "Description", "default": "See how furniture fits your room." },
+      { "type": "checkbox", "id": "show_3d_link", "label": "Show View in 3D link", "default": false },
+      { "type": "text", "id": "link_text", "label": "Link label", "default": "View in 3D" },
+      { "type": "url", "id": "link_url", "label": "Link destination" }
     ] }
   ],
   "presets": [{ "name": "AR Studio showcase", "blocks": [{ "type": "feature" }, { "type": "feature" }, { "type": "feature" }] }]

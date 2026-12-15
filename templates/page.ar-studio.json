@@ -6,27 +6,65 @@
         "camera": {
           "type": "feature",
           "settings": {
+            "icon": "camera",
             "title": "Allow camera",
-            "text": "Let us access your camera to start AR."
+            "text": "Let us access your camera to start AR.",
+            "show_3d_link": false
           }
         },
         "scan": {
           "type": "feature",
           "settings": {
+            "icon": "scan",
             "title": "Scan your floor",
-            "text": "Move your phone to detect the space."
+            "text": "Move your phone to detect the space.",
+            "show_3d_link": false
           }
         },
         "try": {
           "type": "feature",
           "settings": {
-            "title": "Try it in your room",
-            "text": "See how a piece fits before you buy."
+            "icon": "cube",
+            "title": "AR unavailable?",
+            "text": "Try our 3D viewer instead.",
+            "show_3d_link": true,
+            "link_text": "View in 3D"
+          }
+        },
+        "premium": {
+          "type": "feature",
+          "settings": {
+            "display_as": "tier",
+            "icon": "crown",
+            "title": "Premium",
+            "text": "3D & AR collection"
+          }
+        },
+        "gold": {
+          "type": "feature",
+          "settings": {
+            "display_as": "tier",
+            "icon": "sparkle",
+            "title": "Gold",
+            "text": "AI product hunting"
+          }
+        },
+        "basic": {
+          "type": "feature",
+          "settings": {
+            "display_as": "tier",
+            "icon": "cube",
+            "title": "Basic",
+            "text": "Everyday shopping"
           }
         }
       },
-      "block_order": ["camera", "scan", "try"],
-      "settings": {}
+      "block_order": ["camera", "scan", "try", "premium", "gold", "basic"],
+      "settings": {
+        "mobile_card_title": "Continue on mobile",
+        "mobile_card_text": "Scan the QR code to open this product in AR on your phone.",
+        "show_controls": true
+      }
     }
   },
   "order": ["main"]
