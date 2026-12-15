@@ -117,7 +117,7 @@
       {% if section.settings.featured_product != blank %}
         {% assign featured_product = section.settings.featured_product %}
         <div class="ar-product">
-          {% if section.settings.show_product_image and featured_product.featured_image %}{{ featured_product.featured_image | image_url: width: 600 | image_tag: widths: '240, 360, 600', sizes: '(min-width: 750px) 17rem, 54vw', loading: 'lazy', alt: featured_product.title }}{% endif %}
+          {% if featured_product.featured_image %}{{ featured_product.featured_image | image_url: width: 600 | image_tag: widths: '240, 360, 600', sizes: '(min-width: 750px) 17rem, 54vw', loading: 'lazy', alt: featured_product.title }}{% endif %}
           <a class="ar-product-title" href="{{ featured_product.url }}">{{ featured_product.title | escape }}</a>
           {% if section.settings.rating_text != blank %}<div class="ar-product-reviews" aria-label="{{ section.settings.rating_text | escape }}">{{ section.settings.rating_text | escape }}</div>{% endif %}
           <span class="ar-product-price">{{ featured_product.price | money }}</span>
@@ -145,17 +145,17 @@
         </div>
       {% endif %}
       {% if section.settings.show_controls %}
-        <div class="ar-controls" aria-label="{{ section.settings.controls_label | escape }}">
-          <span class="ar-control"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v18M3 12h18m-5-5 5 5-5 5M8 7l4-4 4 4M8 17l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>{{ section.settings.move_label | escape }}</span>
-          <span class="ar-control"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14-5L4 8m0-5v5h5m-5 5a8 8 0 0 0 14 5l2-2m0 5v-5h-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>{{ section.settings.rotate_label | escape }}</span>
-          <span class="ar-control"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7V4h3m10 0h3v3M20 17v3h-3M7 20H4v-3M7 7l10 10m0-10L7 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>{{ section.settings.reset_label | escape }}</span>
+        <div class="ar-controls" aria-label="AR preview controls">
+          <span class="ar-control"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v18M3 12h18m-5-5 5 5-5 5M8 7l4-4 4 4M8 17l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Move</span>
+          <span class="ar-control"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14-5L4 8m0-5v5h5m-5 5a8 8 0 0 0 14 5l2-2m0 5v-5h-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Rotate</span>
+          <span class="ar-control"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7V4h3m10 0h3v3M20 17v3h-3M7 20H4v-3M7 7l10 10m0-10L7 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Reset</span>
         </div>
       {% endif %}
     </div>
     {% if section.blocks.size > 0 %}
-      <div class="ar-features" aria-label="{{ section.settings.features_label | escape }}">
+      <div class="ar-features" aria-label="How it works">
         {% for block in section.blocks %}
-          {% if block.type == 'feature' and block.settings.display_as != 'tier' %}
+          {% if block.type == 'feature' %}
             <article class="ar-feature" {{ block.shopify_attributes }}>
               <span class="ar-feature-icon" aria-hidden="true">
                 {% if block.settings.icon_image != blank %}{{ block.settings.icon_image | image_url: width: 96 | image_tag: widths: '48, 96', sizes: '48px', loading: 'lazy', alt: '' }}
@@ -173,23 +173,20 @@
         {% endfor %}
       </div>
     {% endif %}
-    {% assign tier_count = 0 %}
-    {% for block in section.blocks %}{% if block.settings.display_as == 'tier' %}{% assign tier_count = tier_count | plus: 1 %}{% endif %}{% endfor %}
-    {% if tier_count > 0 %}
-      <div class="ar-tiers" aria-label="{{ section.settings.tiers_label | escape }}">
-        {% for block in section.blocks %}{% if block.type == 'feature' and block.settings.display_as == 'tier' %}
-          <article class="ar-tier" {{ block.shopify_attributes }}>
-            <span class="ar-tier-icon" aria-hidden="true">
-              {% if block.settings.icon_image != blank %}{{ block.settings.icon_image | image_url: width: 96 | image_tag: widths: '48, 96', sizes: '48px', loading: 'lazy', alt: '' }}
-              {% elsif block.settings.icon == 'sparkle' %}<svg viewBox="0 0 24 24" fill="none"><path d="m12 2 1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2Zm7 12 .9 3.1L23 18l-3.1.9L19 22l-.9-3.1L15 18l3.1-.9L19 14ZM5 14l.8 2.2L8 17l-2.2.8L5 20l-.8-2.2L2 17l2.2-.8L5 14Z" fill="currentColor"/></svg>
-              {% elsif block.settings.icon == 'cube' %}<svg viewBox="0 0 24 24" fill="none"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Zm0 0v9m8-4.5-8 4.5m0 0-8-4.5m8 4.5V21" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
-              {% else %}<svg viewBox="0 0 24 24" fill="none"><path d="m3 9 2-5h14l2 5-3 2-4-2-4 2-4-2-3 2Zm2 2v9h14v-9M9 20v-5h6v5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>{% endif %}
-            </span>
-            <div><h3>{{ block.settings.title | escape }}</h3><p>{{ block.settings.text | escape }}</p></div>
-          </article>
-        {% endif %}{% endfor %}
-      </div>
-    {% endif %}
+    <div class="ar-tiers" aria-label="Shopping benefits">
+      <article class="ar-tier">
+        <span class="ar-tier-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="m3 9 2-5h14l2 5-3 2-4-2-4 2-4-2-3 2Zm2 2v9h14v-9M9 20v-5h6v5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
+        <div><h3>{{ section.settings.tier_1_title | escape }}</h3><p>{{ section.settings.tier_1_text | escape }}</p></div>
+      </article>
+      <article class="ar-tier">
+        <span class="ar-tier-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="m12 2 1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2Zm7 12 .9 3.1L23 18l-3.1.9L19 22l-.9-3.1L15 18l3.1-.9L19 14ZM5 14l.8 2.2L8 17l-2.2.8L5 20l-.8-2.2L2 17l2.2-.8L5 14Z" fill="currentColor"/></svg></span>
+        <div><h3>{{ section.settings.tier_2_title | escape }}</h3><p>{{ section.settings.tier_2_text | escape }}</p></div>
+      </article>
+      <article class="ar-tier">
+        <span class="ar-tier-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Zm0 0v9m8-4.5-8 4.5m0 0-8-4.5m8 4.5V21" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
+        <div><h3>{{ section.settings.tier_3_title | escape }}</h3><p>{{ section.settings.tier_3_text | escape }}</p></div>
+      </article>
+    </div>
   </div>
 </section>
 <script type="module" src="{{ 'qr-code-image.js' | asset_url }}"></script>
@@ -218,30 +215,28 @@
     { "type": "color", "id": "overlay_color", "label": "Image text overlay color", "default": "#f5f0e8" },
     { "type": "range", "id": "overlay_opacity", "label": "Image overlay strength", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 90 },
     { "type": "product", "id": "featured_product", "label": "Featured product" },
-    { "type": "checkbox", "id": "show_product_image", "label": "Show product image in card", "default": true },
     { "type": "text", "id": "product_link_text", "label": "Product card link label", "default": "View product" },
     { "type": "text", "id": "rating_text", "label": "Product rating text" },
     { "type": "url", "id": "view_3d_link", "label": "3D experience link" },
     { "type": "text", "id": "view_3d_label", "label": "3D link label", "default": "View in 3D" },
-    { "type": "text", "id": "measure_width", "label": "Product width annotation", "default": "" },
-    { "type": "text", "id": "measure_height", "label": "Product height annotation", "default": "" },
+    { "type": "text", "id": "measure_width", "label": "Product width annotation" },
+    { "type": "text", "id": "measure_height", "label": "Product height annotation" },
     { "type": "checkbox", "id": "show_controls", "label": "Show AR control bar", "default": true },
-    { "type": "text", "id": "controls_label", "label": "Control bar accessible label", "default": "AR preview controls" },
-    { "type": "text", "id": "move_label", "label": "Move control label", "default": "Move" },
-    { "type": "text", "id": "rotate_label", "label": "Rotate control label", "default": "Rotate" },
-    { "type": "text", "id": "reset_label", "label": "Reset control label", "default": "Reset" },
-    { "type": "text", "id": "mobile_card_title", "label": "Mobile card title", "default": "" },
-    { "type": "text", "id": "mobile_card_text", "label": "Mobile card description", "default": "" },
-    { "type": "text", "id": "features_label", "label": "Features accessible label", "default": "How it works" },
-    { "type": "text", "id": "tiers_label", "label": "Benefits accessible label", "default": "Shopping benefits" },
+    { "type": "text", "id": "mobile_card_title", "label": "Mobile card title" },
+    { "type": "text", "id": "mobile_card_text", "label": "Mobile card description" },
+    { "type": "text", "id": "tier_1_title", "label": "First benefit tier", "default": "Premium" },
+    { "type": "text", "id": "tier_1_text", "label": "First benefit description", "default": "3D & AR collection" },
+    { "type": "text", "id": "tier_2_title", "label": "Second benefit tier", "default": "Gold" },
+    { "type": "text", "id": "tier_2_text", "label": "Second benefit description", "default": "AI product hunting" },
+    { "type": "text", "id": "tier_3_title", "label": "Third benefit tier", "default": "Basic" },
+    { "type": "text", "id": "tier_3_text", "label": "Third benefit description", "default": "Everyday shopping" },
     { "type": "range", "id": "max_width", "label": "Content maximum width", "min": 1000, "max": 1800, "step": 100, "unit": "px", "default": 1400 },
     { "type": "range", "id": "corner_radius", "label": "Corner radius", "min": 0, "max": 40, "step": 2, "unit": "px", "default": 18 },
     { "type": "range", "id": "padding_top", "label": "Top spacing", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 24 },
     { "type": "range", "id": "padding_bottom", "label": "Bottom spacing", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 24 }
   ],
   "blocks": [
-    { "type": "feature", "name": "Feature or benefit card", "limit": 6, "settings": [
-      { "type": "select", "id": "display_as", "label": "Card layout", "options": [{ "value": "feature", "label": "How it works" }, { "value": "tier", "label": "Benefit tier" }], "default": "feature" },
+    { "type": "feature", "name": "Feature card", "limit": 3, "settings": [
       { "type": "image_picker", "id": "icon_image", "label": "Icon image" },
       { "type": "select", "id": "icon", "label": "Icon", "options": [{ "value": "camera", "label": "Camera" }, { "value": "scan", "label": "Scan" }, { "value": "cube", "label": "3D cube" }, { "value": "crown", "label": "Crown" }, { "value": "sparkle", "label": "Sparkle" }], "default": "cube" },
       { "type": "text", "id": "title", "label": "Title", "default": "Scan your space" },
