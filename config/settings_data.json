@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "current": {
     "logo_height": 36,
@@ -94,6 +103,17 @@
     "variant_button_radius": 14,
     "variant_button_width": "equal-width-buttons",
     "content_for_index": [],
+    "blocks": {
+      "9802950155950003099": {
+        "type": "shopify://apps/product-hunter/blocks/ai-assistant-widget/01a28092-36ed-7eb9-af0b-4cd647794eca",
+        "disabled": false,
+        "settings": {
+          "assistant_name": "Your AI Shopping Assistant",
+          "button_label": "AI Price & Fit Assistant",
+          "api_endpoint": "http://localhost:8004/chat"
+        }
+      }
+    },
     "color_palette": {
       "background": "#f8f5ee",
       "foreground": "#183d32",
