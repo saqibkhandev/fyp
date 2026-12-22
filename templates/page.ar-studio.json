@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main": {
@@ -9,7 +18,9 @@
             "icon": "camera",
             "title": "Allow camera",
             "text": "Let us access your camera to start AR.",
-            "show_3d_link": false
+            "show_3d_link": false,
+            "link_text": "View in 3D",
+            "link_url": ""
           }
         },
         "scan": {
@@ -18,7 +29,9 @@
             "icon": "scan",
             "title": "Scan your floor",
             "text": "Move your phone to detect the space.",
-            "show_3d_link": false
+            "show_3d_link": false,
+            "link_text": "View in 3D",
+            "link_url": ""
           }
         },
         "try": {
@@ -28,17 +41,60 @@
             "title": "AR unavailable?",
             "text": "Try our 3D viewer instead.",
             "show_3d_link": true,
-            "link_text": "View in 3D"
+            "link_text": "View in 3D",
+            "link_url": ""
           }
         }
       },
-      "block_order": ["camera", "scan", "try"],
+      "block_order": [
+        "camera",
+        "scan",
+        "try"
+      ],
       "settings": {
+        "bg_color": "#f5f0e8",
+        "text_color": "#1c211b",
+        "card_color": "#fffdf9",
+        "icon_bg": "#eeece1",
+        "rating_color": "#b97820",
+        "measure_color": "#ffffff",
+        "link_color": "#b64b2c",
+        "tier_icon_color": "#5d4e2e",
+        "kicker": "AR STUDIO · SEE IT IN YOUR SPACE",
+        "heading": "See it in\nyour space\nwith AR.",
+        "description": "<p>Place true-to-scale furniture in your room, change colors, and see how it fits before you buy.</p>",
+        "button_text": "Start AR experience",
+        "button_link": "",
+        "button_color": "#43563b",
+        "button_text_color": "#ffffff",
+        "main_image": "shopify://shop_images/nest-find-ar-studio-hero-478d6938.png",
+        "mobile_image_position": "center",
+        "overlay_color": "#f5f0e8",
+        "overlay_opacity": 90,
+        "featured_product": "",
+        "product_link_text": "View product",
+        "rating_text": "",
+        "view_3d_link": "",
+        "view_3d_label": "View in 3D",
+        "measure_width": "",
+        "measure_height": "",
+        "show_controls": true,
         "mobile_card_title": "Continue on mobile",
         "mobile_card_text": "Scan the QR code to open this product in AR on your phone.",
-        "show_controls": true
+        "tier_1_title": "Premium",
+        "tier_1_text": "3D & AR collection",
+        "tier_2_title": "Gold",
+        "tier_2_text": "AI product hunting",
+        "tier_3_title": "Basic",
+        "tier_3_text": "Everyday shopping",
+        "max_width": 1400,
+        "corner_radius": 18,
+        "padding_top": 24,
+        "padding_bottom": 24
       }
     }
   },
-  "order": ["main"]
+  "order": [
+    "main"
+  ]
 }
