@@ -1,0 +1,20 @@
+{
+  "sections": {
+    "main": {
+      "type": "ai-assistant-page",
+      "blocks": {
+        "sofa": { "type": "prompt", "settings": { "prompt": "Find a comfortable sofa under $700" } },
+        "compare": { "type": "prompt", "settings": { "prompt": "Compare prices for a sofa" } },
+        "reading": { "type": "prompt", "settings": { "prompt": "Help furnish a reading nook" } }
+      },
+      "block_order": ["sofa", "compare", "reading"],
+      "settings": {
+        "api_endpoint": "/apps/shop-genie/chat",
+        "catalog_kicker": "YOUR MATCHES",
+        "catalog_heading": "Your recommendations",
+        "catalog_text": "Product matches and price comparisons from your latest question appear here."
+      }
+    }
+  },
+  "order": ["main"]
+}

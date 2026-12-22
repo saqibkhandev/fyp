@@ -1,0 +1,73 @@
+{% assign assistant_id = 'sg-assistant-' | append: section.id %}
+
+{{ 'sg-ai-assistant.css' | asset_url | stylesheet_tag }}
+<section id="{{ assistant_id }}" class="sg-assistant" aria-labelledby="{{ assistant_id }}-title" data-assistant-page data-chat-endpoint="{{ section.settings.api_endpoint | default: '/apps/shop-genie/chat' | escape }}" data-shop-domain="{{ shop.permanent_domain | escape }}">
+  <div class="sg-assistant__eyebrow">{{ section.settings.eyebrow | escape }}</div>
+  <div class="sg-assistant__workspace">
+    <main class="sg-assistant__chat" aria-label="AI shopping assistant">
+      <header class="sg-assistant__chat-head">
+        <span class="sg-assistant__avatar" aria-hidden="true">✦</span>
+        <div class="sg-assistant__chat-heading"><h1 id="{{ assistant_id }}-title">{{ section.settings.heading | escape }}</h1><p><span class="sg-assistant__online" aria-hidden="true"></span>{{ section.settings.status_text | escape }}</p></div>
+        <span class="sg-assistant__privacy">{{ section.settings.privacy_text | escape }}</span>
+      </header>
+      <div class="sg-assistant__chat-body" data-chat-scroll>
+        <div class="sg-assistant__welcome">
+          <span class="sg-assistant__welcome-mark" aria-hidden="true">✦</span>
+          <h2>{{ section.settings.welcome_heading | escape }}</h2>
+          <p>{{ section.settings.intro | escape }}</p>
+          <span class="sg-assistant__prompt-label">{{ section.settings.prompt_label | escape }}</span>
+          <div class="sg-assistant__prompts">
+            {% for block in section.blocks %}
+              <button class="sg-assistant__prompt" type="button" data-assistant-prompt="{{ block.settings.prompt | escape }}" {{ block.shopify_attributes }}>{{ block.settings.prompt | escape }} <span aria-hidden="true">↗</span></button>
+            {% endfor %}
+          </div>
+        </div>
+        <div class="sg-assistant__messages" data-chat-messages aria-live="polite" aria-relevant="additions text"></div>
+      </div>
+      <form class="sg-assistant__composer" data-assistant-composer>
+        <label class="visually-hidden" for="{{ assistant_id }}-input">{{ section.settings.input_label | escape }}</label>
+        <textarea id="{{ assistant_id }}-input" rows="1" maxlength="500" placeholder="{{ section.settings.placeholder | escape }}" data-assistant-input required></textarea>
+        <button type="submit" aria-label="{{ section.settings.send_label | escape }}">{{ section.settings.send_label | escape }} <span aria-hidden="true">→</span></button>
+      </form>
+      <p class="sg-assistant__disclaimer">{{ section.settings.disclaimer | escape }}</p>
+    </main>
+
+    <aside class="sg-assistant__catalog" aria-labelledby="{{ assistant_id }}-catalog-title" data-assistant-results hidden>
+      <header class="sg-assistant__catalog-head"><div><span class="sg-assistant__kicker">{{ section.settings.catalog_kicker | escape }}</span><h2 id="{{ assistant_id }}-catalog-title">{{ section.settings.catalog_heading | escape }}</h2><p>{{ section.settings.catalog_text | escape }}</p></div></header>
+      <div class="sg-assistant__catalog-products" data-chat-results aria-live="polite">
+      </div>
+      <div class="sg-assistant__catalog-note"><span aria-hidden="true">✦</span><p>{{ section.settings.catalog_note | escape }}</p></div>
+    </aside>
+  </div>
+</section>
+<script src="{{ 'sg-ai-assistant.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "AI shopping assistant",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Page label", "default": "AI SHOPPING ASSISTANT" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Your AI Shopping Assistant" },
+    { "type": "text", "id": "status_text", "label": "Availability status", "default": "Ready to help you find the right fit" },
+    { "type": "text", "id": "privacy_text", "label": "Privacy note", "default": "Shopping made personal" },
+    { "type": "text", "id": "welcome_heading", "label": "Welcome heading", "default": "What are you shopping for?" },
+    { "type": "textarea", "id": "intro", "label": "Introduction", "default": "Tell me what you need, your budget, or the space you’re furnishing. I’ll help you explore options and compare products." },
+    { "type": "text", "id": "prompt_label", "label": "Prompt suggestions label", "default": "TRY ASKING" },
+    { "type": "text", "id": "input_label", "label": "Input label", "default": "Your shopping request" },
+    { "type": "text", "id": "placeholder", "label": "Input placeholder", "default": "Describe what you’re looking for…" },
+    { "type": "text", "id": "send_label", "label": "Send button", "default": "Ask" },
+    { "type": "text", "id": "disclaimer", "label": "Assistant disclaimer", "default": "Product availability and prices may change. Check the retailer for the latest details." },
+    { "type": "text", "id": "api_endpoint", "label": "Chat endpoint", "default": "/apps/shop-genie/chat", "info": "Uses the Shop Genie app proxy. Set a full backend URL only for local or custom deployments." },
+    { "type": "text", "id": "catalog_kicker", "label": "Results label", "default": "YOUR MATCHES" },
+    { "type": "text", "id": "catalog_heading", "label": "Results heading", "default": "Your recommendations" },
+    { "type": "textarea", "id": "catalog_text", "label": "Results description", "default": "A focused shortlist appears here while you chat." },
+    { "type": "textarea", "id": "empty_text", "label": "Empty results message", "default": "Tell the assistant what you need, and your best matches will show up here." },
+    { "type": "textarea", "id": "catalog_note", "label": "Results note", "default": "Prices and shipping are provided by the store or marketplace. Check the retailer for final details." }
+  ],
+  "blocks": [
+    { "type": "prompt", "name": "Suggested prompt", "settings": [ { "type": "text", "id": "prompt", "label": "Prompt", "default": "Find a comfortable sofa under $700" } ] }
+  ],
+  "max_blocks": 4,
+  "presets": [ { "name": "AI shopping assistant", "blocks": [ { "type": "prompt" }, { "type": "prompt", "settings": { "prompt": "Compare prices for a sofa" } }, { "type": "prompt", "settings": { "prompt": "Help furnish a reading nook" } } ] } ]
+}
+{% endschema %}
