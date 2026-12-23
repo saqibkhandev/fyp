@@ -110,7 +110,7 @@
         "settings": {
           "assistant_name": "Your AI Shopping Assistant",
           "button_label": "AI Price & Fit Assistant",
-          "api_endpoint": "https://shop-genie-backend-l0k0.onrender.com/"
+          "api_endpoint": "https://shop-genie-backend-l0k0.onrender.com/chat"
         }
       }
     },
