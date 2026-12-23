@@ -110,7 +110,7 @@
         "settings": {
           "assistant_name": "Your AI Shopping Assistant",
           "button_label": "AI Price & Fit Assistant",
-          "api_endpoint": "https://pnltg-2400-adc1-4c0-d500-897d-2074-62da-4660.free.pinggy.net/chat"
+          "api_endpoint": "https://shop-genie-backend-l0k0.onrender.com/"
         }
       }
     },
