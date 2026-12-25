@@ -102,11 +102,6 @@
                   product_view_context: 'collection'
                 %}
                 {% assign product_models = product.media | where: 'media_type', 'model' %}
-                <div class="sg-collection-card-actions">
-                  <button class="sg-collection-wishlist" type="button" data-sg-wishlist data-product-id="{{ product.id }}" data-product-title="{{ product.title | escape }}" data-product-url="{{ product.url }}" aria-label="Save {{ product.title | escape }} to wishlist" aria-pressed="false">
-                    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 8.8c0 5.1-8.8 10.2-8.8 10.2S3.2 13.9 3.2 8.8a4.3 4.3 0 0 1 7.4-2.9L12 7.4l1.4-1.5a4.3 4.3 0 0 1 7.4 2.9Z"/></svg>
-                  </button>
-                </div>
                 {% if product_models.size > 0 %}
                   <div class="sg-collection-media-badges" aria-label="3D and AR available"><span>3D</span><span>AR</span></div>
                 {% endif %}

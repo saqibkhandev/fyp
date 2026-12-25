@@ -20,6 +20,7 @@
     {%- render 'meta-tags' -%}
     {%- render 'stylesheets' -%}
     {{ 'shop-genie-home.css' | asset_url | stylesheet_tag }}
+    {{ 'shop-genie-wishlist.css' | asset_url | stylesheet_tag }}
     {%- render 'card-hover-effect-styles' -%}
     {%- render 'scripts' -%}
     {%- render 'theme-styles-variables' -%}
@@ -169,6 +170,9 @@
     {% render 'theme-drawer' %}
 
     {% render 'search-modal' %}
+    {% render 'sg-wishlist-dialog' %}
+
+    <script src="{{ 'shop-genie-wishlist.js' | asset_url }}" defer></script>
 
     {% if settings.quick_add or settings.mobile_quick_add %}
       {% render 'quick-add-modal' %}

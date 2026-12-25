@@ -4,6 +4,22 @@
 
 {% capture children %}
   {% unless product == blank %}
+    {% assign wishlist_variant = product.selected_or_first_available_variant %}
+    {% assign wishlist_image = product.featured_image | image_url: width: 640 %}
+    <button
+      class="sg-wishlist-button sg-wishlist-button--card"
+      type="button"
+      data-sg-wishlist
+      data-product-id="{{ product.id }}"
+      data-product-title="{{ product.title | escape }}"
+      data-product-url="{{ product.url }}"
+      data-product-image="{{ wishlist_image }}"
+      data-product-price="{{ wishlist_variant.price | money | escape }}"
+      aria-label="Save {{ product.title | escape }} to wishlist"
+      aria-pressed="false"
+    >
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 8.8c0 5.1-8.8 10.2-8.8 10.2S3.2 13.9 3.2 8.8a4.3 4.3 0 0 1 7.4-2.9L12 7.4l1.4-1.5a4.3 4.3 0 0 1 7.4 2.9Z"/></svg>
+    </button>
     {%- if product.available == false or product.compare_at_price > product.price -%}
       <div
         class="product-badges product-badges--{{ settings.badge_position }}"

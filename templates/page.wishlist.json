@@ -1,0 +1,9 @@
+{
+  "sections": {
+    "main": {
+      "type": "shop-genie-wishlist",
+      "settings": {}
+    }
+  },
+  "order": ["main"]
+}

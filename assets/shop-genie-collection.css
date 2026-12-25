@@ -73,11 +73,6 @@ body:has(.sg-collection-hero) .product-grid { gap: 16px; }
 body:has(.sg-collection-hero) .product-grid__item { position: relative; overflow: visible; border: 1px solid #ebe5da; border-radius: 13px; background: #fffdf9; box-shadow: 0 3px 12px rgb(45 38 27 / 3%); transition: transform .22s ease, box-shadow .22s ease; }
 body:has(.sg-collection-hero) .product-grid__item:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgb(45 38 27 / 9%); }
 body:has(.sg-collection-hero) .product-grid__item .product-card { overflow: hidden; border-radius: inherit; }
-.sg-collection-card-actions { position: absolute; z-index: 3; top: 10px; right: 10px; display: flex; gap: 6px; }
-.sg-collection-wishlist { display: grid; width: 34px; height: 34px; place-items: center; border: 1px solid #e9e3da; border-radius: 50%; background: rgb(255 253 249 / 95%); color: #4a4b43; cursor: pointer; box-shadow: 0 2px 8px rgb(20 20 16 / 8%); transition: color .18s ease, transform .18s ease, background .18s ease; }
-.sg-collection-wishlist:hover { transform: scale(1.06); }
-.sg-collection-wishlist[aria-pressed="true"] { background: #f8e8df; color: #a8432d; }
-.sg-collection-wishlist svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.7; }
 .sg-collection-media-badges { position: absolute; z-index: 3; bottom: 9px; right: 10px; display: flex; gap: 5px; pointer-events: none; }
 .sg-collection-media-badges span { padding: 4px 8px; border: 1px solid rgb(255 255 255 / 65%); border-radius: 99px; background: rgb(255 253 249 / 92%); color: #38392f; font-size: 9px; font-weight: 650; letter-spacing: .04em; }
 body:has(.sg-collection-hero) .product-card__content { background: #fffdf9; }
@@ -152,9 +147,7 @@ body:has(.sg-collection-hero) .sg-collection-list-view .product-grid__card > :no
   .sg-collection-empty__suggestions { grid-column: 1 / -1; }
   body:has(.sg-collection-hero) .facets-block-wrapper { padding: 12px 0 5px; }
   body:has(.sg-collection-hero) .product-grid { gap: 10px; }
-  .sg-collection-card-actions { top: 7px; right: 7px; }
-  .sg-collection-wishlist { width: 30px; height: 30px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .sg-collection-search button, .sg-collection-category, .product-grid__item, .sg-collection-wishlist { transition: none; }
+  .sg-collection-search button, .sg-collection-category, .product-grid__item { transition: none; }
 }

@@ -15,6 +15,10 @@
           {% assign selected_variant = product.selected_or_first_available_variant %}
           {% assign card_image_alt = card_image.alt | default: product.title %}
           <article class="sg-product">
+            {% assign wishlist_image = product.featured_image | image_url: width: 640 %}
+            <button class="sg-wishlist-button sg-wishlist-button--card" type="button" data-sg-wishlist data-product-id="{{ product.id }}" data-product-title="{{ product.title | escape }}" data-product-url="{{ product.url | escape }}" data-product-image="{{ wishlist_image | escape }}" data-product-price="{{ selected_variant.price | money | escape }}" aria-label="Save {{ product.title | escape }} to wishlist" aria-pressed="false">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 8.8c0 5.1-8.8 10.2-8.8 10.2S3.2 13.9 3.2 8.8a4.3 4.3 0 0 1 7.4-2.9L12 7.4l1.4-1.5a4.3 4.3 0 0 1 7.4 2.9Z"/></svg>
+            </button>
             <a class="sg-product__image" href="{{ product.url }}" aria-label="{{ product.title | escape }}">
               {% if card_image %}{{ card_image | image_url: width: 850 | image_tag: widths: '320, 480, 650, 850', sizes: '(min-width: 1200px) 19vw, (min-width: 990px) 20vw, (min-width: 641px) 33vw, 50vw', loading: 'lazy', alt: card_image_alt }}{% else %}{{ 'product-1' | placeholder_svg_tag: 'sg-product__placeholder' }}{% endif %}
             </a>

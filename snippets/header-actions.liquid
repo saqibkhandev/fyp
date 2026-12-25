@@ -4,7 +4,6 @@
   Renders the header actions.
 
   @param {object} [section] - The section object providing settings such as actions_font.
-  @param {block} [block] - The block object, used for Shopify editor attributes.
   @param {string} [display_style] - Controls display mode for header actions: 'icon' or 'text'.
   @param {string} [customer_account_menu] - The menu handle passed to the shopify-account component.
 
@@ -61,8 +60,20 @@
   {% if display_style == 'text' %}
     class="header-actions--text"
   {% endif %}
-  {{- block.shopify_attributes -}}
 >
+  <button
+    class="header-actions__action sg-wishlist-nav"
+    type="button"
+    aria-label="Wishlist, 0 products saved"
+    aria-haspopup="dialog"
+    aria-controls="sg-wishlist-dialog"
+    data-sg-wishlist-open
+    data-sg-wishlist-link
+  >
+    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 8.8c0 5.1-8.8 10.2-8.8 10.2S3.2 13.9 3.2 8.8a4.3 4.3 0 0 1 7.4-2.9L12 7.4l1.4-1.5a4.3 4.3 0 0 1 7.4 2.9Z"/></svg>
+    <span class="sg-wishlist-nav__count" data-sg-wishlist-count hidden>0</span>
+  </button>
+
   {% if shop.customer_accounts_enabled %}
     {% liquid
       assign account_actions_style = ''

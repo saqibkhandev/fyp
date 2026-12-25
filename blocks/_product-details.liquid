@@ -26,6 +26,25 @@
         {{- closest.product.title }}
       </a>
     </div>
+    {% assign wishlist_variant = closest.product.selected_or_first_available_variant %}
+    {% assign wishlist_image = closest.product.featured_image | image_url: width: 640 %}
+    <div class="sg-product-wishlist-row">
+      <button
+        class="sg-wishlist-button sg-wishlist-button--details"
+        type="button"
+        data-sg-wishlist
+        data-product-id="{{ closest.product.id }}"
+        data-product-title="{{ closest.product.title | escape }}"
+        data-product-url="{{ closest.product.url }}"
+        data-product-image="{{ wishlist_image }}"
+        data-product-price="{{ wishlist_variant.price | money | escape }}"
+        aria-label="Save {{ closest.product.title | escape }} to wishlist"
+        aria-pressed="false"
+      >
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 8.8c0 5.1-8.8 10.2-8.8 10.2S3.2 13.9 3.2 8.8a4.3 4.3 0 0 1 7.4-2.9L12 7.4l1.4-1.5a4.3 4.3 0 0 1 7.4 2.9Z"/></svg>
+        <span>Save to wishlist</span>
+      </button>
+    </div>
     {% content_for 'blocks' %}
   {% endcapture %}
 
@@ -500,7 +519,7 @@
         "variant_picker_R3rGDr": {
           "type": "variant-picker",
           "settings": {
-            "variant_style": "pills",
+            "variant_style": "buttons",
             "padding-block-start": 0,
             "padding-block-end": 8,
             "padding-inline-start": 0,

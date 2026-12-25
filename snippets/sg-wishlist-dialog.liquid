@@ -1,0 +1,29 @@
+<dialog class="sg-wishlist-dialog" id="sg-wishlist-dialog" aria-labelledby="sg-wishlist-title" data-sg-wishlist-dialog>
+  <button class="sg-wishlist-dialog__close" type="button" aria-label="Close wishlist" data-sg-wishlist-close>
+    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>
+  </button>
+  <section class="sg-wishlist" data-sg-wishlist-page>
+    <header class="sg-wishlist__header">
+      <div>
+        <p class="sg-wishlist__eyebrow">SAVED FOR LATER</p>
+        <h1 id="sg-wishlist-title">Your wishlist</h1>
+        <p class="sg-wishlist__intro">Save your favorite pieces, compare options, and keep track of what you love.</p>
+      </div>
+      <div class="sg-wishlist__actions">
+        <button class="sg-wishlist__share" type="button" data-sg-wishlist-share hidden>Share wishlist</button>
+        <button class="sg-wishlist__clear" type="button" data-sg-wishlist-clear hidden>Clear wishlist</button>
+      </div>
+    </header>
+    <p class="sg-wishlist__count" data-sg-wishlist-summary aria-live="polite">Your saved products will appear here.</p>
+    <p class="sg-wishlist__feedback" data-sg-wishlist-feedback role="status" aria-live="polite"></p>
+    <div class="sg-wishlist__grid" data-sg-wishlist-list hidden></div>
+    <div class="sg-wishlist__empty" data-sg-wishlist-empty>
+      <span class="sg-wishlist__empty-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M20.8 8.8c0 5.1-8.8 10.2-8.8 10.2S3.2 13.9 3.2 8.8a4.3 4.3 0 0 1 7.4-2.9L12 7.4l1.4-1.5a4.3 4.3 0 0 1 7.4 2.9Z"/></svg>
+      </span>
+      <h2>Your wishlist is waiting</h2>
+      <p>Tap the heart on any product to save it here for later.</p>
+      <a class="sg-wishlist__continue" href="{{ routes.all_products_collection_url }}" data-sg-wishlist-close-link>Explore products</a>
+    </div>
+  </section>
+</dialog>
