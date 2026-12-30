@@ -1,20 +1,64 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main": {
       "type": "ai-assistant-page",
       "blocks": {
-        "sofa": { "type": "prompt", "settings": { "prompt": "Find a comfortable sofa under $700" } },
-        "compare": { "type": "prompt", "settings": { "prompt": "Compare prices for a sofa" } },
-        "reading": { "type": "prompt", "settings": { "prompt": "Help furnish a reading nook" } }
+        "sofa": {
+          "type": "prompt",
+          "settings": {
+            "prompt": "Find a comfortable sofa under $700"
+          }
+        },
+        "compare": {
+          "type": "prompt",
+          "settings": {
+            "prompt": "Compare prices for a sofa"
+          }
+        },
+        "reading": {
+          "type": "prompt",
+          "settings": {
+            "prompt": "Help furnish a reading nook"
+          }
+        }
       },
-      "block_order": ["sofa", "compare", "reading"],
+      "block_order": [
+        "sofa",
+        "compare",
+        "reading"
+      ],
+      "disabled": true,
       "settings": {
+        "eyebrow": "AI SHOPPING ASSISTANT",
+        "heading": "Your AI Shopping Assistant",
+        "status_text": "Ready to help you find the right fit",
+        "privacy_text": "Shopping made personal",
+        "welcome_heading": "What are you shopping for?",
+        "intro": "Tell me what you need, your budget, or the space you’re furnishing. I’ll help you explore options and compare products.",
+        "prompt_label": "TRY ASKING",
+        "input_label": "Your shopping request",
+        "placeholder": "Describe what you’re looking for…",
+        "send_label": "Ask",
+        "disclaimer": "Product availability and prices may change. Check the retailer for the latest details.",
         "api_endpoint": "/apps/shop-genie/chat",
         "catalog_kicker": "YOUR MATCHES",
         "catalog_heading": "Your recommendations",
-        "catalog_text": "Product matches and price comparisons from your latest question appear here."
+        "catalog_text": "Product matches and price comparisons from your latest question appear here.",
+        "empty_text": "Tell the assistant what you need, and your best matches will show up here.",
+        "catalog_note": "Prices and shipping are provided by the store or marketplace. Check the retailer for final details."
       }
     }
   },
-  "order": ["main"]
+  "order": [
+    "main"
+  ]
 }

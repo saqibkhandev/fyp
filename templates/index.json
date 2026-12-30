@@ -34,10 +34,10 @@
             "benefit_3_image": "shopify://shop_images/nf-fyp-20261206-20.png",
             "benefit_3_title": "Find your next favorite",
             "benefit_3_text": "Browse at your own pace",
-            "background_color": "#F8F5EE",
-            "text_color": "#183D32",
-            "accent_color": "#2F5B49",
-            "card_color": "#FFFFFF"
+            "background_color": "#f8f5ee",
+            "text_color": "#183d32",
+            "accent_color": "#2f5b49",
+            "card_color": "#ffffff"
           },
           "blocks": {}
         }
@@ -190,22 +190,34 @@
         "feature_CEyMdK": {
           "type": "feature",
           "settings": {
+            "icon": "cube",
             "title": "3D Visualization",
-            "text": "See every detail"
+            "text": "See every detail",
+            "show_3d_link": false,
+            "link_text": "View in 3D",
+            "link_url": ""
           }
         },
         "feature_eeC4aj": {
           "type": "feature",
           "settings": {
+            "icon": "cube",
             "title": "3D Visualization",
-            "text": "See every detail"
+            "text": "See every detail",
+            "show_3d_link": false,
+            "link_text": "View in 3D",
+            "link_url": ""
           }
         },
         "feature_mk6UaX": {
           "type": "feature",
           "settings": {
+            "icon": "cube",
             "title": "3D Visualization",
-            "text": "See every detail"
+            "text": "See every detail",
+            "show_3d_link": false,
+            "link_text": "View in 3D",
+            "link_url": ""
           }
         }
       },
@@ -218,13 +230,41 @@
       "name": "Hero AR Showcase",
       "settings": {
         "bg_color": "#f8f5f0",
+        "text_color": "#1c211b",
+        "card_color": "#fffdf9",
+        "icon_bg": "#eeece1",
+        "rating_color": "#b97820",
+        "measure_color": "#ffffff",
+        "link_color": "#b64b2c",
+        "tier_icon_color": "#5d4e2e",
         "kicker": "FURNITURE ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¢ DECOR ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¢ A SMARTER WAY TO SHOP",
         "heading": "Discover it. View it.\nMake it yours.",
         "description": "<p>Beautiful furniture. Real-time 3D viewing. AI-powered product hunting. All in one place for a home you'll love.</p>",
         "button_text": "Explore Collection",
         "button_link": "",
         "button_color": "#b25d46",
+        "button_text_color": "#ffffff",
+        "mobile_image_position": "center",
+        "overlay_color": "#f5f0e8",
+        "overlay_opacity": 90,
         "featured_product": "",
+        "product_link_text": "View product",
+        "rating_text": "",
+        "view_3d_link": "",
+        "view_3d_label": "View in 3D",
+        "measure_width": "",
+        "measure_height": "",
+        "show_controls": true,
+        "mobile_card_title": "",
+        "mobile_card_text": "",
+        "tier_1_title": "Premium",
+        "tier_1_text": "3D & AR collection",
+        "tier_2_title": "Gold",
+        "tier_2_text": "AI product hunting",
+        "tier_3_title": "Basic",
+        "tier_3_text": "Everyday shopping",
+        "max_width": 1400,
+        "corner_radius": 18,
         "padding_top": 24,
         "padding_bottom": 24
       }
