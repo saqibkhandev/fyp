@@ -56,9 +56,50 @@
         "empty_text": "Tell the assistant what you need, and your best matches will show up here.",
         "catalog_note": "Prices and shipping are provided by the store or marketplace. Check the retailer for final details."
       }
+    },
+    "1798660237ab5285e5": {
+      "type": "_blocks",
+      "blocks": {
+        "product_hunter_comparison_kAhi3z": {
+          "type": "shopify://apps/product-hunter/blocks/comparison/01a2a445-ea0b-7771-aaeb-d3d1c1f67dfe",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "product_hunter_comparison_kAhi3z"
+      ],
+      "settings": {
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "flex-start",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 12,
+        "section_width": "page-width",
+        "section_height": "",
+        "section_height_custom": 50,
+        "background_media": "none",
+        "background_color": "",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_color": "",
+        "border_radius": 0,
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
     }
   },
   "order": [
-    "main"
+    "main",
+    "1798660237ab5285e5"
   ]
 }
