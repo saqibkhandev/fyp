@@ -1,7 +1,7 @@
 {
   "sections": {
     "main": {
-      "type": "shop-genie-wishlist",
+      "type": "wishlist-page",
       "settings": {}
     }
   },

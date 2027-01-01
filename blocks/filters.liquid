@@ -304,7 +304,7 @@
               {% endif %}
 
               {% if request.page_type == 'collection' %}
-                {% render 'sg-collection-layout-controls' %}
+                {% render 'collection-layout-controls' %}
               {% endif %}
 
               {% if block_settings.enable_grid_density %}
@@ -404,7 +404,7 @@
         {% render 'grid-density-controls', viewport: 'mobile' %}
       {% endif %}
       {% if request.page_type == 'collection' %}
-        {% render 'sg-collection-layout-controls' %}
+        {% render 'collection-layout-controls' %}
       {% endif %}
     </div>
   </div>
@@ -417,7 +417,7 @@
     id="filters-drawer"
     data-skip-node-update
     no-persist
-    class="facets-block-wrapper facets-block-wrapper--vertical color-custom-drawer"
+    class="facets-block-wrapper facets-block-wrapper--vertical color-drawer"
   >
     <dialog
       ref="panel"

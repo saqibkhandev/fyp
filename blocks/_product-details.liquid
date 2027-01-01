@@ -28,11 +28,11 @@
     </div>
     {% assign wishlist_variant = closest.product.selected_or_first_available_variant %}
     {% assign wishlist_image = closest.product.featured_image | image_url: width: 640 %}
-    <div class="sg-product-wishlist-row">
+    <div class="product-wishlist-row">
       <button
-        class="sg-wishlist-button sg-wishlist-button--details"
+        class="wishlist-button wishlist-button--details"
         type="button"
-        data-sg-wishlist
+        data-wishlist
         data-product-id="{{ closest.product.id }}"
         data-product-title="{{ closest.product.title | escape }}"
         data-product-url="{{ closest.product.url }}"

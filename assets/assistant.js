@@ -14,9 +14,9 @@
     const messages = root.querySelector('div[data-chat-messages]');
     const results = root.querySelector('div[data-chat-results]');
     const recommendations = root.querySelector('aside[data-assistant-results]');
-    const workspace = root.querySelector('div.sg-assistant__workspace');
+    const workspace = root.querySelector('div.assistant__workspace');
     const scrollArea = root.querySelector('div[data-chat-scroll]');
-    const welcome = root.querySelector('div.sg-assistant__welcome');
+    const welcome = root.querySelector('div.assistant__welcome');
     const submit = form?.querySelector('button[type="submit"]');
 
     if (!(form instanceof HTMLFormElement) || !(input instanceof HTMLTextAreaElement) || !(messages instanceof HTMLElement) || !(results instanceof HTMLElement) || !(recommendations instanceof HTMLElement) || !(workspace instanceof HTMLElement) || !(scrollArea instanceof HTMLElement) || !(welcome instanceof HTMLElement) || !(submit instanceof HTMLButtonElement)) return;
@@ -36,15 +36,15 @@
     const appendMessage = (text, role, options = {}) => {
       welcome.hidden = true;
       const message = document.createElement('article');
-      message.className = `sg-assistant__message sg-assistant__message--${role}`;
+      message.className = `assistant__message assistant__message--${role}`;
       message.setAttribute('data-chat-message', '');
       if (options.loading) message.setAttribute('aria-busy', 'true');
 
       const label = document.createElement('span');
-      label.className = 'sg-assistant__message-label';
+      label.className = 'assistant__message-label';
       label.textContent = role === 'user' ? 'You' : 'Shop Genie';
       const body = document.createElement('p');
-      body.className = 'sg-assistant__message-text';
+      body.className = 'assistant__message-text';
       body.textContent = text;
       message.append(label, body);
       messages.append(message);
@@ -83,32 +83,32 @@
 
       offers.forEach((offer) => {
         const card = document.createElement('article');
-        card.className = `sg-assistant-card${offer.is_best_match ? ' is-best' : ''}`;
+        card.className = `assistant-card${offer.is_best_match ? ' is-best' : ''}`;
         if (offer.is_best_match) {
           const badge = document.createElement('span');
-          badge.className = 'sg-assistant-card__badge';
+          badge.className = 'assistant-card__badge';
           badge.textContent = 'Best match';
           card.append(badge);
         }
 
         const source = document.createElement('p');
-        source.className = 'sg-assistant-card__source';
+        source.className = 'assistant-card__source';
         source.textContent = offer.source || 'Retailer';
         const title = document.createElement('h3');
-        title.className = 'sg-assistant-card__title';
+        title.className = 'assistant-card__title';
         title.textContent = offer.title || 'Product offer';
         const price = document.createElement('p');
-        price.className = 'sg-assistant-card__price';
+        price.className = 'assistant-card__price';
         price.textContent = formatPrice(offer.total_price ?? offer.price);
         const shipping = document.createElement('p');
-        shipping.className = 'sg-assistant-card__delivery';
+        shipping.className = 'assistant-card__delivery';
         shipping.textContent = offer.shipping_note || 'Shipping details at retailer';
         card.append(source, title, price, shipping);
 
         const variantId = offer.variant_id;
         if (offer.source === 'Our Store' && variantId) {
           const addButton = document.createElement('button');
-          addButton.className = 'sg-assistant-card__button sg-assistant-card__button--primary';
+          addButton.className = 'assistant-card__button assistant-card__button--primary';
           addButton.type = 'button';
           addButton.textContent = 'Add to cart';
           addButton.addEventListener('click', () => addToCart(variantId, addButton));
@@ -117,7 +117,7 @@
           const url = safeOfferUrl(offer.url);
           if (url) {
             const link = document.createElement('a');
-            link.className = 'sg-assistant-card__button';
+            link.className = 'assistant-card__button';
             link.href = url;
             link.target = '_blank';
             link.rel = 'noopener noreferrer';

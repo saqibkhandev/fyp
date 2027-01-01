@@ -2,11 +2,11 @@
   "type": "footer",
   "name": "t:names.footer",
   "sections": {
-    "shop_genie_footer": {
-      "type": "shop-genie-footer",
-      "name": "Shop Genie footer",
+    "store_footer": {
+      "type": "store-footer",
+      "name": "Store footer",
       "settings": {}
     }
   },
-  "order": ["shop_genie_footer"]
+  "order": ["store_footer"]
 }

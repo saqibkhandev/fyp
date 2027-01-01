@@ -1,4 +1,4 @@
-{{ 'shop-genie-product.css' | asset_url | stylesheet_tag }}
+{{ 'product.css' | asset_url | stylesheet_tag }}
 
 
 <script type="application/ld+json">
@@ -203,11 +203,6 @@
     display: flex;
     align-items: center;
     gap: var(--gap-md);
-
-    @starting-style {
-      opacity: 0;
-      transform: translateX(-50%) translateY(calc(100% + 40px));
-    }
 
     &::before {
       --border: 2px;

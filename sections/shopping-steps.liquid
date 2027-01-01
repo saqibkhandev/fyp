@@ -1,10 +1,10 @@
-<section class="sg-home sg-home__section sg-steps-section" aria-labelledby="sg-steps-title-{{ section.id }}" style="background: {{ section.settings.background }}">
-  <div class="sg-home__inner">
-    <div class="sg-home__section-heading"><div>{% if section.settings.eyebrow != blank %}<p class="sg-home__eyebrow">{{ section.settings.eyebrow | escape }}</p>{% endif %}<h2 id="sg-steps-title-{{ section.id }}" class="sg-home__title">{{ section.settings.heading | escape }}</h2></div></div>
-    <div class="sg-steps">
+<section class="home home__section home-steps-section" aria-labelledby="home-steps-title-{{ section.id }}" style="background: {{ section.settings.background }}">
+  <div class="home__inner">
+    <div class="home__section-heading"><div>{% if section.settings.eyebrow != blank %}<p class="home__eyebrow">{{ section.settings.eyebrow | escape }}</p>{% endif %}<h2 id="home-steps-title-{{ section.id }}" class="home__title">{{ section.settings.heading | escape }}</h2></div></div>
+    <div class="home-steps">
       {% for block in section.blocks %}
-        <article class="sg-step" {{ block.shopify_attributes }}>
-          <span class="sg-step__icon" aria-hidden="true">
+        <article class="home-step" {{ block.shopify_attributes }}>
+          <span class="home-step__icon" aria-hidden="true">
             {% case forloop.index %}
               {% when 1 %}<svg viewBox="0 0 24 24" fill="none"><circle cx="10.8" cy="10.8" r="6.6"/><path d="m16 16 4.5 4.5"/></svg>
               {% when 2 %}<svg viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg>
@@ -21,7 +21,7 @@
 </section>
 {% schema %}
 {
-  "name": "Shop Genie shopping steps",
+  "name": "Shopping steps",
   "settings": [
     {
       "type": "text",
@@ -65,7 +65,7 @@
   ],
   "presets": [
     {
-      "name": "Shop Genie shopping steps",
+      "name": "Shopping steps",
       "blocks": [
         {
           "type": "step",

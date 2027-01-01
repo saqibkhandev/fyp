@@ -5,7 +5,7 @@
   type="module"
   fetchpriority="low"
 ></script>
-<script src="{{ 'shop-genie-collection.js' | asset_url }}" defer></script>
+<script src="{{ 'collection.js' | asset_url }}" defer></script>
 
 {% javascript %}
   const url = new URL(window.location.href);
@@ -64,18 +64,18 @@
         {% if paginate.items.size == 0 %}
           {% assign suggestion_tags = collection.all_tags | slice: 0, 4 %}
           {% assign empty_image = collection.image | default: collections.all.products.first.featured_image %}
-          <div class="sg-collection-empty" role="status">
+          <div class="collection-empty" role="status">
             {% if empty_image != blank %}
-              <div class="sg-collection-empty__visual">
+              <div class="collection-empty__visual">
                 {{ empty_image | image_url: width: 500 | image_tag: widths: '240, 360, 500', sizes: '(max-width: 749px) 38vw, 240px', loading: 'lazy', alt: collection.title }}
               </div>
             {% endif %}
-            <div class="sg-collection-empty__message">
+            <div class="collection-empty__message">
               <h2>No products match these filters</h2>
               <p>Try different filters or explore a search suggestion.</p>
             </div>
             {% if suggestion_tags != blank %}
-              <div class="sg-collection-empty__suggestions">
+              <div class="collection-empty__suggestions">
                 <h3>Suggestions</h3>
                 <div>
                   {% for suggestion in suggestion_tags %}
@@ -103,7 +103,7 @@
                 %}
                 {% assign product_models = product.media | where: 'media_type', 'model' %}
                 {% if product_models.size > 0 %}
-                  <div class="sg-collection-media-badges" aria-label="3D and AR available"><span>3D</span><span>AR</span></div>
+                  <div class="collection-media-badges" aria-label="3D and AR available"><span>3D</span><span>AR</span></div>
                 {% endif %}
               </li>
             {% endfor %}

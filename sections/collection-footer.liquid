@@ -1,6 +1,6 @@
 {% if template.name == 'collection' %}
-<footer class="sg-collection-footer" aria-label="Footer">
-  <a class="sg-collection-footer__brand" href="{{ routes.root_url }}">
+<footer class="collection-footer" aria-label="Footer">
+  <a class="collection-footer__brand" href="{{ routes.root_url }}">
     {% if settings.logo != blank %}
       {{ settings.logo | image_url: width: 240 | image_tag: widths: '120, 180, 240', sizes: '160px', loading: 'lazy', alt: shop.name }}
     {% else %}
@@ -9,7 +9,7 @@
     <span><strong>{{ shop.name | escape }}</strong><small>Discover More. Find Better Living.</small></span>
   </a>
 
-  <nav class="sg-collection-footer__links" aria-label="Footer navigation">
+  <nav class="collection-footer__links" aria-label="Footer navigation">
     {% if section.settings.menu != blank %}
       {% for link in section.settings.menu.links %}
         <a href="{{ link.url }}">{{ link.title | escape }}</a>
@@ -21,14 +21,14 @@
     {% endif %}
   </nav>
 
-  <div class="sg-collection-footer__social" aria-label="Social media">
+  <div class="collection-footer__social" aria-label="Social media">
     {% if section.settings.instagram_url != blank %}<a href="{{ section.settings.instagram_url }}" aria-label="Instagram">IG</a>{% endif %}
     {% if section.settings.pinterest_url != blank %}<a href="{{ section.settings.pinterest_url }}" aria-label="Pinterest">P</a>{% endif %}
     {% if section.settings.youtube_url != blank %}<a href="{{ section.settings.youtube_url }}" aria-label="YouTube">▶</a>{% endif %}
     {% if section.settings.facebook_url != blank %}<a href="{{ section.settings.facebook_url }}" aria-label="Facebook">f</a>{% endif %}
   </div>
 
-  <small class="sg-collection-footer__copyright">© {{ 'now' | date: '%Y' }} {{ shop.name | escape }}</small>
+  <small class="collection-footer__copyright">© {{ 'now' | date: '%Y' }} {{ shop.name | escape }}</small>
 </footer>
 {% endif %}
 

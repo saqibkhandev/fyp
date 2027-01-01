@@ -8,12 +8,12 @@
 -%}
 
 <{{ card_tag }}
-  class="sg-collection sg-plan sg-plan--{{ card_tone }}"
+  class="collection home-plan home-plan--{{ card_tone }}"
   {% if url != blank %}href="{{ url }}"{% endif %}
   {% if block %}{{ block.shopify_attributes }}{% endif %}
 >
-  <span class="sg-collection__copy sg-plan__copy">
-    <span class="sg-collection__mark sg-plan__mark" aria-hidden="true">
+  <span class="collection__copy home-plan__copy">
+    <span class="collection__mark home-plan__mark" aria-hidden="true">
       {% case card_icon %}
         {% when 'crown' %}
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 18h18v2H3v-2Zm1.3-2.5L2 7.2l5.2 3.7L12 4.5l4.8 6.4L22 7.2l-2.3 8.3H4.3Z"/></svg>
@@ -27,16 +27,16 @@
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 4 5.5v6c0 5 3.4 9.5 8 10.5 4.6-1 8-5.5 8-10.5v-6L12 2Zm-1 14-3.5-3.5 1.4-1.4L11 13.2l4.6-4.6 1.4 1.4L11 16Z"/></svg>
       {% endcase %}
     </span>
-    <span class="sg-collection__text sg-plan__text">
+    <span class="collection__text home-plan__text">
       {% if title != blank %}<strong>{{ title | escape }}</strong>{% endif %}
-      {% if subtitle != blank %}<span class="sg-collection__feature sg-plan__subtitle">{{ subtitle | escape }}</span>{% endif %}
-      {% if description != blank %}<small class="sg-plan__desc">{{ description | escape }}</small>{% endif %}
+      {% if subtitle != blank %}<span class="collection__feature home-plan__subtitle">{{ subtitle | escape }}</span>{% endif %}
+      {% if description != blank %}<small class="home-plan__desc">{{ description | escape }}</small>{% endif %}
     </span>
-    <span class="sg-collection__arrow sg-plan__arrow" aria-hidden="true">
+    <span class="collection__arrow home-plan__arrow" aria-hidden="true">
       <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
     </span>
   </span>
-  <span class="sg-collection__media sg-plan__media{% if image == blank %} sg-plan__media--empty{% endif %}">
+  <span class="collection__media home-plan__media{% if image == blank %} home-plan__media--empty{% endif %}">
     {% if image != blank %}
       {{ image | image_url: width: 900 | image_tag: widths: '360, 600, 900', sizes: '(min-width: 901px) 24vw, (min-width: 641px) 40vw, 45vw', loading: 'lazy', alt: image.alt | default: title }}
     {% endif %}

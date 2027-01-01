@@ -7,9 +7,9 @@
     {% assign wishlist_variant = product.selected_or_first_available_variant %}
     {% assign wishlist_image = product.featured_image | image_url: width: 640 %}
     <button
-      class="sg-wishlist-button sg-wishlist-button--card"
+      class="wishlist-button wishlist-button--card"
       type="button"
-      data-sg-wishlist
+      data-wishlist
       data-product-id="{{ product.id }}"
       data-product-title="{{ product.title | escape }}"
       data-product-url="{{ product.url }}"

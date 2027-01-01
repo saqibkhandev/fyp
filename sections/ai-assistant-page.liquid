@@ -1,46 +1,46 @@
-{% assign assistant_id = 'sg-assistant-' | append: section.id %}
+{% assign assistant_id = 'assistant-' | append: section.id %}
 
-{{ 'sg-ai-assistant.css' | asset_url | stylesheet_tag }}
-<section id="{{ assistant_id }}" class="sg-assistant" aria-labelledby="{{ assistant_id }}-title" data-assistant-page data-chat-endpoint="{{ section.settings.api_endpoint | default: '/apps/shop-genie/chat' | escape }}" data-shop-domain="{{ shop.permanent_domain | escape }}">
-  <div class="sg-assistant__eyebrow">{{ section.settings.eyebrow | escape }}</div>
-  <div class="sg-assistant__workspace">
-    <main class="sg-assistant__chat" aria-label="AI shopping assistant">
-      <header class="sg-assistant__chat-head">
-        <span class="sg-assistant__avatar" aria-hidden="true">✦</span>
-        <div class="sg-assistant__chat-heading"><h1 id="{{ assistant_id }}-title">{{ section.settings.heading | escape }}</h1><p><span class="sg-assistant__online" aria-hidden="true"></span>{{ section.settings.status_text | escape }}</p></div>
-        <span class="sg-assistant__privacy">{{ section.settings.privacy_text | escape }}</span>
+{{ 'assistant.css' | asset_url | stylesheet_tag }}
+<section id="{{ assistant_id }}" class="assistant" aria-labelledby="{{ assistant_id }}-title" data-assistant-page data-chat-endpoint="{{ section.settings.api_endpoint | default: '/apps/shop-genie/chat' | escape }}" data-shop-domain="{{ shop.permanent_domain | escape }}">
+  <div class="assistant__eyebrow">{{ section.settings.eyebrow | escape }}</div>
+  <div class="assistant__workspace">
+    <main class="assistant__chat" aria-label="AI shopping assistant">
+      <header class="assistant__chat-head">
+        <span class="assistant__avatar" aria-hidden="true">✦</span>
+        <div class="assistant__chat-heading"><h1 id="{{ assistant_id }}-title">{{ section.settings.heading | escape }}</h1><p><span class="assistant__online" aria-hidden="true"></span>{{ section.settings.status_text | escape }}</p></div>
+        <span class="assistant__privacy">{{ section.settings.privacy_text | escape }}</span>
       </header>
-      <div class="sg-assistant__chat-body" data-chat-scroll>
-        <div class="sg-assistant__welcome">
-          <span class="sg-assistant__welcome-mark" aria-hidden="true">✦</span>
+      <div class="assistant__chat-body" data-chat-scroll>
+        <div class="assistant__welcome">
+          <span class="assistant__welcome-mark" aria-hidden="true">✦</span>
           <h2>{{ section.settings.welcome_heading | escape }}</h2>
           <p>{{ section.settings.intro | escape }}</p>
-          <span class="sg-assistant__prompt-label">{{ section.settings.prompt_label | escape }}</span>
-          <div class="sg-assistant__prompts">
+          <span class="assistant__prompt-label">{{ section.settings.prompt_label | escape }}</span>
+          <div class="assistant__prompts">
             {% for block in section.blocks %}
-              <button class="sg-assistant__prompt" type="button" data-assistant-prompt="{{ block.settings.prompt | escape }}" {{ block.shopify_attributes }}>{{ block.settings.prompt | escape }} <span aria-hidden="true">↗</span></button>
+              <button class="assistant__prompt" type="button" data-assistant-prompt="{{ block.settings.prompt | escape }}" {{ block.shopify_attributes }}>{{ block.settings.prompt | escape }} <span aria-hidden="true">↗</span></button>
             {% endfor %}
           </div>
         </div>
-        <div class="sg-assistant__messages" data-chat-messages aria-live="polite" aria-relevant="additions text"></div>
+        <div class="assistant__messages" data-chat-messages aria-live="polite" aria-relevant="additions text"></div>
       </div>
-      <form class="sg-assistant__composer" data-assistant-composer>
+      <form class="assistant__composer" data-assistant-composer>
         <label class="visually-hidden" for="{{ assistant_id }}-input">{{ section.settings.input_label | escape }}</label>
         <textarea id="{{ assistant_id }}-input" rows="1" maxlength="500" placeholder="{{ section.settings.placeholder | escape }}" data-assistant-input required></textarea>
         <button type="submit" aria-label="{{ section.settings.send_label | escape }}">{{ section.settings.send_label | escape }} <span aria-hidden="true">→</span></button>
       </form>
-      <p class="sg-assistant__disclaimer">{{ section.settings.disclaimer | escape }}</p>
+      <p class="assistant__disclaimer">{{ section.settings.disclaimer | escape }}</p>
     </main>
 
-    <aside class="sg-assistant__catalog" aria-labelledby="{{ assistant_id }}-catalog-title" data-assistant-results hidden>
-      <header class="sg-assistant__catalog-head"><div><span class="sg-assistant__kicker">{{ section.settings.catalog_kicker | escape }}</span><h2 id="{{ assistant_id }}-catalog-title">{{ section.settings.catalog_heading | escape }}</h2><p>{{ section.settings.catalog_text | escape }}</p></div></header>
-      <div class="sg-assistant__catalog-products" data-chat-results aria-live="polite">
+    <aside class="assistant__catalog" aria-labelledby="{{ assistant_id }}-catalog-title" data-assistant-results hidden>
+      <header class="assistant__catalog-head"><div><span class="assistant__kicker">{{ section.settings.catalog_kicker | escape }}</span><h2 id="{{ assistant_id }}-catalog-title">{{ section.settings.catalog_heading | escape }}</h2><p>{{ section.settings.catalog_text | escape }}</p></div></header>
+      <div class="assistant__catalog-products" data-chat-results aria-live="polite">
       </div>
-      <div class="sg-assistant__catalog-note"><span aria-hidden="true">✦</span><p>{{ section.settings.catalog_note | escape }}</p></div>
+      <div class="assistant__catalog-note"><span aria-hidden="true">✦</span><p>{{ section.settings.catalog_note | escape }}</p></div>
     </aside>
   </div>
 </section>
-<script src="{{ 'sg-ai-assistant.js' | asset_url }}" defer></script>
+<script src="{{ 'assistant.js' | asset_url }}" defer></script>
 
 {% schema %}
 {

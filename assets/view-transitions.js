@@ -61,11 +61,11 @@
     if (transitionType) {
       viewTransition.types.clear();
       viewTransition.types.add(transitionType);
-      sessionStorage.setItem('custom-transition-type', transitionType);
+      sessionStorage.setItem('view-transition-type', transitionType);
     } else {
       viewTransition.types.clear();
       viewTransition.types.add('page-navigation');
-      sessionStorage.removeItem('custom-transition-type');
+      sessionStorage.removeItem('view-transition-type');
     }
   });
 
@@ -77,11 +77,11 @@
       return;
     }
 
-    const customTransitionType = sessionStorage.getItem('custom-transition-type');
+    const viewTransitionType = sessionStorage.getItem('view-transition-type');
 
-    if (customTransitionType) {
+    if (viewTransitionType) {
       viewTransition.types.clear();
-      viewTransition.types.add(customTransitionType);
+      viewTransition.types.add(viewTransitionType);
 
       await viewTransition.finished;
 
@@ -89,7 +89,7 @@
       viewTransition.types.add('page-navigation');
 
       idleCallback(() => {
-        sessionStorage.removeItem('custom-transition-type');
+        sessionStorage.removeItem('view-transition-type');
         document.querySelectorAll('[data-view-transition-type]').forEach((element) => {
           element.removeAttribute('data-view-transition-type');
         });

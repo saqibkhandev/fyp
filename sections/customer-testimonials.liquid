@@ -1,0 +1,15 @@
+<section class="home home__section home-testimonials-section" aria-labelledby="custom-reviews-title-{{ section.id }}">
+  <div class="home__inner">
+    <div class="home__section-heading"><div>{% if section.settings.eyebrow != blank %}<p class="home__eyebrow">{{ section.settings.eyebrow | escape }}</p>{% endif %}<h2 id="custom-reviews-title-{{ section.id }}" class="home__title">{{ section.settings.heading | escape }}</h2></div></div>
+    <div class="home-testimonials">
+      {% for block in section.blocks %}<article class="home-testimonial" {{ block.shopify_attributes }}>
+        <div class="home-testimonial__rating" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        {% if block.settings.quote != blank %}<blockquote class="home-testimonial__quote">“{{ block.settings.quote | escape }}”</blockquote>{% else %}<p class="home-testimonial__quote">{{ section.settings.empty_message | escape }}</p>{% endif %}
+        {% if block.settings.name != blank %}<div class="home-testimonial__author"><span class="home-testimonial__avatar" aria-hidden="true">{% if block.settings.avatar != blank %}{{ block.settings.avatar | image_url: width: 80 | image_tag: widths: '40, 80', sizes: '40px', loading: 'lazy', alt: '' }}{% else %}{{ block.settings.name | slice: 0 | upcase | escape }}{% endif %}</span><span><strong>{{ block.settings.name | escape }}</strong>{% if block.settings.context != blank %}<small>{{ block.settings.context | escape }}</small>{% endif %}</span></div>{% endif %}
+      </article>{% endfor %}
+    </div>
+  </div>
+</section>
+{% schema %}
+{"name":"Customer testimonials","settings":[{"type":"text","id":"eyebrow","label":"Eyebrow","default":"Notes from our customers"},{"type":"text","id":"heading","label":"Heading","default":"What our customers say"},{"type":"text","id":"empty_message","label":"Empty review message","default":"Add a real customer review here when review content is available."}],"blocks":[{"type":"review","name":"Customer review","limit":3,"settings":[{"type":"textarea","id":"quote","label":"Review text (leave blank until approved)"},{"type":"text","id":"name","label":"Customer name (optional)"},{"type":"text","id":"context","label":"Context (optional)","default":"Customer"},{"type":"image_picker","id":"avatar","label":"Customer photo"}]}],"presets":[{"name":"Customer testimonials","blocks":[{"type":"review"},{"type":"review"},{"type":"review"}]}]}
+{% endschema %}

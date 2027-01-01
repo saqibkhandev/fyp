@@ -96,7 +96,7 @@
   {% endif %}
   {% if request.page_type == 'product' %}
     {% assign product_breadcrumb_collection = product.collections | first %}
-    <nav class="sg-product-breadcrumb" aria-label="Breadcrumb">
+    <nav class="product-breadcrumb" aria-label="Breadcrumb">
       <a href="{{ routes.root_url }}">Home</a>
       {% if product_breadcrumb_collection %}
         <span aria-hidden="true">/</span>

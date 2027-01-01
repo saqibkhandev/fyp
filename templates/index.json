@@ -12,8 +12,8 @@
     "179684783722b480f1": {
       "type": "_blocks",
       "blocks": {
-        "shop_genie_hero": {
-          "type": "shop-genie-hero",
+        "hero_block": {
+          "type": "marketplace-hero-block",
           "settings": {
             "desktop_width_percent": 100,
             "eyebrow": "TECH · STYLE · HOME · BEAUTY · TRAVEL",
@@ -43,7 +43,7 @@
         }
       },
       "block_order": [
-        "shop_genie_hero"
+        "hero_block"
       ],
       "settings": {
         "content_direction": "row",
@@ -74,8 +74,8 @@
         "padding-block-end": 48
       }
     },
-    "shop_genie_collections": {
-      "type": "shop-genie-collections",
+    "membership_plans": {
+      "type": "membership-plans",
       "blocks": {
         "plan_premium": {
           "type": "plan",
@@ -119,15 +119,15 @@
         "plan_gold",
         "plan_basic"
       ],
-      "name": "Shop Genie plans",
+      "name": "Membership plans",
       "settings": {
         "eyebrow": "MEMBERSHIP PLANS",
         "heading": "Choose your plan"
       }
     },
-    "shop_genie_products": {
-      "type": "shop-genie-products",
-      "name": "Shop Genie products",
+    "featured_products": {
+      "type": "featured-products",
+      "name": "Featured products",
       "settings": {
         "eyebrow": "SHOP OUR PICKS",
         "heading": "Fresh finds, all in one place",
@@ -139,8 +139,8 @@
         "sold_out_label": "Sold out"
       }
     },
-    "shop_genie_steps": {
-      "type": "shop-genie-steps",
+    "shopping_steps": {
+      "type": "shopping-steps",
       "blocks": {
         "step-explore": {
           "type": "step",
@@ -177,15 +177,15 @@
         "step-details",
         "step-shop"
       ],
-      "name": "Shop Genie shopping steps",
+      "name": "Shopping steps",
       "settings": {
         "eyebrow": "A simpler way to shop",
         "heading": "How it works",
         "background": "#f7f3eb"
       }
     },
-    "shop_genie_testimonials": {
-      "type": "shop-genie-testimonials",
+    "customer_testimonials": {
+      "type": "customer-testimonials",
       "blocks": {
         "review-one": {
           "type": "review",
@@ -218,7 +218,7 @@
         "review-three"
       ],
       "disabled": true,
-      "name": "Shop Genie testimonials",
+      "name": "Customer testimonials",
       "settings": {
         "eyebrow": "",
         "heading": "What Our Customers Say",
@@ -599,10 +599,10 @@
   },
   "order": [
     "179684783722b480f1",
-    "shop_genie_collections",
-    "shop_genie_products",
-    "shop_genie_steps",
-    "shop_genie_testimonials",
+    "membership_plans",
+    "featured_products",
+    "shopping_steps",
+    "customer_testimonials",
     "hero_banner_CkNBQt",
     "hero_jVaWmY",
     "product_list_fa6P9H"

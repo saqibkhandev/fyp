@@ -1,7 +1,7 @@
 (() => {
   /** @typedef {{id: string, title: string, url: string, image?: string, price?: string}} WishlistItem */
   const storageKey = 'nest-and-find-wishlist';
-  const dialog = document.querySelector('[data-sg-wishlist-dialog]');
+  const dialog = document.querySelector('[data-wishlist-dialog]');
   /** @type {WishlistItem[] | null} */
   let memoryWishlist = null;
 
@@ -45,7 +45,7 @@
   /** @param {WishlistItem[]} items */
   const syncButtonsAndHeader = (items) => {
     const savedIds = new Set(items.map((item) => String(item.id)));
-    document.querySelectorAll('[data-sg-wishlist][data-product-id]').forEach((element) => {
+    document.querySelectorAll('[data-wishlist][data-product-id]').forEach((element) => {
       if (!(element instanceof HTMLButtonElement)) return;
       const button = element;
       const isSaved = savedIds.has(String(button.dataset.productId));
@@ -54,13 +54,13 @@
       button.setAttribute('aria-label', `${isSaved ? 'Remove' : 'Save'} ${title} ${isSaved ? 'from' : 'to'} wishlist`);
     });
 
-    document.querySelectorAll('[data-sg-wishlist-count]').forEach((element) => {
+    document.querySelectorAll('[data-wishlist-count]').forEach((element) => {
       if (!(element instanceof HTMLElement)) return;
       const badge = element;
       if (badge.textContent !== String(items.length)) badge.textContent = String(items.length);
       badge.hidden = items.length === 0;
     });
-    document.querySelectorAll('[data-sg-wishlist-link]').forEach((element) => {
+    document.querySelectorAll('[data-wishlist-link]').forEach((element) => {
       if (element instanceof HTMLElement) {
         element.setAttribute('aria-label', `Wishlist, ${items.length} ${items.length === 1 ? 'product' : 'products'} saved`);
       }
@@ -69,12 +69,12 @@
 
   /** @param {WishlistItem[]} items */
   const renderWishlist = (items) => {
-    document.querySelectorAll('[data-sg-wishlist-page]').forEach((page) => {
-      const grid = page.querySelector('[data-sg-wishlist-list]');
-      const empty = page.querySelector('[data-sg-wishlist-empty]');
-      const summary = page.querySelector('[data-sg-wishlist-summary]');
-      const clear = page.querySelector('[data-sg-wishlist-clear]');
-      const share = page.querySelector('[data-sg-wishlist-share]');
+    document.querySelectorAll('[data-wishlist-page]').forEach((page) => {
+      const grid = page.querySelector('[data-wishlist-list]');
+      const empty = page.querySelector('[data-wishlist-empty]');
+      const summary = page.querySelector('[data-wishlist-summary]');
+      const clear = page.querySelector('[data-wishlist-clear]');
+      const share = page.querySelector('[data-wishlist-share]');
       if (!(grid instanceof HTMLElement) || !(empty instanceof HTMLElement) || !(summary instanceof HTMLElement) || !(clear instanceof HTMLButtonElement) || !(share instanceof HTMLButtonElement)) return;
 
       grid.replaceChildren();
@@ -88,11 +88,11 @@
 
       items.forEach((item) => {
       const card = document.createElement('article');
-      card.className = 'sg-wishlist-card';
+      card.className = 'wishlist-card';
       const productUrl = safeProductUrl(item.url);
 
       const imageLink = document.createElement('a');
-      imageLink.className = 'sg-wishlist-card__image-link';
+      imageLink.className = 'wishlist-card__image-link';
       imageLink.href = productUrl || '/collections/all';
       imageLink.setAttribute('aria-label', `View ${item.title}`);
       if (item.image) {
@@ -103,13 +103,13 @@
         imageLink.append(image);
       } else {
         const placeholder = document.createElement('span');
-        placeholder.className = 'sg-wishlist-card__placeholder';
+        placeholder.className = 'wishlist-card__placeholder';
         placeholder.textContent = 'Shop Genie';
         imageLink.append(placeholder);
       }
 
       const remove = document.createElement('button');
-      remove.className = 'sg-wishlist-button sg-wishlist-button--saved';
+      remove.className = 'wishlist-button wishlist-button--saved';
       remove.type = 'button';
       remove.dataset.sgWishlist = '';
       remove.dataset.productId = item.id;
@@ -125,7 +125,7 @@
       remove.append(icon);
 
       const details = document.createElement('div');
-      details.className = 'sg-wishlist-card__details';
+      details.className = 'wishlist-card__details';
       const title = document.createElement('h2');
       const titleLink = document.createElement('a');
       titleLink.href = productUrl || '/collections/all';
@@ -134,7 +134,7 @@
       details.append(title);
       if (item.price) {
         const price = document.createElement('p');
-        price.className = 'sg-wishlist-card__price';
+        price.className = 'wishlist-card__price';
         price.textContent = item.price;
         details.append(price);
       }
@@ -146,24 +146,24 @@
 
   document.addEventListener('click', async (event) => {
     if (!(event.target instanceof Element)) return;
-    const openButton = event.target.closest('[data-sg-wishlist-open]');
+    const openButton = event.target.closest('[data-wishlist-open]');
     if (openButton instanceof HTMLButtonElement && dialog instanceof HTMLDialogElement) {
       dialog.showModal();
       syncAndRender();
-      const closeButton = dialog.querySelector('[data-sg-wishlist-close]');
+      const closeButton = dialog.querySelector('[data-wishlist-close]');
       if (closeButton instanceof HTMLElement) closeButton.focus();
       return;
     }
-    const closeButton = event.target.closest('[data-sg-wishlist-close]');
+    const closeButton = event.target.closest('[data-wishlist-close]');
     if (closeButton && dialog instanceof HTMLDialogElement) {
       dialog.close();
       return;
     }
-    if (event.target.closest('[data-sg-wishlist-close-link]') && dialog instanceof HTMLDialogElement) {
+    if (event.target.closest('[data-wishlist-close-link]') && dialog instanceof HTMLDialogElement) {
       dialog.close();
       return;
     }
-    const button = event.target.closest('[data-sg-wishlist][data-product-id]');
+    const button = event.target.closest('[data-wishlist][data-product-id]');
     if (button instanceof HTMLButtonElement) {
       event.preventDefault();
       event.stopPropagation();
@@ -186,13 +186,13 @@
       return;
     }
 
-    if (event.target.closest('[data-sg-wishlist-clear]')) {
+    if (event.target.closest('[data-wishlist-clear]')) {
       writeWishlist([]);
       syncAndRender();
       return;
     }
 
-    if (event.target.closest('[data-sg-wishlist-share]')) {
+    if (event.target.closest('[data-wishlist-share]')) {
       const items = readWishlist();
       if (items.length === 0) return;
       const productList = items.map((item) => {
@@ -201,7 +201,7 @@
         return `${item.title}: ${productUrl}`;
       }).join('\n');
       const message = `My Shop Genie wishlist\n${productList}`;
-      const feedback = event.target.closest('[data-sg-wishlist-page]')?.querySelector('[data-sg-wishlist-feedback]');
+      const feedback = event.target.closest('[data-wishlist-page]')?.querySelector('[data-wishlist-feedback]');
       try {
         if (navigator.share) {
           await navigator.share({ title: 'My wishlist', text: message });

@@ -247,8 +247,8 @@
         "padding-block-end": 48
       }
     },
-    "shop_genie_cart_collections": {
-      "type": "shop-genie-cart-collections",
+    "cart_collections": {
+      "type": "cart-collections",
       "settings": {
         "collections": []
       }
@@ -256,7 +256,7 @@
   },
   "order": [
     "cart-section",
-    "shop_genie_cart_collections",
+    "cart_collections",
     "product_list_NNFgcy"
   ]
 }

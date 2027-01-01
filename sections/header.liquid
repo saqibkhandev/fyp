@@ -84,11 +84,11 @@
     content_for 'block', type: '_header-logo', id: 'header-logo'
   endcapture
   capture logo
-    render 'sg-home-header-brand', logo: logo
+    render 'header-brand', logo: logo
   endcapture
 
   capture menu
-    render 'sg-home-header-nav'
+    render 'header-navigation'
   endcapture
 
   capture drawer_menu

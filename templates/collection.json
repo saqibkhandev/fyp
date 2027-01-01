@@ -162,9 +162,9 @@
                                                    "padding-block-end":  32
                                                }
                               },
-                     "shop_genie_collection_hero":  {
-                                                        "type":  "shop-genie-collection-hero",
-                                                        "name":  "Shop Genie collection hero",
+                     "collection_hero":  {
+                                                        "type":  "collection-hero",
+                                                        "name":  "Collection hero",
                                                         "settings":  {
                                                                          "categories":  [
 
@@ -173,7 +173,7 @@
                                                     }
                  },
     "order":  [
-                  "shop_genie_collection_hero",
+                  "collection_hero",
                   "main"
               ]
 }

@@ -1,25 +1,25 @@
-<section class="sg-home sg-home__section sg-plans-section" aria-labelledby="sg-plans-title-{{ section.id }}">
-  <div class="sg-home__inner">
+<section class="home home__section home-plans-section" aria-labelledby="home-plans-title-{{ section.id }}">
+  <div class="home__inner">
     {% if section.settings.eyebrow != blank or section.settings.heading != blank %}
-      <div class="sg-home__section-heading">
+      <div class="home__section-heading">
         <div>
-          {% if section.settings.eyebrow != blank %}<p class="sg-home__eyebrow">{{ section.settings.eyebrow | escape }}</p>{% endif %}
-          {% if section.settings.heading != blank %}<h2 id="sg-plans-title-{{ section.id }}" class="sg-home__title">{{ section.settings.heading | escape }}</h2>{% endif %}
+          {% if section.settings.eyebrow != blank %}<p class="home__eyebrow">{{ section.settings.eyebrow | escape }}</p>{% endif %}
+          {% if section.settings.heading != blank %}<h2 id="home-plans-title-{{ section.id }}" class="home__title">{{ section.settings.heading | escape }}</h2>{% endif %}
         </div>
       </div>
     {% else %}
-      <h2 id="sg-plans-title-{{ section.id }}" class="visually-hidden">Subscription plans</h2>
+      <h2 id="home-plans-title-{{ section.id }}" class="visually-hidden">Subscription plans</h2>
     {% endif %}
 
     {% if section.blocks.size > 0 %}
-      <div class="sg-collections sg-plans">
+      <div class="collections home-plans">
         {% for block in section.blocks %}
           {% liquid
             assign plan_collection = block.settings.collection
             assign plan_url = block.settings.link | default: plan_collection.url
             assign plan_image = block.settings.image | default: plan_collection.featured_image
           %}
-          {% render 'shop-genie-collection-card',
+          {% render 'collection-card',
             block: block,
             title: block.settings.title,
             subtitle: block.settings.subtitle,
@@ -33,14 +33,14 @@
         {% endfor %}
       </div>
     {% else %}
-      <p class="sg-empty">Add subscription plan blocks in the theme editor to display them here.</p>
+      <p class="home-empty">Add subscription plan blocks in the theme editor to display them here.</p>
     {% endif %}
   </div>
 </section>
 
 {% schema %}
 {
-  "name": "Shop Genie plans",
+  "name": "Membership plans",
   "settings": [
     {
       "type": "text",
@@ -124,7 +124,7 @@
   ],
   "presets": [
     {
-      "name": "Shop Genie plans",
+      "name": "Membership plans",
       "blocks": [
         {
           "type": "plan",

@@ -1,6 +1,6 @@
 {% doc %}
   @prompt
-    Create one complete editable homepage hero block for Shop Genie, a general multi-category marketplace, intended to replace its existing Shop Genie hero. Closely follow this reference composition: a wide compact editorial banner with warm ivory background; left 45% has a tiny uppercase eyebrow, oversized elegant dark serif headline across three lines, short description, forest-green pill CTA, and three compact benefit cards along the bottom. Right 55% has large warm lifestyle imagery softly blending into the ivory left side, a floating white rounded product card near the upper center-right, and a tall black phone-shaped image preview at the far right with a small green caption badge near its bottom. Refined warm beige, cream and muted green palette, restrained shadows, rounded cards and balanced spacing. Headline 'Discover it. Find it. Make it yours.' Use marketplace wording, not furniture-only language. Integrate three benefit cards INSIDE this hero, each with a real editable image picker thumbnail on the left and editable text on the right: 'Curated finds' / 'Explore across categories'; 'Everyday essentials' / 'From style to home'; 'Find your next favorite' / 'Browse at your own pace'. No emoji substitutes for images. Include an editable featured-product picker for Adjustable Skipping Rope, using the chosen product's real image, title, price and product link, with no invented reviews, ratings or specifications. Provide editable main lifestyle and phone-preview image pickers, and use the existing generated marketplace lifestyle image if available: https://cdn.shopify.com/s/files/1/0652/3266/6687/files/nest-find-marketplace-hero-preview-0feff1bc.png?v=1796847279 . Phone preview is decorative only; caption it 'Discover everyday finds', never imply working AR, 3D or AI features. Make all text, CTA label/link and imagery editable. On mobile stack content cleanly, keep product card readable, avoid overlap, and arrange benefit cards without horizontal overflow. Build as a self-contained hero so the cards do not require moving another block into an incompatible section. Do not alter other page sections or automatically delete existing hero or separate benefit block.
+    Create one complete editable homepage hero block for a general multi-category marketplace. Closely follow this reference composition: a wide compact editorial banner with warm ivory background; left 45% has a tiny uppercase eyebrow, oversized elegant dark serif headline across three lines, short description, forest-green pill CTA, and three compact benefit cards along the bottom. Right 55% has large warm lifestyle imagery softly blending into the ivory left side, a floating white rounded product card near the upper center-right, and a tall black phone-shaped image preview at the far right with a small green caption badge near its bottom. Refined warm beige, cream and muted green palette, restrained shadows, rounded cards and balanced spacing. Headline 'Discover it. Find it. Make it yours.' Use marketplace wording, not furniture-only language. Integrate three benefit cards INSIDE this hero, each with a real editable image picker thumbnail on the left and editable text on the right: 'Curated finds' / 'Explore across categories'; 'Everyday essentials' / 'From style to home'; 'Find your next favorite' / 'Browse at your own pace'. No emoji substitutes for images. Include an editable featured-product picker for Adjustable Skipping Rope, using the chosen product's real image, title, price and product link, with no invented reviews, ratings or specifications. Provide editable main lifestyle and phone-preview image pickers, and use the existing generated marketplace lifestyle image if available: https://cdn.shopify.com/s/files/1/0652/3266/6687/files/nest-find-marketplace-hero-preview-0feff1bc.png?v=1796847279 . Phone preview is decorative only; caption it 'Discover everyday finds', never imply working AR, 3D or AI features. Make all text, CTA label/link and imagery editable. On mobile stack content cleanly, keep product card readable, avoid overlap, and arrange benefit cards without horizontal overflow. Build as a self-contained hero so the cards do not require moving another block into an incompatible section. Do not alter other page sections or automatically delete existing hero or separate benefit block.
 {% enddoc %}
 {% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
 {% style %}
@@ -245,7 +245,7 @@
     </div>
     <div class="ai-nf-hero-{{ ai_gen_id }}__visual">
       <div class="ai-nf-hero-{{ ai_gen_id }}__lifestyle">
-        {% if block.settings.lifestyle_image %}<img src="{{ block.settings.lifestyle_image | image_url: width: 1600 }}" alt="{{ block.settings.lifestyle_image.alt | escape }}" loading="eager" width="{{ block.settings.lifestyle_image.width }}" height="{{ block.settings.lifestyle_image.height }}">{% else %}<img src="https://cdn.shopify.com/s/files/1/0652/3266/6687/files/nest-find-marketplace-hero-preview-0feff1bc.png?v=1796847279" alt="Shop Genie marketplace lifestyle" loading="eager" width="1600" height="1200">{% endif %}
+        {% if block.settings.lifestyle_image %}<img src="{{ block.settings.lifestyle_image | image_url: width: 1600 }}" alt="{{ block.settings.lifestyle_image.alt | escape }}" loading="eager" width="{{ block.settings.lifestyle_image.width }}" height="{{ block.settings.lifestyle_image.height }}">{% else %}<img src="https://cdn.shopify.com/s/files/1/0652/3266/6687/files/nest-find-marketplace-hero-preview-0feff1bc.png?v=1796847279" alt="Marketplace lifestyle" loading="eager" width="1600" height="1200">{% endif %}
       </div>
       {% assign featured_product = block.settings.featured_product %}
       {% if featured_product != blank %}<a class="ai-nf-hero-{{ ai_gen_id }}__product" href="{{ featured_product.url }}" aria-label="{{ featured_product.title | escape }} — {{ featured_product.price | money }}">
@@ -258,7 +258,7 @@
 </article>
 {% schema %}
 {
-  "name": "Shop Genie hero",
+  "name": "Marketplace hero",
   "settings": [
     {"type":"range","id":"desktop_width_percent","label":"Desktop width","min":50,"max":100,"step":5,"unit":"%","default":100},
     {"type":"header","content":"Hero content"},
@@ -290,8 +290,8 @@
     {"type":"color","id":"accent_color","label":"Accent","default":"#2F5B49"},
     {"type":"color","id":"card_color","label":"Benefit cards","default":"#FFFFFF"}
   ],
-  "presets": [{"name":"Shop Genie hero"}],
+  "presets": [{"name":"Marketplace hero"}],
   "tag": null,
-  "class": "shop-genie-hero-block"
+  "class": "marketplace-hero-block"
 }
 {% endschema %}

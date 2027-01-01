@@ -1,0 +1,29 @@
+<dialog class="wishlist-dialog" id="wishlist-dialog" aria-labelledby="wishlist-title" data-wishlist-dialog>
+  <button class="wishlist-dialog__close" type="button" aria-label="Close wishlist" data-wishlist-close>
+    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>
+  </button>
+  <section class="wishlist" data-wishlist-page>
+    <header class="wishlist__header">
+      <div>
+        <p class="wishlist__eyebrow">SAVED FOR LATER</p>
+        <h1 id="wishlist-title">Your wishlist</h1>
+        <p class="wishlist__intro">Save your favorite pieces, compare options, and keep track of what you love.</p>
+      </div>
+      <div class="wishlist__actions">
+        <button class="wishlist__share" type="button" data-wishlist-share hidden>Share wishlist</button>
+        <button class="wishlist__clear" type="button" data-wishlist-clear hidden>Clear wishlist</button>
+      </div>
+    </header>
+    <p class="wishlist__count" data-wishlist-summary aria-live="polite">Your saved products will appear here.</p>
+    <p class="wishlist__feedback" data-wishlist-feedback role="status" aria-live="polite"></p>
+    <div class="wishlist__grid" data-wishlist-list hidden></div>
+    <div class="wishlist__empty" data-wishlist-empty>
+      <span class="wishlist__empty-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M20.8 8.8c0 5.1-8.8 10.2-8.8 10.2S3.2 13.9 3.2 8.8a4.3 4.3 0 0 1 7.4-2.9L12 7.4l1.4-1.5a4.3 4.3 0 0 1 7.4 2.9Z"/></svg>
+      </span>
+      <h2>Your wishlist is waiting</h2>
+      <p>Tap the heart on any product to save it here for later.</p>
+      <a class="wishlist__continue" href="{{ routes.all_products_collection_url }}" data-wishlist-close-link>Explore products</a>
+    </div>
+  </section>
+</dialog>
