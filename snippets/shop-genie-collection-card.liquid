@@ -1,24 +1,44 @@
-{% case tier %}
-  {% when 1 %}
-    {% assign feature = 'Top picks' %}
-    {% assign teaser = 'Standout favorites across categories' %}
-    {% assign symbol = '✦' %}
-  {% when 2 %}
-    {% assign feature = 'Trending finds' %}
-    {% assign teaser = 'Popular products picked for daily use' %}
-    {% assign symbol = '✧' %}
-  {% else %}
-    {% assign feature = 'Everyday essentials' %}
-    {% assign teaser = 'Practical staples for work and home' %}
-    {% assign symbol = '◈' %}
-{% endcase %}
-<a class="sg-collection sg-collection--{{ tier }}" href="{{ collection.url }}">
-  <span class="sg-collection__copy">
-    <span class="sg-collection__mark" aria-hidden="true">{{ symbol }}</span>
-    <span class="sg-collection__text"><strong>{{ title | escape }}</strong><span class="sg-collection__feature">{{ feature }}</span><small>{{ teaser }}</small></span>
-    <span class="sg-collection__arrow" aria-hidden="true">&#8594;</span>
+{%- liquid
+  assign card_tone = tone | default: 'sage'
+  assign card_icon = icon | default: 'crown'
+  assign card_tag = 'div'
+  if url != blank
+    assign card_tag = 'a'
+  endif
+-%}
+
+<{{ card_tag }}
+  class="sg-collection sg-plan sg-plan--{{ card_tone }}"
+  {% if url != blank %}href="{{ url }}"{% endif %}
+  {% if block %}{{ block.shopify_attributes }}{% endif %}
+>
+  <span class="sg-collection__copy sg-plan__copy">
+    <span class="sg-collection__mark sg-plan__mark" aria-hidden="true">
+      {% case card_icon %}
+        {% when 'crown' %}
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 18h18v2H3v-2Zm1.3-2.5L2 7.2l5.2 3.7L12 4.5l4.8 6.4L22 7.2l-2.3 8.3H4.3Z"/></svg>
+        {% when 'sparkles' %}
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 14.3 8.7 21 11l-6.7 2.3L12 20l-2.3-6.7L3 11l6.7-2.3L12 2Zm7 13 .9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9.9-2.6ZM5 2l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7.7-2Z"/></svg>
+        {% when 'leaf' %}
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.8 3.5c-5.8-.3-11.6 1.7-14.4 6.2-1.9 3-2 6.5-.5 9.2l-1.4 1.4 1.4 1.4 1.5-1.5c2.7 1.4 6.3 1.2 9.1-.8 4.4-3.1 6-9.4 4.3-15.9Zm-11.9 14c1.3-2.8 4-5.7 7.6-7.8-2.4 2.8-4.5 5.4-6.3 8.4-.5-.2-.9-.4-1.3-.6Z"/></svg>
+        {% when 'star' %}
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.1 6.5L12 17.4 6.2 20.5l1.1-6.5-4.8-4.6 6.6-.9L12 2.5Z"/></svg>
+        {% else %}
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 4 5.5v6c0 5 3.4 9.5 8 10.5 4.6-1 8-5.5 8-10.5v-6L12 2Zm-1 14-3.5-3.5 1.4-1.4L11 13.2l4.6-4.6 1.4 1.4L11 16Z"/></svg>
+      {% endcase %}
+    </span>
+    <span class="sg-collection__text sg-plan__text">
+      {% if title != blank %}<strong>{{ title | escape }}</strong>{% endif %}
+      {% if subtitle != blank %}<span class="sg-collection__feature sg-plan__subtitle">{{ subtitle | escape }}</span>{% endif %}
+      {% if description != blank %}<small class="sg-plan__desc">{{ description | escape }}</small>{% endif %}
+    </span>
+    <span class="sg-collection__arrow sg-plan__arrow" aria-hidden="true">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+    </span>
   </span>
-  <span class="sg-collection__media">
-    {% if image %}{{ image | image_url: width: 900 | image_tag: widths: '360, 600, 900', sizes: '(min-width: 901px) 24vw, (min-width: 641px) 40vw, 45vw', loading: 'lazy', alt: image.alt | default: title }}{% else %}{{ 'collection-1' | placeholder_svg_tag: 'sg-collection__placeholder' }}{% endif %}
+  <span class="sg-collection__media sg-plan__media{% if image == blank %} sg-plan__media--empty{% endif %}">
+    {% if image != blank %}
+      {{ image | image_url: width: 900 | image_tag: widths: '360, 600, 900', sizes: '(min-width: 901px) 24vw, (min-width: 641px) 40vw, 45vw', loading: 'lazy', alt: image.alt | default: title }}
+    {% endif %}
   </span>
-</a>
+</{{ card_tag }}>

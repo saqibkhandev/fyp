@@ -76,12 +76,53 @@
     },
     "shop_genie_collections": {
       "type": "shop-genie-collections",
-      "name": "Shop Genie collections",
+      "blocks": {
+        "plan_premium": {
+          "type": "plan",
+          "settings": {
+            "title": "Premium",
+            "subtitle": "3D & AR collection",
+            "description": "Explore high-quality finds with 3D models and view them in your space.",
+            "icon": "crown",
+            "tone": "sage",
+            "link": "shopify://pages/ar-studio",
+            "image": "shopify://shop_images/nest-find-ar-studio-hero-478d6938.png"
+          }
+        },
+        "plan_gold": {
+          "type": "plan",
+          "settings": {
+            "title": "Gold",
+            "subtitle": "AI product hunting",
+            "description": "Let our AI find the best deals across top marketplaces for you.",
+            "icon": "sparkles",
+            "tone": "amber",
+            "link": "shopify://pages/ai-assistant",
+            "image": "shopify://shop_images/nest-find-marketplace-hero-preview-0feff1bc.png"
+          }
+        },
+        "plan_basic": {
+          "type": "plan",
+          "settings": {
+            "title": "Basic",
+            "subtitle": "Browse essentials",
+            "description": "Discover affordable everyday picks and essentials for every need.",
+            "icon": "leaf",
+            "tone": "blush",
+            "link": "shopify://collections/all",
+            "image": "shopify://shop_images/nest-find-marketplace-hero-39dab737.png"
+          }
+        }
+      },
+      "block_order": [
+        "plan_premium",
+        "plan_gold",
+        "plan_basic"
+      ],
+      "name": "Shop Genie plans",
       "settings": {
-        "eyebrow": "SHOP BY CATEGORY",
-        "heading": "Shop by category",
-        "collections": [],
-        "card_description": "Browse top-rated products in this collection."
+        "eyebrow": "MEMBERSHIP PLANS",
+        "heading": "Choose your plan"
       }
     },
     "shop_genie_products": {

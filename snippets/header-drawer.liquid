@@ -2,13 +2,12 @@
   Renders a header drawer menu triggered by the top details element.
 
   @param {object} linklist - The linklist to render
-  @param {string} [class] - Additional classes to add to the drawer
   @param {string} [data_header_drawer_type] - The type of header drawer to render
   @param {object} [block] - The block that can be used to provide settings
   @param {object} [section] - The section that can be used to provide settings
 
   @example
-  {% render 'header-drawer', linklist: section.settings.menu, class: 'header-drawer--mobile' %}
+  {% render 'header-drawer', linklist: section.settings.menu, data_header_drawer_type: 'mobile-drawer' %}
 {%- enddoc -%}
 
 {% render 'summary-icon-styles' %}
@@ -50,7 +49,7 @@
 ></script>
 
 <header-drawer
-  class="header-drawer {{ class }}"
+  class="header-drawer"
   style="--menu-image-border-radius: {{ image_border_radius }}px; --resource-card-corner-radius: {{ image_border_radius }}px;"
 >
   <details

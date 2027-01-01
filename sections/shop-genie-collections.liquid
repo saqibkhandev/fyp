@@ -1,32 +1,163 @@
-<section class="sg-home sg-home__section" aria-labelledby="sg-collections-title-{{ section.id }}">
+<section class="sg-home sg-home__section sg-plans-section" aria-labelledby="sg-plans-title-{{ section.id }}">
   <div class="sg-home__inner">
-    {% if section.settings.eyebrow != blank or section.settings.heading != blank %}<div class="sg-home__section-heading"><div>{% if section.settings.eyebrow != blank %}<p class="sg-home__eyebrow">{{ section.settings.eyebrow | escape }}</p>{% endif %}<h2 id="sg-collections-title-{{ section.id }}" class="sg-home__title">{{ section.settings.heading | escape }}</h2></div></div>{% else %}<h2 id="sg-collections-title-{{ section.id }}" class="visually-hidden">Shop by collection</h2>{% endif %}
-    {% assign chosen_collections = section.settings.collections %}
-    {% if chosen_collections != blank %}
-      <div class="sg-collections">
-        {% for collection in chosen_collections limit: 3 %}
-          {% assign collection_image = collection.featured_image | default: collection.products.first.featured_image %}
-          {% render 'shop-genie-collection-card', collection: collection, image: collection_image, tier: forloop.index, title: collection.title %}
+    {% if section.settings.eyebrow != blank or section.settings.heading != blank %}
+      <div class="sg-home__section-heading">
+        <div>
+          {% if section.settings.eyebrow != blank %}<p class="sg-home__eyebrow">{{ section.settings.eyebrow | escape }}</p>{% endif %}
+          {% if section.settings.heading != blank %}<h2 id="sg-plans-title-{{ section.id }}" class="sg-home__title">{{ section.settings.heading | escape }}</h2>{% endif %}
+        </div>
+      </div>
+    {% else %}
+      <h2 id="sg-plans-title-{{ section.id }}" class="visually-hidden">Subscription plans</h2>
+    {% endif %}
+
+    {% if section.blocks.size > 0 %}
+      <div class="sg-collections sg-plans">
+        {% for block in section.blocks %}
+          {% liquid
+            assign plan_collection = block.settings.collection
+            assign plan_url = block.settings.link | default: plan_collection.url
+            assign plan_image = block.settings.image | default: plan_collection.featured_image
+          %}
+          {% render 'shop-genie-collection-card',
+            block: block,
+            title: block.settings.title,
+            subtitle: block.settings.subtitle,
+            description: block.settings.description,
+            icon: block.settings.icon,
+            tone: block.settings.tone,
+            url: plan_url,
+            image: plan_image,
+            tier: forloop.index
+          %}
         {% endfor %}
       </div>
     {% else %}
-      {% assign fallback_handles = 'premium,gold,basic' | split: ',' %}
-      <div class="sg-collections">
-        {% for handle in fallback_handles %}
-          {% assign fallback_collection = collections[handle] | default: collections.all %}
-          {% assign fallback_product = collections.all.products[forloop.index0] %}
-          {% assign collection_image = fallback_collection.featured_image | default: fallback_product.featured_image %}
-          {% case forloop.index %}
-            {% when 1 %}{% assign fallback_title = 'Premium' %}
-            {% when 2 %}{% assign fallback_title = 'Gold' %}
-            {% else %}{% assign fallback_title = 'Basic' %}
-          {% endcase %}
-          {% render 'shop-genie-collection-card', collection: fallback_collection, image: collection_image, tier: forloop.index, title: fallback_title %}
-        {% endfor %}
-      </div>
+      <p class="sg-empty">Add subscription plan blocks in the theme editor to display them here.</p>
     {% endif %}
   </div>
 </section>
+
 {% schema %}
-{"name":"Shop Genie collections","settings":[{"type":"text","id":"eyebrow","label":"Eyebrow","default":"Find your style"},{"type":"text","id":"heading","label":"Heading","default":"Shop by collection"},{"type":"collection_list","id":"collections","label":"Collections","limit":3},{"type":"text","id":"card_description","label":"Fallback description","default":"Explore considered pieces for every room."}],"presets":[{"name":"Shop Genie collections"}]}
+{
+  "name": "Shop Genie plans",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "MEMBERSHIP PLANS"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Choose your plan"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "plan",
+      "name": "Subscription plan",
+      "limit": 3,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Plan name",
+          "default": "Premium"
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Subtitle",
+          "default": "3D & AR collection"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "Explore high-quality finds with 3D models and view them in your space."
+        },
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "crown", "label": "Crown" },
+            { "value": "sparkles", "label": "Sparkles" },
+            { "value": "leaf", "label": "Leaf" },
+            { "value": "star", "label": "Star" },
+            { "value": "shield", "label": "Shield" }
+          ],
+          "default": "crown"
+        },
+        {
+          "type": "select",
+          "id": "tone",
+          "label": "Color theme",
+          "options": [
+            { "value": "sage", "label": "Sage green" },
+            { "value": "amber", "label": "Warm gold" },
+            { "value": "blush", "label": "Soft blush" }
+          ],
+          "default": "sage"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Plan link"
+        },
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Fallback collection (optional)",
+          "info": "Used only if plan link or image is left blank."
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Lifestyle image"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Shop Genie plans",
+      "blocks": [
+        {
+          "type": "plan",
+          "settings": {
+            "title": "Premium",
+            "subtitle": "3D & AR collection",
+            "description": "Explore high-quality finds with 3D models and view them in your space.",
+            "icon": "crown",
+            "tone": "sage"
+          }
+        },
+        {
+          "type": "plan",
+          "settings": {
+            "title": "Gold",
+            "subtitle": "AI product hunting",
+            "description": "Let our AI find the best deals across top marketplaces for you.",
+            "icon": "sparkles",
+            "tone": "amber"
+          }
+        },
+        {
+          "type": "plan",
+          "settings": {
+            "title": "Basic",
+            "subtitle": "Browse essentials",
+            "description": "Discover affordable everyday picks and essentials for every need.",
+            "icon": "leaf",
+            "tone": "blush"
+          }
+        }
+      ]
+    }
+  ]
+}
 {% endschema %}

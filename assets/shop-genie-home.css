@@ -829,3 +829,218 @@ body:has(.sg-header-nav) .header-actions__action { color: #37372e; }
   }
 }
 
+/* Subscription plan cards (matches reference: Premium / Gold / Basic) */
+.sg-plans {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 1.3vw, 22px);
+}
+
+.sg-plan {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 42%;
+  min-height: clamp(150px, 11.2vw, 178px);
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid rgb(64 90 57 / .18);
+  background: linear-gradient(110deg, #dce3d9 0%, #eaeedf 62%, #f1f4ee 100%);
+  color: #22261e;
+  box-shadow: 0 4px 16px rgb(38 40 30 / .045);
+  text-decoration: none;
+  transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+}
+
+.sg-plan--amber {
+  border-color: rgb(156 100 41 / .22);
+  background: linear-gradient(110deg, #f7dfbf 0%, #fbead1 62%, #fdf3e4 100%);
+}
+
+.sg-plan--blush {
+  border-color: rgb(158 73 49 / .20);
+  background: linear-gradient(110deg, #f6d8cb 0%, #fae6dd 62%, #fcf0ea 100%);
+}
+
+a.sg-plan:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgb(38 40 30 / .11);
+}
+
+.sg-plan__copy {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  grid-template-rows: 1fr auto;
+  align-items: start;
+  column-gap: 12px;
+  row-gap: 10px;
+  min-width: 0;
+  padding: 20px 8px 18px 20px;
+}
+
+.sg-plan__mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin-top: 2px;
+  color: #3f5938;
+}
+
+.sg-plan--amber .sg-plan__mark {
+  color: #9c6429;
+}
+
+.sg-plan--blush .sg-plan__mark {
+  color: #9e4931;
+}
+
+.sg-plan__mark svg {
+  display: block;
+  width: 26px;
+  height: 26px;
+}
+
+.sg-plan__text {
+  min-width: 0;
+}
+
+.sg-plan__text strong {
+  display: block;
+  font-family: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+  font-size: clamp(1.32rem, 1.8vw, 1.72rem);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -.025em;
+  color: #1f251b;
+}
+
+.sg-plan__subtitle {
+  display: block;
+  margin-top: 4px;
+  font-size: clamp(.74rem, .85vw, .82rem);
+  font-weight: 650;
+  line-height: 1.25;
+  color: #2c3127;
+}
+
+.sg-plan__desc {
+  display: block;
+  max-width: 210px;
+  margin-top: 9px;
+  font-size: clamp(.65rem, .76vw, .72rem);
+  line-height: 1.45;
+  color: #56564a;
+}
+
+.sg-plan__arrow {
+  display: grid;
+  grid-column: 1;
+  grid-row: 2;
+  align-self: end;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #3d5636;
+  color: #fffaf1;
+  transition: transform .22s ease, background .22s ease;
+}
+
+.sg-plan--amber .sg-plan__arrow {
+  background: #9e672b;
+}
+
+.sg-plan--blush .sg-plan__arrow {
+  background: #a24a31;
+}
+
+.sg-plan__arrow svg {
+  width: 14px;
+  height: 14px;
+}
+
+a.sg-plan:hover .sg-plan__arrow {
+  transform: translateX(3px);
+}
+
+.sg-plan__media {
+  position: relative;
+  align-self: stretch;
+  min-width: 0;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 32%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 32%);
+}
+
+.sg-plan__media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+  transition: transform .45s cubic-bezier(.2, .7, .2, 1);
+}
+
+a.sg-plan:hover .sg-plan__media img {
+  transform: scale(1.05);
+}
+
+.sg-plan__media--empty {
+  background: radial-gradient(circle at 75% 55%, rgb(255 255 255 / .55) 0%, transparent 72%);
+}
+
+@media (max-width: 900px) {
+  .sg-plans {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .sg-plan {
+    min-height: 158px;
+  }
+}
+
+@media (max-width: 640px) {
+  .sg-plans {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .sg-plan {
+    grid-template-columns: minmax(0, 1fr) 40%;
+    min-height: 148px;
+  }
+  .sg-plan__copy {
+    padding: 18px 8px 16px 18px;
+    column-gap: 10px;
+  }
+  .sg-plan__mark {
+    width: 24px;
+    height: 24px;
+  }
+  .sg-plan__mark svg {
+    width: 22px;
+    height: 22px;
+  }
+  .sg-plan__text strong {
+    font-size: 1.42rem;
+  }
+  .sg-plan__subtitle {
+    font-size: .78rem;
+  }
+  .sg-plan__desc {
+    font-size: .72rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sg-plan,
+  .sg-plan__arrow,
+  .sg-plan__media img {
+    transition: none;
+  }
+}
+
