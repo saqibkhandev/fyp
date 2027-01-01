@@ -1,36 +1,203 @@
 <section class="sg-home sg-home__section sg-products-section" aria-labelledby="sg-products-title-{{ section.id }}">
   <div class="sg-home__inner">
-    <div class="sg-home__section-heading">
+    <div class="sg-home__section-heading sg-products-section__header">
       <div>
         {% if section.settings.eyebrow != blank %}<p class="sg-home__eyebrow">{{ section.settings.eyebrow | escape }}</p>{% endif %}
         <h2 id="sg-products-title-{{ section.id }}" class="sg-home__title">{{ section.settings.heading | escape }}</h2>
         {% if section.settings.subtitle != blank %}<p class="sg-products__subtitle">{{ section.settings.subtitle | escape }}</p>{% endif %}
       </div>
-      {% if section.settings.view_all_link != blank %}<a class="sg-home__link" href="{{ section.settings.view_all_link }}">{{ section.settings.view_all_label | escape }} &#8594;</a>{% elsif section.settings.collection != blank %}<a class="sg-home__link" href="{{ section.settings.collection.url }}">{{ section.settings.view_all_label | escape }} &#8594;</a>{% endif %}
+      {% if section.settings.view_all_link != blank %}
+        <a class="sg-home__link sg-products__view-all" href="{{ section.settings.view_all_link }}">
+          <span>{{ section.settings.view_all_label | escape }}</span>
+          <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+        </a>
+      {% elsif section.settings.collection != blank %}
+        <a class="sg-home__link sg-products__view-all" href="{{ section.settings.collection.url }}">
+          <span>{{ section.settings.view_all_label | escape }}</span>
+          <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+        </a>
+      {% endif %}
     </div>
+
     {% if section.settings.collection != blank and section.settings.collection.products_count > 0 %}
       <div class="sg-products">
         {% for product in section.settings.collection.products limit: section.settings.product_count %}
-          {% assign card_image = product.featured_image %}
-          {% assign selected_variant = product.selected_or_first_available_variant %}
-          {% assign card_image_alt = card_image.alt | default: product.title %}
+          {% liquid
+            assign card_image = product.featured_image
+            assign selected_variant = product.selected_or_first_available_variant
+            assign card_image_alt = card_image.alt | default: product.title
+            assign wishlist_image = product.featured_image | image_url: width: 640
+
+            assign rating_data = product.metafields.reviews.rating.value
+            assign rating_value = rating_data.rating
+            assign rating_scale = rating_data.scale_max
+            assign rating_count = product.metafields.reviews.rating_count.value
+            assign has_rating = false
+            if rating_value != blank and rating_scale != blank and rating_count != blank and rating_count > 0
+              assign rating_num = rating_value | plus: 0.0
+              assign rating_scale_num = rating_scale | plus: 0.0
+              if rating_num > 0
+                assign has_rating = true
+                assign full_stars = rating_num | round
+              endif
+            endif
+
+            assign color_option = blank
+            for option in product.options_with_values
+              assign option_name_down = option.name | downcase
+              if option_name_down == 'color' or option_name_down == 'colour'
+                assign color_option = option
+                break
+              endif
+            endfor
+
+            assign on_sale = false
+            if selected_variant.compare_at_price > selected_variant.price
+              assign on_sale = true
+            endif
+          %}
           <article class="sg-product">
-            {% assign wishlist_image = product.featured_image | image_url: width: 640 %}
-            <button class="sg-wishlist-button sg-wishlist-button--card" type="button" data-sg-wishlist data-product-id="{{ product.id }}" data-product-title="{{ product.title | escape }}" data-product-url="{{ product.url | escape }}" data-product-image="{{ wishlist_image | escape }}" data-product-price="{{ selected_variant.price | money | escape }}" aria-label="Save {{ product.title | escape }} to wishlist" aria-pressed="false">
+            <button
+              class="sg-wishlist-button sg-wishlist-button--card"
+              type="button"
+              data-sg-wishlist
+              data-product-id="{{ product.id }}"
+              data-product-title="{{ product.title | escape }}"
+              data-product-url="{{ product.url | escape }}"
+              data-product-image="{{ wishlist_image | escape }}"
+              data-product-price="{{ selected_variant.price | money | escape }}"
+              aria-label="Save {{ product.title | escape }} to wishlist"
+              aria-pressed="false"
+            >
               <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 8.8c0 5.1-8.8 10.2-8.8 10.2S3.2 13.9 3.2 8.8a4.3 4.3 0 0 1 7.4-2.9L12 7.4l1.4-1.5a4.3 4.3 0 0 1 7.4 2.9Z"/></svg>
             </button>
+
             <a class="sg-product__image" href="{{ product.url }}" aria-label="{{ product.title | escape }}">
-              {% if card_image %}{{ card_image | image_url: width: 850 | image_tag: widths: '320, 480, 650, 850', sizes: '(min-width: 1200px) 19vw, (min-width: 990px) 20vw, (min-width: 641px) 33vw, 50vw', loading: 'lazy', alt: card_image_alt }}{% else %}{{ 'product-1' | placeholder_svg_tag: 'sg-product__placeholder' }}{% endif %}
+              {% if card_image %}
+                {{ card_image | image_url: width: 850 | image_tag: widths: '320, 480, 650, 850', sizes: '(min-width: 1101px) 19vw, (min-width: 901px) 24vw, (min-width: 641px) 32vw, 48vw', loading: 'lazy', alt: card_image_alt }}
+              {% else %}
+                {{ 'product-1' | placeholder_svg_tag: 'sg-product__placeholder' }}
+              {% endif %}
+              {% unless product.available %}
+                <span class="sg-product__badge sg-product__badge--soldout">{{ section.settings.sold_out_label | escape }}</span>
+              {% elsif on_sale %}
+                <span class="sg-product__badge sg-product__badge--sale">Sale</span>
+              {% endunless %}
             </a>
-            <div class="sg-product__details"><a class="sg-product__title" href="{{ product.url }}">{{ product.title | escape }}</a><div class="sg-product__price">{% if selected_variant.compare_at_price > selected_variant.price %}<s class="sg-product__compare">{{ selected_variant.compare_at_price | money }}</s>{% endif %}{{ selected_variant.price | money }}</div>
-              {% if product.available %}<div class="sg-product__form">{% render 'quick-add', product: product, section_id: section.id %}</div>{% else %}<button class="sg-product__add" type="button" disabled>{{ section.settings.sold_out_label | escape }}</button>{% endif %}
+
+            <div class="sg-product__details">
+              <a class="sg-product__title" href="{{ product.url }}" title="{{ product.title | escape }}">{{ product.title | escape }}</a>
+              <div class="sg-product__price">
+                <span>{{ selected_variant.price | money }}</span>
+                {% if on_sale %}
+                  <s class="sg-product__compare">{{ selected_variant.compare_at_price | money }}</s>
+                {% endif %}
+              </div>
+
+              <div class="sg-product__meta">
+                {% if has_rating %}
+                  <span class="sg-product__rating" aria-label="{{ rating_num | round: 1 }} out of {{ rating_scale_num | round: 1 }} stars ({{ rating_count }} reviews)">
+                    <span class="sg-product__stars" aria-hidden="true">
+                      {% for i in (1..5) %}
+                        <svg class="sg-product__star{% if i <= full_stars %} is-filled{% endif %}" viewBox="0 0 16 16"><path d="M8 1.5l1.95 4.05 4.45.65-3.22 3.14.76 4.44L8 11.68l-3.94 2.1.76-4.44L1.6 6.2l4.45-.65L8 1.5Z"/></svg>
+                      {% endfor %}
+                    </span>
+                    <span class="sg-product__rating-num">{{ rating_num | round: 1 }}</span>
+                    {% if rating_count != blank and rating_count > 0 %}
+                      <span class="sg-product__rating-count">({{ rating_count }})</span>
+                    {% endif %}
+                  </span>
+                {% else %}
+                  <span class="sg-product__rating sg-product__rating--empty" aria-label="No reviews yet">
+                    <span class="sg-product__stars" aria-hidden="true">
+                      {% for i in (1..5) %}
+                        <svg class="sg-product__star" viewBox="0 0 16 16"><path d="M8 1.5l1.95 4.05 4.45.65-3.22 3.14.76 4.44L8 11.68l-3.94 2.1.76-4.44L1.6 6.2l4.45-.65L8 1.5Z"/></svg>
+                      {% endfor %}
+                    </span>
+                    <span class="sg-product__rating-count">No reviews yet</span>
+                  </span>
+                {% endif %}
+
+                {% if color_option != blank and color_option.values.size > 0 %}
+                  <span class="sg-product__swatches" aria-label="Available colors">
+                    {% for value in color_option.values limit: 4 %}
+                      {% assign swatch_css = value | downcase | strip %}
+                      <span class="sg-product__swatch" style="--sg-swatch: {{ swatch_css | escape }};" title="{{ value | escape }}"></span>
+                    {% endfor %}
+                    {% if color_option.values.size > 4 %}
+                      <span class="sg-product__swatch-more">+{{ color_option.values.size | minus: 4 }}</span>
+                    {% endif %}
+                  </span>
+                {% endif %}
+              </div>
             </div>
           </article>
         {% endfor %}
       </div>
-    {% else %}<p class="sg-empty">Add products and images to the selected collection to feature them here.</p>{% endif %}
+    {% else %}
+      <p class="sg-empty">Add products and images to the selected collection to feature them here.</p>
+    {% endif %}
   </div>
 </section>
+
 {% schema %}
-{"name":"Shop Genie products","settings":[{"type":"text","id":"eyebrow","label":"Eyebrow","default":"Handpicked for your home"},{"type":"text","id":"heading","label":"Heading","default":"Featured Furniture"},{"type":"text","id":"subtitle","label":"Subtitle","default":"Handpicked pieces for modern living."},{"type":"collection","id":"collection","label":"Product collection"},{"type":"range","id":"product_count","label":"Products to show","min":2,"max":8,"step":1,"default":5},{"type":"url","id":"view_all_link","label":"View all link (optional)"},{"type":"text","id":"view_all_label","label":"View all label","default":"View all products"},{"type":"text","id":"sold_out_label","label":"Sold out label","default":"Sold out"}],"presets":[{"name":"Shop Genie products"}]}
+{
+  "name": "Shop Genie products",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "SHOP OUR PICKS"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Fresh finds, all in one place"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Browse a changing mix of useful picks across tech, style, home, beauty, and travel."
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Product collection"
+    },
+    {
+      "type": "range",
+      "id": "product_count",
+      "label": "Products to show",
+      "min": 2,
+      "max": 8,
+      "step": 1,
+      "default": 5
+    },
+    {
+      "type": "url",
+      "id": "view_all_link",
+      "label": "View all link (optional)"
+    },
+    {
+      "type": "text",
+      "id": "view_all_label",
+      "label": "View all label",
+      "default": "View all products"
+    },
+    {
+      "type": "text",
+      "id": "sold_out_label",
+      "label": "Sold out label",
+      "default": "Sold out"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Shop Genie products"
+    }
+  ]
+}
 {% endschema %}

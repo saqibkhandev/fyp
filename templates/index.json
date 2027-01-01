@@ -129,9 +129,9 @@
       "type": "shop-genie-products",
       "name": "Shop Genie products",
       "settings": {
-        "eyebrow": "",
-        "heading": "Featured Products",
-        "subtitle": "Explore customer favorites across tech, style, home, beauty, and travel.",
+        "eyebrow": "SHOP OUR PICKS",
+        "heading": "Fresh finds, all in one place",
+        "subtitle": "Browse a changing mix of useful picks across tech, style, home, beauty, and travel.",
         "collection": "all",
         "product_count": 5,
         "view_all_link": "shopify://collections/all",
