@@ -145,29 +145,29 @@
         "step-explore": {
           "type": "step",
           "settings": {
-            "title": "Browse",
-            "description": "Explore curated picks across tech, fashion, home, beauty, and travel."
+            "title": "Discover",
+            "description": "Explore thoughtful finds across tech, style, home, beauty and more."
           }
         },
         "step-match": {
           "type": "step",
           "settings": {
-            "title": "Compare",
-            "description": "Check clear pricing, photos, and details on every product page."
+            "title": "Choose with confidence",
+            "description": "Compare photos and product details to find the right fit for you."
           }
         },
         "step-details": {
           "type": "step",
           "settings": {
-            "title": "Save & select",
-            "description": "Add favorites to your wishlist or straight to your cart."
+            "title": "Save your favorites",
+            "description": "Keep the pieces you love close, or add a pick straight to your cart."
           }
         },
         "step-shop": {
           "type": "step",
           "settings": {
-            "title": "Check out",
-            "description": "Complete your order securely in just a few taps."
+            "title": "Checkout, simply",
+            "description": "Place your order through secure checkout in just a few easy steps."
           }
         }
       },
@@ -179,7 +179,7 @@
       ],
       "name": "Shop Genie shopping steps",
       "settings": {
-        "eyebrow": "",
+        "eyebrow": "A simpler way to shop",
         "heading": "How it works",
         "background": "#f7f3eb"
       }
