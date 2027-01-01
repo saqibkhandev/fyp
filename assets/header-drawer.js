@@ -18,13 +18,28 @@ class HeaderDrawer extends Component {
     super.connectedCallback();
 
     this.addEventListener('keyup', this.#onKeyUp);
+    this.addEventListener('click', this.#onActionClick);
     this.#setupAnimatedElementListeners();
   }
 
   disconnectedCallback() {
     super.disconnectedCallback();
     this.removeEventListener('keyup', this.#onKeyUp);
+    this.removeEventListener('click', this.#onActionClick);
   }
+
+  /**
+   * Close the drawer cleanly after triggering a quick-action modal or dialog
+   * @param {MouseEvent} event
+   */
+  #onActionClick = (event) => {
+    if (!(event.target instanceof Element)) return;
+    const action = event.target.closest('[data-drawer-dismiss]');
+    if (!action || !this.isOpen) return;
+
+    removeTrapFocus();
+    queueMicrotask(() => this.close());
+  };
 
   /**
    * Close the main menu drawer when the Escape key is pressed

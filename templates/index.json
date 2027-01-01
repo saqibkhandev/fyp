@@ -17,23 +17,23 @@
           "settings": {
             "desktop_width_percent": 100,
             "eyebrow": "TECH · STYLE · HOME · BEAUTY · TRAVEL",
-            "heading": "Discover it. View it.\\nMake it yours.",
-            "description": "Thoughtful finds across tech, fashion, home, beauty and travel—all in one easy place.",
-            "button_label": "Explore Collection",
+            "heading": "Everyday finds,\ncurated for you.",
+            "description": "Shop quality tech, style, home, beauty, and travel essentials—chosen for everyday living and fast checkout.",
+            "button_label": "Shop All Products",
             "button_link": "shopify://collections/all",
             "lifestyle_image": "shopify://shop_images/nest-find-marketplace-hero-39dab737.png",
             "phone_image": "shopify://shop_images/nest-find-marketplace-hero-preview-0feff1bc.png",
-            "phone_caption": "Discover everyday finds",
+            "phone_caption": "Trending now",
             "featured_product": "adjustable-skipping-rope",
             "benefit_1_image": "shopify://shop_images/nf-fyp-20261206-19.png",
-            "benefit_1_title": "Curated finds",
-            "benefit_1_text": "Explore across categories",
+            "benefit_1_title": "All categories",
+            "benefit_1_text": "Tech to home",
             "benefit_2_image": "shopify://shop_images/nf-fyp-20261206-17.png",
-            "benefit_2_title": "Everyday essentials",
-            "benefit_2_text": "From style to home",
+            "benefit_2_title": "Save favorites",
+            "benefit_2_text": "Quick wishlist",
             "benefit_3_image": "shopify://shop_images/nf-fyp-20261206-20.png",
-            "benefit_3_title": "Find your next favorite",
-            "benefit_3_text": "Browse at your own pace",
+            "benefit_3_title": "Fast checkout",
+            "benefit_3_text": "Secure orders",
             "background_color": "#f8f5ee",
             "text_color": "#183d32",
             "accent_color": "#2f5b49",
@@ -79,9 +79,9 @@
       "name": "Shop Genie collections",
       "settings": {
         "eyebrow": "SHOP BY CATEGORY",
-        "heading": "A good find for every day",
+        "heading": "Shop by category",
         "collections": [],
-        "card_description": "Explore more thoughtful finds in this collection."
+        "card_description": "Browse top-rated products in this collection."
       }
     },
     "shop_genie_products": {
@@ -89,8 +89,8 @@
       "name": "Shop Genie products",
       "settings": {
         "eyebrow": "",
-        "heading": "Fresh finds, all in one place",
-        "subtitle": "Browse a changing mix of useful picks across tech, style, home, beauty and travel.",
+        "heading": "Featured Products",
+        "subtitle": "Explore customer favorites across tech, style, home, beauty, and travel.",
         "collection": "all",
         "product_count": 5,
         "view_all_link": "shopify://collections/all",
@@ -104,29 +104,29 @@
         "step-explore": {
           "type": "step",
           "settings": {
-            "title": "Explore",
-            "description": "Browse finds across tech, fashion, home, beauty and travel."
+            "title": "Browse",
+            "description": "Explore curated picks across tech, fashion, home, beauty, and travel."
           }
         },
         "step-match": {
           "type": "step",
           "settings": {
             "title": "Compare",
-            "description": "Take a closer look at product details to find what suits you."
+            "description": "Check clear pricing, photos, and details on every product page."
           }
         },
         "step-details": {
           "type": "step",
           "settings": {
-            "title": "Choose",
-            "description": "Pick the items you love and continue to the product page."
+            "title": "Save & select",
+            "description": "Add favorites to your wishlist or straight to your cart."
           }
         },
         "step-shop": {
           "type": "step",
           "settings": {
-            "title": "Make it yours",
-            "description": "Find something for your everyday."
+            "title": "Check out",
+            "description": "Complete your order securely in just a few taps."
           }
         }
       },
@@ -139,7 +139,7 @@
       "name": "Shop Genie shopping steps",
       "settings": {
         "eyebrow": "",
-        "heading": "Finding your next favorite is simple",
+        "heading": "How it works",
         "background": "#f7f3eb"
       }
     },

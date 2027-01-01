@@ -1,4 +1,4 @@
-﻿:root {
+:root {
   --sg-cream: #f7f3eb;
   --sg-sand: #eee7da;
   --sg-olive: #526b42;
@@ -469,5 +469,363 @@ body:has(.sg-header-nav) .header-actions__action { color: #37372e; }
 }
 @media (prefers-reduced-motion: reduce) {
   .sg-step { transition: none; }
+}
+
+/* Homepage tablet & mobile responsiveness (desktop unchanged) */
+@media (max-width: 900px) {
+  body:has(.sg-header-nav) #header-component .header__columns {
+    grid-gap: 12px;
+    padding-inline: 16px;
+  }
+  body:has(.sg-header-nav) .sg-header-nav {
+    gap: 14px;
+  }
+  body:has(.sg-header-nav) .sg-header-nav a {
+    font-size: .7rem;
+  }
+  .sg-home__link {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  .sg-footer__links {
+    flex-wrap: wrap;
+    row-gap: 6px;
+  }
+  .sg-footer__links a {
+    font-size: .72rem;
+  }
+}
+
+@media (max-width: 900px) and (min-width: 641px) {
+  .sg-collection:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(50% - 7px);
+  }
+}
+
+/* Desktop (>= 750px): always show logo left, inline nav center, actions right — never show drawer */
+@media (min-width: 750px) {
+  body:has(.sg-header-nav) #header-component .header__drawer,
+  body:has(.sg-header-nav) #header-component[data-menu-style='drawer'] .header__drawer {
+    display: none;
+    min-height: 0;
+  }
+  body:has(.sg-header-nav) #header-component .sg-header-nav,
+  body:has(.sg-header-nav) #header-component[data-menu-style='drawer'] .sg-header-nav {
+    display: flex;
+  }
+  body:has(.sg-header-nav) #header-component[data-menu-style='drawer'] .header__column {
+    display: flex;
+    align-items: center;
+  }
+  body:has(.sg-header-nav) #header-component[data-menu-style='drawer'] .header__columns {
+    display: grid;
+    grid-template-areas: 'left center right';
+    grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr);
+    align-items: center;
+    padding-inline: clamp(16px, 3vw, 40px);
+  }
+  body:has(.sg-header-nav) #header-component[data-menu-style='drawer'] .header__column--left {
+    grid-area: left;
+    justify-content: flex-start;
+  }
+  body:has(.sg-header-nav) #header-component[data-menu-style='drawer'] .header__column--center {
+    grid-area: center;
+    justify-content: center;
+  }
+  body:has(.sg-header-nav) #header-component[data-menu-style='drawer'] .header__column--right {
+    grid-area: right;
+    justify-content: flex-end;
+  }
+  body:has(.sg-header-nav) #header-component[data-menu-style='drawer'] .search-action--hidden-on-drawer {
+    display: flex;
+  }
+  body:has(.sg-header-nav) #header-component[data-menu-style='drawer'] .search-action--hidden-on-menu {
+    display: none;
+  }
+  body:has(.sg-header-nav) #header-component[data-menu-style='drawer'] header-actions {
+    grid-area: auto;
+    justify-self: auto;
+    display: flex;
+    align-items: center;
+  }
+  body:has(.sg-header-nav) #header-component[data-menu-style='drawer'] .header-logo {
+    grid-area: auto;
+  }
+  body:has(.sg-header-nav) #header-component[data-menu-style='drawer'] .header__columns:not(:has(shopify-account)) .search-action,
+  body:has(.sg-header-nav) #header-component[data-menu-style='drawer'] .header__columns .search-action {
+    grid-area: auto;
+  }
+}
+
+@media (max-width: 749px) {
+  body:has(.sg-header-nav) #header-component .header__row--top {
+    min-height: 54px;
+  }
+  body:has(.sg-header-nav) .sg-header-nav {
+    display: none;
+  }
+  body:has(.sg-header-nav) #header-component .header__columns {
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    grid-template-rows: auto;
+    grid-template-areas: 'left center search right';
+    align-items: center;
+    column-gap: 2px;
+    padding-inline: 10px;
+  }
+  body:has(.sg-header-nav) #header-component .header__drawer {
+    grid-area: left;
+    justify-self: start;
+    display: flex;
+    align-items: center;
+    min-height: 0;
+  }
+  body:has(.sg-header-nav) #header-component .header__drawer .header__icon--menu {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    min-width: 40px;
+    height: 40px;
+    padding: 0;
+    line-height: 1;
+  }
+  body:has(.sg-header-nav) #header-component .search-action {
+    grid-area: search;
+    justify-self: end;
+    display: flex;
+    align-items: center;
+    margin-inline: 0;
+  }
+  body:has(.sg-header-nav) #header-component .search-action > button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    min-width: 40px;
+    height: 40px;
+    padding: 0;
+    margin: 0;
+    line-height: 1;
+  }
+  body:has(.sg-header-nav) #header-component .search-action .svg-wrapper {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+  }
+  body:has(.sg-header-nav) #header-component .search-action:not(.search-action--hidden-on-drawer) ~ .search-action--hidden-on-menu {
+    display: none;
+  }
+  body:has(.sg-header-nav) #header-component .sg-header-brand {
+    grid-area: center;
+    justify-self: center;
+    align-items: center;
+    min-width: 0;
+    max-width: 100%;
+  }
+  body:has(.sg-header-nav) #header-component .sg-header-brand__lockup {
+    justify-content: center;
+    max-width: 100%;
+  }
+  body:has(.sg-header-nav) #header-component .sg-header-brand .header-logo {
+    justify-content: center;
+    align-items: center;
+    min-width: 0;
+    min-height: 0;
+    max-width: 100%;
+    overflow: hidden;
+  }
+  body:has(.sg-header-nav) #header-component .sg-header-brand .header-logo__image {
+    max-width: 100%;
+    max-height: 28px;
+    height: auto;
+    object-fit: contain;
+  }
+  body:has(.sg-header-nav) #header-component .sg-header-brand__tagline {
+    display: none;
+  }
+  body:has(.sg-header-nav) #header-component header-actions {
+    grid-area: right;
+    justify-self: end;
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 0;
+    margin-inline-start: 0;
+  }
+  body:has(.sg-header-nav) #header-component header-actions > .header-actions__action,
+  body:has(.sg-header-nav) #header-component .sg-wishlist-nav {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 40px;
+    min-width: 40px;
+    height: 40px;
+    padding: 0;
+    margin: 0;
+    line-height: 1;
+  }
+  body:has(.sg-header-nav) #header-component .header-actions__action .svg-wrapper,
+  body:has(.sg-header-nav) #header-component .header-actions__cart-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    line-height: 1;
+  }
+  body:has(.sg-header-nav) #header-component shopify-account {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    line-height: 1;
+  }
+  body:has(.sg-header-nav) #header-component .account-button [slot='signed-out-avatar'] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 0;
+  }
+  body:has(.sg-header-nav) #header-component .account-button__icon {
+    display: block;
+  }
+}
+
+@media (max-width: 640px) {
+  .sg-products-section .sg-home__section-heading {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .sg-products__subtitle {
+    font-size: .78rem;
+    line-height: 1.45;
+  }
+  .sg-home__link {
+    font-size: .78rem;
+  }
+  .sg-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .sg-footer__brand strong {
+    font-size: 1rem;
+  }
+  .sg-footer__brand small {
+    font-size: .62rem;
+  }
+  .sg-footer__links {
+    gap: 10px 16px;
+  }
+  .sg-footer__links a {
+    padding-block: 3px;
+    font-size: .78rem;
+  }
+  .sg-footer__signup {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .sg-footer__signup input[type='email'] {
+    min-height: 40px;
+    padding-inline: 14px;
+    font-size: 16px;
+  }
+  .sg-footer__signup button {
+    min-height: 40px;
+    flex-shrink: 0;
+    padding-inline: 18px;
+    font-size: .82rem;
+  }
+  .sg-footer__success,
+  .sg-footer__error {
+    position: static;
+    width: 100%;
+    margin-top: 2px;
+    font-size: .75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  body:has(.sg-header-nav) #header-component .header__columns {
+    padding-inline: 8px;
+    column-gap: 0;
+  }
+  body:has(.sg-header-nav) #header-component .header__drawer .header__icon--menu,
+  body:has(.sg-header-nav) #header-component .search-action > button,
+  body:has(.sg-header-nav) #header-component header-actions > .header-actions__action,
+  body:has(.sg-header-nav) #header-component .sg-wishlist-nav {
+    width: 34px;
+    min-width: 34px;
+    height: 34px;
+  }
+  body:has(.sg-header-nav) #header-component .header-actions__action:not(.account-button) .svg-wrapper {
+    width: 100%;
+    height: 100%;
+  }
+  body:has(.sg-header-nav) #header-component .sg-header-brand .header-logo {
+    font-size: .95rem;
+    white-space: nowrap;
+  }
+  body:has(.sg-header-nav) #header-component .sg-header-brand__mark {
+    width: 21px;
+    height: 21px;
+  }
+  .sg-product .sg-wishlist-button--card {
+    top: 8px;
+    right: 8px;
+    width: 32px;
+    height: 32px;
+  }
+  .sg-product .sg-wishlist-button--card svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+@media (max-width: 420px) {
+  .sg-steps {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .sg-step {
+    min-height: auto;
+    padding: 16px;
+  }
+}
+
+@media (max-width: 380px) {
+  body:has(.sg-header-nav) #header-component .header__columns {
+    padding-inline: 6px;
+  }
+  body:has(.sg-header-nav) #header-component .header__drawer .header__icon--menu,
+  body:has(.sg-header-nav) #header-component .search-action > button,
+  body:has(.sg-header-nav) #header-component header-actions > .header-actions__action,
+  body:has(.sg-header-nav) #header-component .sg-wishlist-nav {
+    width: 30px;
+    min-width: 30px;
+    height: 30px;
+  }
+  body:has(.sg-header-nav) #header-component .header-actions__action:not(.account-button) .svg-wrapper {
+    width: 100%;
+    height: 100%;
+  }
+  body:has(.sg-header-nav) #header-component .sg-header-brand__mark {
+    width: 19px;
+    height: 19px;
+  }
+  body:has(.sg-header-nav) #header-component .sg-header-brand .header-logo {
+    font-size: .88rem;
+  }
+  .sg-footer__signup {
+    flex-direction: column;
+    align-items: stretch;
+  }
 }
 

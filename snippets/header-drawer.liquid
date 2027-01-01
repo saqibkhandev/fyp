@@ -81,16 +81,26 @@
         {% endif %}
       "
     >
-      <button
-        class="button close-button menu-drawer__close-button focus-inset"
-        type="button"
-        aria-label="{{ 'actions.close' | t }}"
-        on:click="/close"
-      >
-        <span class="svg-wrapper header-drawer-icon header-drawer-icon--close">
-          {{- 'icon-close-menu.svg' | inline_asset_content -}}
-        </span>
-      </button>
+      <div class="menu-drawer__header">
+        <a class="menu-drawer__brand" href="{{ routes.root_url }}" data-drawer-dismiss>
+          {% if settings.logo != blank %}
+            {{ settings.logo | image_url: width: 280 | image_tag: class: 'menu-drawer__brand-logo', widths: '140, 220, 280', sizes: '140px', loading: 'lazy', alt: shop.name }}
+          {% else %}
+            <svg class="menu-drawer__brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 18 20 5l16 13v17H4zM13 35V21h14v14M2 18 20 3l18 15" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>
+            <span class="menu-drawer__brand-name">{{ shop.name | escape }}</span>
+          {% endif %}
+        </a>
+        <button
+          class="button close-button menu-drawer__close-button menu-drawer__close-button--header focus-inset"
+          type="button"
+          aria-label="{{ 'actions.close' | t }}"
+          on:click="/close"
+        >
+          <span class="svg-wrapper header-drawer-icon header-drawer-icon--close">
+            {{- 'icon-close-menu.svg' | inline_asset_content -}}
+          </span>
+        </button>
+      </div>
       <nav
         class="menu-drawer__navigation"
         style="
@@ -589,9 +599,99 @@
           {% endif %}
         </ul>
       </nav>
+      <nav
+        class="menu-drawer__quick-actions menu-drawer__animated-element"
+        style="--menu-drawer-animation-index: {{ linklist.links.size }};"
+        aria-label="{{ 'accessibility.menu' | t }}"
+      >
+        <button
+          class="menu-drawer__action"
+          type="button"
+          data-sg-wishlist-open
+          data-sg-wishlist-link
+          data-drawer-dismiss
+          aria-haspopup="dialog"
+          aria-controls="sg-wishlist-dialog"
+          aria-label="Wishlist, 0 products saved"
+        >
+          <span class="menu-drawer__action-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20.8 8.8c0 5.1-8.8 10.2-8.8 10.2S3.2 13.9 3.2 8.8a4.3 4.3 0 0 1 7.4-2.9L12 7.4l1.4-1.5a4.3 4.3 0 0 1 7.4 2.9Z"/></svg>
+          </span>
+          <span class="menu-drawer__action-label">Wishlist</span>
+          <span class="menu-drawer__action-badge" data-sg-wishlist-count hidden>0</span>
+        </button>
+
+        {% if section.settings.show_search %}
+          <button
+            class="menu-drawer__action"
+            type="button"
+            on:click="#search-modal/showDialog"
+            data-drawer-dismiss
+            aria-haspopup="dialog"
+          >
+            <span class="menu-drawer__action-icon" aria-hidden="true">
+              {{- 'icon-search.svg' | inline_asset_content -}}
+            </span>
+            <span class="menu-drawer__action-label">{{ 'content.search' | t }}</span>
+          </button>
+        {% endif %}
+
+        {% if settings.cart_type == 'drawer' and template.name != 'cart' %}
+          <button
+            class="menu-drawer__action"
+            type="button"
+            on:click="#cart-drawer/toggle"
+            data-drawer-dismiss
+            aria-haspopup="dialog"
+            aria-controls="cart-drawer"
+          >
+            <span class="menu-drawer__action-icon" aria-hidden="true">
+              {{- 'icon-cart.svg' | inline_asset_content -}}
+            </span>
+            <span class="menu-drawer__action-label">{{ 'content.cart_title' | t }}</span>
+            {% if cart.item_count > 0 %}
+              <span class="menu-drawer__action-badge">{{ cart.item_count }}</span>
+            {% endif %}
+          </button>
+        {% else %}
+          <a
+            class="menu-drawer__action"
+            href="{{ routes.cart_url }}"
+            data-drawer-dismiss
+          >
+            <span class="menu-drawer__action-icon" aria-hidden="true">
+              {{- 'icon-cart.svg' | inline_asset_content -}}
+            </span>
+            <span class="menu-drawer__action-label">{{ 'content.cart_title' | t }}</span>
+            {% if cart.item_count > 0 %}
+              <span class="menu-drawer__action-badge">{{ cart.item_count }}</span>
+            {% endif %}
+          </a>
+        {% endif %}
+
+        {% if shop.customer_accounts_enabled %}
+          <a
+            class="menu-drawer__action"
+            href="{{ routes.account_url }}"
+            data-drawer-dismiss
+          >
+            <span class="menu-drawer__action-icon" aria-hidden="true">
+              {{- 'icon-account.svg' | inline_asset_content -}}
+            </span>
+            <span class="menu-drawer__action-label">
+              {%- if customer and customer.first_name != blank -%}
+                {{- customer.first_name | escape -}}
+              {%- else -%}
+                {{- 'content.account_title' | t -}}
+              {%- endif -%}
+            </span>
+          </a>
+        {% endif %}
+      </nav>
+
       <div
         class="menu-drawer__utility-links menu-drawer__animated-element"
-        style="--menu-drawer-animation-index: {{ linklist.links.size }};"
+        style="--menu-drawer-animation-index: {{ linklist.links.size | plus: 1 }};"
       >
         {% liquid
           assign show_language = section.settings.show_language
@@ -722,60 +822,6 @@
         {%- endif -%}
       </div>
 
-      {% liquid
-        if block_settings.menu_style == 'featured_collections'
-          assign top_level_featured_collections = linklist.links | where: 'type', 'collection_link'
-        endif
-
-        if eager_loading and block_settings.menu_style == 'featured_products'
-          for link in linklist.links
-            if link.type == 'collection_link'
-              assign collection_linklist = link
-              assign top_level_featured_products_collection = collection_linklist.object
-              break
-            elsif link.type == 'catalog_link' or link.type == 'collections_link'
-              assign top_level_featured_products_collection = collections.all
-              break
-            endif
-          endfor
-        endif
-      -%}
-      {% if top_level_featured_collections.size > 0 or top_level_featured_products_collection.products_count > 0 %}
-        <div
-          class="menu-drawer__featured-content"
-          style="--menu-drawer-animation-index: {{ linklist.links.size | plus: 1 }};"
-        >
-          <ul class="menu-drawer__featured-content-list menu-drawer__animated-element list-unstyled">
-            {% if top_level_featured_collections.size > 0 %}
-              {%- for collection in top_level_featured_collections limit: max_featured_items -%}
-                <li class="menu-drawer__featured-content-list-item menu-drawer__featured-content-list-item--collection">
-                  {% render 'resource-card',
-                    resource: collection.object,
-                    resource_type: 'collection',
-                    style: 'overlay',
-                    image_aspect_ratio: ratio,
-                    image_sizes: 'auto, 400px'
-                  %}
-                </li>
-              {%- endfor -%}
-            {% elsif top_level_featured_products_collection.products_count > 0 %}
-              {% paginate top_level_featured_products_collection.products by max_featured_items %}
-                {%- for product in top_level_featured_products_collection.products limit: max_featured_items -%}
-                  <li class="menu-drawer__featured-content-list-item menu-drawer__featured-content-list-item--product">
-                    {% render 'resource-card',
-                      resource: product,
-                      resource_type: 'product',
-                      image_aspect_ratio: ratio,
-                      image_sizes: 'auto, 400px',
-                      product_view_context: 'dialog'
-                    %}
-                  </li>
-                {%- endfor -%}
-              {% endpaginate %}
-            {% endif %}
-          </ul>
-        </div>
-      {% endif %}
     </div>
     <div
       class="menu-drawer__backdrop"
@@ -1538,5 +1584,241 @@
 
   .drawer-localization .language-selector .svg-wrapper.icon-caret svg {
     transform: none;
+  }
+
+  /* Refined responsive drawer UI */
+  .menu-drawer {
+    --sg-drawer-accent: #4d6842;
+    --sg-drawer-surface: #f8f5ef;
+    --sg-drawer-hover: #efe9dc;
+    --sg-drawer-border: rgba(40, 39, 32, 0.1);
+    --sg-drawer-ink: #282720;
+
+    width: min(86vw, 340px);
+    max-width: 100vw;
+    background-color: var(--sg-drawer-surface, var(--color-background));
+    border-inline-end: 1px solid var(--sg-drawer-border);
+    box-shadow: 0 20px 50px rgba(24, 29, 22, 0.18);
+  }
+
+  .menu-drawer__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--sg-drawer-border);
+    flex-shrink: 0;
+  }
+
+  .menu-drawer__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    color: var(--sg-drawer-ink);
+    text-decoration: none;
+  }
+
+  .menu-drawer__brand-logo {
+    display: block;
+    max-width: 140px;
+    max-height: 28px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+  }
+
+  .menu-drawer__brand-mark {
+    width: 24px;
+    height: 24px;
+    flex: 0 0 24px;
+    color: var(--sg-drawer-accent);
+  }
+
+  .menu-drawer__brand-name {
+    overflow: hidden;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .menu-drawer__close-button--header.menu-drawer__close-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+    padding: 0;
+    border: 1px solid var(--sg-drawer-border);
+    border-radius: 50%;
+    background: #fffdf8;
+    color: var(--sg-drawer-ink);
+    transition: background 0.18s ease, border-color 0.18s ease;
+  }
+
+  .menu-drawer__close-button--header.menu-drawer__close-button:hover {
+    background: var(--sg-drawer-hover);
+    border-color: rgba(77, 104, 66, 0.35);
+  }
+
+  .menu-drawer__navigation {
+    margin-top: 0;
+    padding: 12px 12px 8px;
+    flex: 1 1 auto;
+  }
+
+  .menu-drawer__navigation > .menu-drawer__menu {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding-inline: 0;
+    margin: 0;
+  }
+
+  .menu-drawer__navigation > .menu-drawer__menu > .menu-drawer__list-item--flat,
+  .menu-drawer__navigation > .menu-drawer__menu > .menu-drawer__list-item--deep {
+    width: 100%;
+    margin-block-end: 0;
+    border-bottom: 1px solid rgba(40, 39, 32, 0.06);
+  }
+
+  .menu-drawer__navigation > .menu-drawer__menu > li:last-child {
+    border-bottom: 0;
+  }
+
+  .menu-drawer__navigation > .menu-drawer__menu > li > .menu-drawer__menu-item--mainlist,
+  .menu-drawer__navigation > .menu-drawer__menu > li > accordion-custom > details > summary.menu-drawer__menu-item--mainlist,
+  .menu-drawer__navigation > .menu-drawer__menu > li > details > summary.menu-drawer__menu-item--mainlist {
+    min-height: 48px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-family: var(--font-body--family);
+    font-size: 0.98rem;
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    color: var(--sg-drawer-ink);
+    transition: background 0.16s ease, color 0.16s ease;
+  }
+
+  .menu-drawer__navigation > .menu-drawer__menu > li > .menu-drawer__menu-item--mainlist:hover,
+  .menu-drawer__navigation > .menu-drawer__menu > li > details > summary.menu-drawer__menu-item--mainlist:hover {
+    background: var(--sg-drawer-hover);
+    color: var(--sg-drawer-accent);
+  }
+
+  .menu-drawer__navigation > .menu-drawer__menu > li > .menu-drawer__menu-item--mainlist[aria-current='page'] {
+    background: #edf0e8;
+    color: var(--sg-drawer-accent);
+    font-weight: 600;
+  }
+
+  .menu-drawer__quick-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: auto;
+    padding: 14px 12px 18px;
+    border-top: 1px solid var(--sg-drawer-border);
+    background: rgba(255, 253, 248, 0.55);
+    flex-shrink: 0;
+  }
+
+  .menu-drawer__action {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--sg-drawer-ink);
+    font-family: var(--font-body--family);
+    font-size: 0.92rem;
+    font-weight: 500;
+    line-height: 1.25;
+    text-align: start;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.16s ease, color 0.16s ease;
+  }
+
+  .menu-drawer__action:hover {
+    background: var(--sg-drawer-hover);
+    color: var(--sg-drawer-accent);
+  }
+
+  .menu-drawer__action:focus-visible {
+    outline: 2px solid var(--sg-drawer-accent);
+    outline-offset: -2px;
+  }
+
+  .menu-drawer__action-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    flex: 0 0 20px;
+    color: currentColor;
+  }
+
+  .menu-drawer__action-icon svg {
+    display: block;
+    width: 19px;
+    height: 19px;
+  }
+
+  .menu-drawer__action-label {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .menu-drawer__action-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 22px;
+    height: 22px;
+    padding-inline: 6px;
+    border-radius: 999px;
+    background: var(--sg-drawer-accent);
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .menu-drawer__action-badge[hidden] {
+    display: none;
+  }
+
+  .menu-drawer__utility-links:empty,
+  .menu-drawer__utility-links:not(:has(*)) {
+    display: none;
+  }
+
+  @media (min-width: 750px) {
+    .menu-drawer {
+      width: 22.5rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .menu-drawer__close-button--header.menu-drawer__close-button,
+    .menu-drawer__navigation > .menu-drawer__menu > li > .menu-drawer__menu-item--mainlist,
+    .menu-drawer__action {
+      transition: none;
+    }
   }
 {% endstylesheet %}

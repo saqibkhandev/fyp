@@ -1,15 +1,15 @@
 {% case tier %}
   {% when 1 %}
-    {% assign feature = '3D & AR collection' %}
-    {% assign teaser = 'Explore furniture in your space' %}
+    {% assign feature = 'Top picks' %}
+    {% assign teaser = 'Standout favorites across categories' %}
     {% assign symbol = '✦' %}
   {% when 2 %}
-    {% assign feature = 'AI product hunting' %}
-    {% assign teaser = 'Find the right piece, faster' %}
+    {% assign feature = 'Trending finds' %}
+    {% assign teaser = 'Popular products picked for daily use' %}
     {% assign symbol = '✧' %}
   {% else %}
-    {% assign feature = 'Browse essentials' %}
-    {% assign teaser = 'Discover everyday favorites' %}
+    {% assign feature = 'Everyday essentials' %}
+    {% assign teaser = 'Practical staples for work and home' %}
     {% assign symbol = '◈' %}
 {% endcase %}
 <a class="sg-collection sg-collection--{{ tier }}" href="{{ collection.url }}">
