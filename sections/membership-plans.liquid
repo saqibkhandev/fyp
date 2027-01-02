@@ -19,7 +19,7 @@
             assign plan_url = block.settings.link | default: plan_collection.url
             assign plan_image = block.settings.image | default: plan_collection.featured_image
           %}
-          {% render 'collection-card',
+          {% render 'collection-card-featured',
             block: block,
             title: block.settings.title,
             subtitle: block.settings.subtitle,
