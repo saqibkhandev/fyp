@@ -31,7 +31,7 @@
 
 <nav class="collection-categories" aria-label="Shop collections">
   <form class="collection-search" action="{{ routes.search_url }}" method="get" role="search">
-    <label class="visually-hidden" for="collection-search-{{ section.id }}">Search furniture and decor</label>
+    <label class="visually-hidden" for="collection-search-{{ section.id }}">Search products</label>
     <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
     <input id="collection-search-{{ section.id }}" type="search" name="q" placeholder="{{ section.settings.search_placeholder | escape }}" value="{{ search.terms | escape }}">
     <input type="hidden" name="type" value="product">
@@ -64,11 +64,11 @@
   "name": "Collection hero",
   "enabled_on": { "templates": ["collection"] },
   "settings": [
-    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Curated for your home" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Find your next favorite" },
     { "type": "image_picker", "id": "hero_image", "label": "Hero image", "info": "If blank, the collection image is used." },
-    { "type": "text", "id": "image_caption", "label": "Image caption", "default": "Beautiful spaces start here." },
-    { "type": "textarea", "id": "description", "label": "Fallback description", "default": "Explore considered furniture, decor, and thoughtful details for every room." },
-    { "type": "text", "id": "search_placeholder", "label": "Search placeholder", "default": "Search furniture, e.g. sofa, chair, lamp..." },
+    { "type": "text", "id": "image_caption", "label": "Image caption", "default": "Good finds start here." },
+    { "type": "textarea", "id": "description", "label": "Fallback description", "default": "Explore customer favorites, everyday essentials, and something new to love." },
+    { "type": "text", "id": "search_placeholder", "label": "Search placeholder", "default": "Search products, brands, and more..." },
     { "type": "collection_list", "id": "categories", "label": "Category collections", "limit": 8, "info": "Choose collections to show in the category navigation." }
   ],
   "presets": [{ "name": "Collection hero" }]
